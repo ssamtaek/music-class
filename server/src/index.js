@@ -35,7 +35,8 @@ export default {
     const origin = req.headers.get('Origin') || 'null';
     if (!ALLOWED_ORIGINS.some(r => r.test(origin))) return new Response('origin not allowed', { status: 403 });
     const space = (url.searchParams.get('space') || 'main').replace(/[^a-z0-9-]/gi, '').slice(0, 32) || 'main';
-    const stub = env.HUB.get(env.HUB.idFromName(space), { locationHint: 'apac' });
+    const loc = ['apac', 'wnam', 'enam', 'weur', 'oc'].includes(url.searchParams.get('loc')) ? url.searchParams.get('loc') : 'apac';
+    const stub = env.HUB.get(env.HUB.idFromName(space + (loc === 'apac' ? '' : '-' + loc)), { locationHint: loc });
     return stub.fetch(req);
   }
 };
