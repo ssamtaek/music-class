@@ -681,6 +681,9 @@ const FIREBASE_CONFIG = {
   appId: '1:73726186173:web:6fb3e4870053127ef55dd4'
 };
 const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+/* ✏️ Cloudflare 실시간 서버 주소 — 비워 두면 위의 Firebase를 씁니다.
+   (테스트용: 주소 뒤에 ?hub=ws://127.0.0.1:8787/ws 를 붙이면 그 서버를 씁니다) */
+const CF_HUB = '';
 
 (() => {
 'use strict';
@@ -1997,7 +2000,138 @@ function playLocal(n) {
   queueNote(n);
 }
 
-/* ---------------- multiplayer (Supabase Realtime) ---------------- */
+/* ---- Cloudflare 실시간 서버 연결 (Firebase Realtime Database와 같은 모양의 함수들)
+   One WebSocket to the class server. The rest of the app keeps calling ref / set / get / onValue /
+   onChildAdded / runTransaction / onDisconnect exactly as it did with Firebase. */
+function cfdbConnect(url) {
+  const db = { url };
+  let ws = null, live = false, boot = '', nextId = 1, nextSid = 1, backoff = 500, pingT = 0, pongAt = 0, flushT = 0, retryT = 0;
+  let queue = [];                                   // ops waiting for the next frame
+  const pend = new Map();                           // id -> { ok, fail } for set / get / tm
+  const subs = new Map();                           // sid -> { path, kind, cb, err, keys:Set, fresh:Set|null }
+  const od = new Set();                             // paths removed when this tab disconnects
+  const owned = new Map();                          // path -> value: what this tab put on those paths (sent again after a reconnect)
+  const connCbs = [], offCbs = [];
+  let offset = 0;
+  const clone = (v) => v === undefined || v === null ? null : JSON.parse(JSON.stringify(v));
+  const snap = (key, v) => ({ key, val: () => clone(v), exists: () => v !== undefined && v !== null });
+  const last = (p) => p.split('/').pop();
+  const setConn = (b) => { for (const cb of connCbs) { try { cb(snap('connected', b)); } catch (e) { console.error(e); } } };
+  const send = (op) => {
+    queue.push(op);
+    if (queue.length > 400) queue = queue.filter((o, i) => i > queue.length - 300 || o[0] !== 's');   // offline for long: keep the newest writes
+    if (live && !flushT) flushT = setTimeout(flush, 30);
+  };
+  function flush() {
+    flushT = 0; if (!live || !queue.length || !ws || ws.readyState !== 1) return;
+    const q = queue; queue = [];
+    try { ws.send(JSON.stringify(q)); } catch (e) { queue = q.concat(queue); }
+  }
+  function request(op) { return new Promise((ok, fail) => { const id = nextId++; op[1] = id; pend.set(id, { ok, fail }); send(op); }); }
+  function resync() {             // a fresh connection (or a server that slept): send every listener and our own paths again
+    queue = queue.filter(op => op[0] === 's' || op[0] === 'x' || op[0] === 'g' || op[0] === 'tm');
+    for (const p of od) queue.push(['od', p]);
+    for (const [p, v] of owned) queue.push(['s', 0, p, v]);
+    for (const [sid, s] of subs) { if (s.kind === 'c') s.fresh = new Set(); queue.push([s.kind === 'v' ? 'sv' : 'sc', sid, s.path]); }
+    clock();
+    flush();
+  }
+  function clock() {              // server time: best of three round trips
+    let best = 1e9;
+    for (let i = 0; i < 3; i++) setTimeout(() => {
+      const t0 = Date.now();
+      request(['tm', 0]).then((st) => { const rtt = Date.now() - t0; if (rtt < best) { best = rtt; offset = st + rtt/2 - Date.now(); for (const cb of offCbs) cb(snap('serverTimeOffset', offset)); } }).catch(() => {});
+    }, i*400);
+  }
+  function onMsg(e) {
+    if (e.data === 'pong') { pongAt = Date.now(); return; }
+    let evs; try { evs = JSON.parse(e.data); } catch (err) { return; }
+    for (const ev of evs) {
+      const t = ev[0];
+      if (t === 'hi') { const fresh = !live || ev[1] !== boot; boot = ev[1]; if (!live) { live = true; backoff = 500; setConn(true); } if (fresh) resync(); continue; }
+      if (t === 'ok' || t === 'r' || t === 'tm' || t === 'er' || t === 'cf') {
+        const p = pend.get(ev[1]); if (!p) continue; pend.delete(ev[1]);
+        if (t === 'er') p.fail(Object.assign(new Error(ev[2]), { code: ev[2] }));
+        else if (t === 'cf') p.ok({ conflict: true, cur: ev[2] });
+        else p.ok(t === 'ok' ? true : ev[2]);
+        continue;
+      }
+      const s = subs.get(ev[1]); if (!s) continue;
+      try {
+        if (t === 'v') s.cb(snap(last(s.path), ev[2]));
+        else if (t === 'ca' || t === 'cc') {
+          if (s.fresh) s.fresh.add(ev[2]);
+          const had = s.keys.has(ev[2]); s.keys.add(ev[2]); s.vals.set(ev[2], ev[3]);
+          if (s.on[t === 'cc' || had ? 'cc' : 'ca']) s.on[t === 'cc' || had ? 'cc' : 'ca'](snap(ev[2], ev[3]));
+        } else if (t === 'cr') { s.vals.delete(ev[2]); if (s.keys.delete(ev[2]) && s.on.cr) s.on.cr(snap(ev[2], null)); }
+        else if (t === 'ce') {      // first list after (re)subscribing: anything we knew that is gone now was removed meanwhile
+          if (s.fresh) { for (const k of [...s.keys]) if (!s.fresh.has(k)) { s.keys.delete(k); s.vals.delete(k); if (s.on.cr) s.on.cr(snap(k, null)); } s.fresh = null; }
+        }
+      } catch (err) { console.error(err); }
+    }
+  }
+  function open() {
+    clearTimeout(retryT);
+    try { ws = new WebSocket(url); } catch (e) { return retry(); }
+    ws.onmessage = onMsg;
+    ws.onopen = () => { pongAt = Date.now(); };
+    ws.onclose = () => { const was = live; live = false; ws = null; if (was) setConn(false); for (const [, p] of pend) p.fail(Object.assign(new Error('disconnected'), { code: 'DISCONNECTED' })); pend.clear(); retry(); };
+    ws.onerror = () => {};
+  }
+  function retry() { clearTimeout(retryT); retryT = setTimeout(open, backoff); backoff = Math.min(5000, backoff*1.7); }
+  pingT = setInterval(() => {      // keep the line alive; a silent line is closed and opened again
+    if (!ws || ws.readyState !== 1) return;
+    if (Date.now() - pongAt > 45000) { try { ws.close(); } catch (e) {} return; }
+    try { ws.send('ping'); } catch (e) {}
+  }, 15000);
+  open();
+
+  const ref = (d, path) => ({ path: String(path).replace(/\/+$/, ''), key: last(String(path).replace(/\/+$/, '')) });
+  const set = (r, v) => {
+    v = clone(v);
+    if (od.has(r.path)) { if (v === null) owned.delete(r.path); else owned.set(r.path, v); }
+    return request(['s', 0, r.path, v]);       // offline: waits in the queue and goes out after reconnecting
+  };
+  const remove = (r) => set(r, null);
+  const get = (r) => request(['g', 0, r.path]).then(v => snap(r.key, v));
+  async function runTransaction(r, fn) {
+    for (let i = 0; i < 8; i++) {
+      let cur = await get(r).then(s => s.val());
+      const res = fn(clone(cur));
+      if (res === undefined) return { committed: false, snapshot: snap(r.key, cur) };
+      const ans = await request(['x', 0, r.path, JSON.stringify(cur === undefined ? null : cur), clone(res)]);
+      if (ans === true) return { committed: true, snapshot: snap(r.key, res) };
+    }
+    throw Object.assign(new Error('transaction kept conflicting'), { code: 'MAXRETRY' });
+  }
+  function listen(r, kind, on, err) {
+    if (r.path === '.info/connected') { connCbs.push(on.v); setTimeout(() => on.v(snap('connected', live)), 0); return () => { const i = connCbs.indexOf(on.v); if (i >= 0) connCbs.splice(i, 1); }; }
+    if (r.path === '.info/serverTimeOffset') { offCbs.push(on.v); setTimeout(() => on.v(snap('serverTimeOffset', offset)), 0); return () => { const i = offCbs.indexOf(on.v); if (i >= 0) offCbs.splice(i, 1); }; }
+    // several child listeners on one path share one server subscription
+    if (kind === 'c') for (const [sid, s] of subs) if (s.kind === 'c' && s.path === r.path && !s.on[on.which]) {
+      s.on[on.which] = on.cb; s.n++;
+      if (on.which === 'ca') for (const [k, v] of s.vals) setTimeout(() => { if (s.on.ca === on.cb && s.vals.has(k)) on.cb(snap(k, v)); }, 0);
+      return () => { delete s.on[on.which]; if (--s.n <= 0) { subs.delete(sid); send(['u', sid]); } };
+    }
+    const sid = nextSid++;
+    const s = kind === 'v' ? { path: r.path, kind, cb: on.v, err } : { path: r.path, kind, on: { [on.which]: on.cb }, n: 1, keys: new Set(), vals: new Map(), fresh: new Set(), err };
+    subs.set(sid, s);
+    send([kind === 'v' ? 'sv' : 'sc', sid, r.path]);
+    return () => { if (subs.get(sid) !== s) return; if (kind === 'c') { delete s.on[on.which]; if (--s.n > 0) return; } subs.delete(sid); send(['u', sid]); };
+  }
+  const onValue = (r, cb, err) => listen(r, 'v', { v: cb }, err);
+  const onChildAdded = (r, cb, err) => listen(r, 'c', { which: 'ca', cb }, err);
+  const onChildChanged = (r, cb, err) => listen(r, 'c', { which: 'cc', cb }, err);
+  const onChildRemoved = (r, cb, err) => listen(r, 'c', { which: 'cr', cb }, err);
+  const onDisconnect = (r) => ({
+    remove: () => { od.add(r.path); send(['od', r.path]); return Promise.resolve(); },
+    cancel: () => { od.delete(r.path); owned.delete(r.path); send(['oc', r.path]); return Promise.resolve(); }
+  });
+  const close = () => { clearInterval(pingT); clearTimeout(retryT); clearTimeout(flushT); live = false; if (ws) { ws.onclose = null; try { ws.close(); } catch (e) {} } };
+  return { db, ref, set, remove, get, runTransaction, onValue, onChildAdded, onChildChanged, onChildRemoved, onDisconnect, close, cf: true };
+}
+
+/* ---------------- multiplayer ---------------- */
 const remotes = new Map();
 const myId = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 let sb = null, ch = null, netState = 'off', netReason = '';
@@ -2005,14 +2139,18 @@ let sb = null, ch = null, netState = 'off', netReason = '';
    rooms/<room>/u/<id> : who is here (removed automatically when the tab disconnects)
    rooms/<room>/b/<id> : my outbox — the latest batch of events, overwritten each time (nothing piles up) */
 let fbLoading = null;
-const fbConfigMissing = () => !window.__fbMock && (!FIREBASE_CONFIG.databaseURL || /PASTE/.test(FIREBASE_CONFIG.databaseURL + FIREBASE_CONFIG.apiKey));
+const fbConfigMissing = () => !window.__fbMock && !hubURL() && (!FIREBASE_CONFIG.databaseURL || /PASTE/.test(FIREBASE_CONFIG.databaseURL + FIREBASE_CONFIG.apiKey));
+const hubURL = () => { try { const q = new URLSearchParams(location.search).get('hub'); if (q && /^wss?:\/\//.test(q)) return q; } catch (e) {} return CF_HUB; };
+let cfLib = null;
 function loadFirebase() {
   if (window.__fbMock) return Promise.resolve(window.__fbMock);
+  if (hubURL()) { if (!cfLib) cfLib = cfdbConnect(hubURL()); return Promise.resolve(cfLib); }
   if (!fbLoading) fbLoading = Promise.all([import(FIREBASE_SDK + 'firebase-app.js'), import(FIREBASE_SDK + 'firebase-database.js')])
     .then(([A, D]) => ({ ...D, db: D.getDatabase(A.initializeApp(FIREBASE_CONFIG)) }))
     .catch((e) => { fbLoading = null; throw e; });
   return fbLoading;
 }
+window.__netLib = () => loadFirebase();      // the test bots share this connection
 function fbClient(L) {
   return {
     channel(name, cfg) { return fbChannel(L, String(name).replace(/[.#$\[\]\/]/g, '_'), !!(cfg && cfg.config && cfg.config.presence)); },
