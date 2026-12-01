@@ -343,7 +343,20 @@
   #rhBoard{position:absolute;right:12px;top:64px;bottom:12px;width:min(380px,34vw);background:rgba(20,14,40,.88);border-radius:16px;color:#fff;display:flex;flex-direction:column;z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.35)}
   @media (max-width:759px){#rhBoard{left:8px;right:8px;width:auto;top:auto;height:46vh}}
   #rhBoard .bh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;font-size:15px} #rhBoard .bh b{font-weight:normal;font-size:17px} #rhBoard .bh span{color:#c9c0ea;font-size:13px}
-  #rhBoard .bl{overflow:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:3px}
+  #rhBoard .bl{overflow:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+  #rhBoard .rpod{position:relative;height:190px;flex:none;margin:4px 10px 8px;overflow:hidden}
+  #rhBoard .blk{position:absolute;bottom:0;width:31%;border-radius:10px 10px 0 0;display:flex;justify-content:center;align-items:flex-start;padding-top:6px;color:rgba(0,0,0,.45);font-size:22px}
+  #rhBoard .blk i{font-style:normal}
+  #rhBoard .b1{left:34.5%;height:66px;background:linear-gradient(#ffe38a,#e0a81c)} #rhBoard .b2{left:2.5%;height:46px;background:linear-gradient(#eef1f6,#b9c0cc)} #rhBoard .b3{left:66.5%;height:32px;background:linear-gradient(#f4b98a,#c9773e)}
+  #rhBoard .pc{position:absolute;transform:translateX(-50%);width:31%;display:flex;flex-direction:column;align-items:center;transition:left .7s cubic-bezier(.3,1.4,.5,1),bottom .7s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+  #rhBoard .pc.up,#rhBoard .pc.down{opacity:0}
+  #rhBoard .pc img{width:54px;height:54px} #rhBoard .pc.gold img{filter:drop-shadow(0 0 8px #ffd23f)}
+  #rhBoard .pc b{font-weight:normal;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #rhBoard .pc em{font-style:normal;font-size:11px;color:#ffe9a3}
+  #rhBoard .pc.hop img{animation:pcHop .6s}
+  @keyframes pcHop{0%{transform:translateY(0)}40%{transform:translateY(-22px) scale(1.08)}100%{transform:translateY(0)}}
+  #rhX2{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:6;background:linear-gradient(90deg,#ff5f3a,#ffb21a);color:#fff;font-size:22px;padding:8px 20px;border-radius:999px;box-shadow:0 0 22px rgba(255,120,40,.8);animation:x2Pulse .6s infinite alternate;pointer-events:none}
+  #rhX2.hide{display:none}
+  @keyframes x2Pulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.07)}}
   #rhBoard .br{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:4px 8px;font-size:14px}
   #rhBoard .br.top1{background:rgba(255,210,63,.28)} #rhBoard .br.top2{background:rgba(220,226,236,.22)} #rhBoard .br.top3{background:rgba(224,138,79,.26)}
   #rhBoard .rk{width:22px;text-align:center;color:#ffe9a3} #rhBoard img{width:28px;height:28px;flex:none}
@@ -426,6 +439,77 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   .acc canvas{width:54px;height:54px}
   .acc.on{border-color:var(--accent);background:#fff1e6;box-shadow:0 0 0 2px var(--accent) inset}
   #nameErr{color:#e05555;font-size:13px;min-height:16px;margin-top:4px}
+  #ntCard{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:min(640px,calc(100vw - 16px));background:rgba(255,252,244,.97);border:4px solid #8b6cf0;border-radius:18px;padding:6px 14px 8px;text-align:center;z-index:3;box-shadow:0 6px 0 rgba(60,30,120,.2)}
+  #ntCard.hide,#ntKeys.hide{display:none}
+  #ntCard .ntRd{display:inline-block;background:#2b1f3c;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px}
+  #ntCard .ntT{font-size:24px;margin-top:2px} #ntCard .ntS{font-size:15px;margin-top:2px;word-break:keep-all;line-height:1.45} #ntCard .ntS2{font-size:13px;color:#7a6a8a;margin-top:4px}
+  #ntCard .ntName{font-size:54px;line-height:1.1;color:#e0245e;animation:bellPop .35s cubic-bezier(.2,1.6,.4,1)} #ntCard .ntName small{font-size:18px;color:#a05070;margin-left:6px}
+  #ntCard .ntBar{height:12px;border-radius:6px;background:#eadff7;overflow:hidden;margin:4px 0} #ntCard .ntBar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c8a,#8b6cf0)}
+  #ntCard .ntList{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;max-height:30vh;overflow:auto;margin-top:6px;font-size:14px}
+  #ntCard .ntList span{background:#f3ecfb;border-radius:999px;padding:2px 10px} #ntCard .ntList span.w{background:#ffd23f} #ntCard .ntList em{font-style:normal;color:#8a7a9a;font-size:12px}
+  #ntCard .ntNext{margin-top:4px;border:0;border-radius:999px;background:#2b1f3c;color:#fff;padding:5px 14px;font-family:inherit;cursor:pointer}
+  #ntKeys{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(720px,calc(100vw - 16px));height:min(170px,26vh);display:flex;z-index:3;touch-action:none;user-select:none}
+  #ntKeys.dead{opacity:.35;pointer-events:none}
+  #ntKeys .wk{flex:1;position:relative;border:2px solid #3b2f2a;border-right-width:1px;background:linear-gradient(#fff,#f1ece3);border-radius:0 0 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;font-family:inherit;cursor:pointer;color:#3b2f2a}
+  #ntKeys .wk:last-of-type{border-right-width:2px}
+  #ntKeys .wk.on{background:linear-gradient(#ffe38a,#ffc93c)} #ntKeys .wk:active{background:#e8dcc8}
+  #ntKeys .wk span{font-size:20px;font-weight:700} #ntKeys .wk kbd{font-size:11px;color:#9a8a76;font-family:inherit}
+  #ntKeys .bk{position:absolute;top:0;width:7%;height:58%;transform:translateX(-50%);background:linear-gradient(#3b3640,#15121a);border-radius:0 0 6px 6px;pointer-events:none}
+  #chMission{position:fixed;inset:0;z-index:60;background:rgba(20,14,40,.5);display:flex;align-items:center;justify-content:center}
+  #chMission.hide{display:none}
+  #chCard .chMisBtn{border:0;border-radius:999px;background:rgba(255,255,255,.18);color:inherit;font-size:13px;padding:4px 10px;margin-top:6px;cursor:pointer;font-family:inherit}
+  #chMission .cmBox{background:#fffaf2;border-radius:22px;padding:20px 22px;width:min(520px,92vw);border-top:8px solid var(--mc);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+  #chMission .cmT{font-size:22px;font-weight:700;color:var(--mc);text-align:center;margin-bottom:8px}
+  #chMission ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+  #chMission li{font-size:15px;line-height:1.45;color:#3b2a1a;background:#f6eee2;border-radius:12px;padding:8px 11px}
+  #chMission .cmOk{display:block;margin:14px auto 0;border:0;border-radius:14px;background:var(--mc);color:#fff;font-size:17px;font-weight:700;padding:11px 26px;cursor:pointer;font-family:inherit}
+  #bellCard .bOpts{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:8px auto 0;max-width:520px;text-align:left;font-size:15px}
+  #bellCard .bOpts span{background:rgba(0,0,0,.05);border-radius:8px;padding:4px 8px}
+  #bellCard .bOpts b{display:inline-block;width:20px;color:#c8860f}
+  #bellIn .biOpts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  @media (max-width:640px){#bellIn .biOpts{grid-template-columns:1fr 1fr}}
+  #bellIn .biOpts button{border:2px solid #e6d8c3;background:#fff;border-radius:12px;padding:10px 6px;font-size:15px;font-family:inherit;cursor:pointer;color:#3b2a1a;line-height:1.25;word-break:keep-all}
+  #bellIn .biOpts button b{display:block;font-size:12px;color:#c8860f}
+  #bellIn .biOpts button.sel{background:#ffd23f;border-color:#e0a81c;box-shadow:0 0 0 3px rgba(255,210,63,.45)}
+  #specBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:6px;background:rgba(30,26,46,.82);border-radius:999px;padding:6px 8px;color:#fff;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  #specBar.hide{display:none}
+  #specBar button{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;padding:7px 12px;cursor:pointer;font-family:inherit}
+  #specBar button.on{background:#ffd23f;color:#3b2a00}#specBar button.hide{display:none}
+  #specBar .spL{min-width:150px;text-align:center;padding:0 4px;white-space:nowrap}
+  #ttPop{position:fixed;inset:0;z-index:70;background:rgba(30,20,50,.35);display:flex;align-items:center;justify-content:center}
+  #ttPop.hide{display:none}
+  #ttPop .ttBox{background:#fffaf2;border-radius:22px;padding:18px 18px 12px;width:min(460px,92vw);max-height:84vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  #ttPop .ttHead{font-size:20px;font-weight:700;color:#3b2a1a;display:flex;justify-content:space-between;align-items:center}
+  #ttPop .ttX{border:0;background:#eee3d3;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+  #ttPop .ttNow{margin:10px 0;padding:10px 12px;border-radius:14px;background:#2b2d34;color:#fff}
+  #ttPop .ttNowT{font-size:14px;line-height:1.4;word-break:break-all}#ttPop .ttNowT.idle{color:#c9c2b6}
+  #ttPop .ttBtns{display:flex;gap:8px;margin-top:8px}
+  #ttPop .ttBtns button{flex:1;border:0;border-radius:10px;padding:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  #ttPop .ttPP{background:#ff8a5b;color:#fff}#ttPop .ttStop{background:#4a4d57;color:#fff}
+  #ttPop .ttForm{display:flex;gap:6px}
+  #ttPop .ttQ{flex:1;border:2px solid #e6d8c3;border-radius:12px;padding:9px 11px;font-size:15px;font-family:inherit;outline:none}
+  #ttPop .ttForm button{border:0;border-radius:12px;background:#8b6cf0;color:#fff;font-weight:700;padding:0 12px;cursor:pointer;font-family:inherit}
+  #ttPop .ttPicks{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+  #ttPop .ttPicks button{border:0;border-radius:999px;background:#f1e7d8;color:#6a5640;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+  #ttPop .ttList{overflow:auto;min-height:60px;flex:1}
+  #ttPop .ttItem{display:flex;width:100%;justify-content:space-between;gap:8px;text-align:left;border:0;border-bottom:1px solid #efe4d4;background:none;padding:9px 6px;font-size:14px;cursor:pointer;font-family:inherit;color:#3b2a1a}
+  #ttPop .ttItem:hover{background:#fff0e0}#ttPop .ttD{color:#a08a70;flex:none}
+  #ttPop .ttMsg{color:#8a7560;font-size:14px;padding:14px 4px;text-align:center}
+  #ttPop .ttSrc{font-size:11px;color:#b3a28c;text-align:center;margin-top:6px}
+  #ttChip{position:fixed;left:50%;transform:translateX(-50%);top:58px;z-index:30;background:rgba(43,45,52,.88);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  #ttChip.hide{display:none}#ttChip b{font-weight:600}
+  #rejoinPop{position:fixed;inset:0;z-index:80;background:rgba(30,20,50,.45);display:flex;align-items:center;justify-content:center}
+  #rejoinPop.hide{display:none}
+  #rejoinPop .rjBox{background:#fffaf2;border-radius:22px;padding:24px 26px;max-width:360px;width:88%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);font-family:inherit}
+  #rejoinPop .rjIc{font-size:44px}
+  #rejoinPop .rjT{font-size:19px;font-weight:700;margin:8px 0 6px;color:#3b2a1a}
+  #rejoinPop .rjS{font-size:14px;color:#7a6550;line-height:1.5}
+  #rejoinPop .rjBtns{display:flex;gap:10px;margin-top:18px}
+  #rejoinPop button{flex:1;border:0;border-radius:14px;padding:12px 8px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  #rejoinPop .rjNo{background:#eee3d3;color:#6a5640}
+  #rejoinPop .rjYes{background:#ff8a5b;color:#fff}
+  #nameInput.dup{border-color:#e05555 !important;background:#ffe9e9 !important;color:#b42323;animation:dupShake .35s}
+  @keyframes dupShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -612,9 +696,9 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
       <label>이동 방법</label>
       <div class="seg" id="segMove">
         <button data-v="auto">자동</button>
-        <button data-v="touch">터치 · 클릭</button>
-        <button data-v="keys">키보드 (WASD + 방향키)</button>
-        <button data-v="both">터치 + 키보드</button>
+        <button data-v="touch">🖱️ 클릭 · 터치로만</button>
+        <button data-v="keys">⌨️ WASD · 방향키로만</button>
+        <button data-v="both">🖱️ + ⌨️ 둘 다</button>
       </div>
       <div class="setnote" id="autoNote"></div>
     </div>
@@ -767,6 +851,8 @@ for (let k = 0; k < 4; k++) {
   point(ux, top, 1, 1, ux, top+1); point(ux+1, top, 1, 1, ux+1, top+1);
   objects.push({t:'hwall', x:ux, y:top+3});
 }
+// back-right corner of the classroom: a record player on a low cabinet, with a stool in front of it
+objects.push({t:'tt', x:14, y:14}); objects.push({t:'stool', x:14, y:15}); seat(14,15, 0,-1,'tt'); point(14,14,2,1, 14,15);
 const seatAt = (x, y) => seats.get(K(x, y)) || null;
 const isVwall = (r) => r >= 2 && r < CLASS_ROWS && !DOOR_ROWS.includes(r);
 // hallway furniture: benches under the windows, plants at both ends
@@ -780,6 +866,7 @@ for (const o of objects) {
   switch (o.t) {
     case 'desk': ob(x + .04, y + .04, x + 1.96, y + .64); break;
     case 'pcdesk': ob(x, y, x + 2, y + .82); break;
+    case 'tt': ob(x + .08, y + .1, x + 1.92, y + .92); break;
     case 'tdesk': ob(x, y + .03, x + 2, y + .9); break;
     case 'toolcart': ob(x + .05, y + .1, x + 1.95, y + .5); break;
     case 'tradtable': ob(0, y - .45, .85, y + TRAD.length - .55); break;
@@ -1403,6 +1490,7 @@ function drawObject(g, o, part) {
       g.fillStyle = '#2d2f38'; rr(g, x+T*.08, y+T*.08, T*.2, T*.32, 4); g.fill();
       break;
     }
+    case 'tt': ttDraw(g, x, y, T); break;
     case 'office': {
       if (part === 'seat') {
         g.fillStyle = '#5a5d68'; g.fillRect(x+T*.47, y+T*.4, T*.06, T*.35);
@@ -1974,8 +2062,20 @@ function spawnNote(w, k) {
 }
 // 택상쌤 can switch every instrument in the class off (only 택상쌤 can; 택상쌤's own playing still sounds)
 let instMute = false, muteToastAt = -1e9;
+// a minigame is running in this classroom → everybody's instruments go quiet until it ends
+function clsGameOn() {
+  if (typeof clsState === 'undefined') return false;
+  for (const st of Object.values(clsState)) if (mgBusy(st)) return true;
+  return false;
+}
+let lastGameOn = false;
+setInterval(() => {            // tell the classroom when the minigame mutes / unmutes the instruments
+  const on = entered && mode === 'class' && clsGameOn();
+  if (on !== lastGameOn) { lastGameOn = on; if (entered && mode === 'class') { toast(on ? '🔇 미니게임이 시작되어 교실 악기 소리를 껐어요' : '🔊 미니게임이 끝나 악기 소리가 다시 켜졌어요'); updateMuteBtn(); } }
+}, 1000);
 function instMuted() {
   if (mode !== 'class') return false;
+  if (clsGameOn()) return true;
   if (me.host) return instMute;
   for (const r of remotes.values()) if (r.host && r.mu) return true;
   return false;
@@ -1993,7 +2093,7 @@ document.getElementById('muteBtn').addEventListener('click', () => {
 });
 function playLocal(n) {
   if (!curInst) return;
-  if (instMuted() && !me.host) { if (now - muteToastAt > 4) { muteToastAt = now; toast('🔇 지금은 택상쌤이 악기 소리를 꺼 두었어요'); } return; }
+  if (instMuted() && !(me.host && !clsGameOn())) { if (now - muteToastAt > 4) { muteToastAt = now; toast(clsGameOn() ? '🔇 미니게임 중에는 악기 소리가 꺼져요' : '🔇 지금은 택상쌤이 악기 소리를 꺼 두었어요'); } return; }
   playInst(curInst.k, n, 1);
   if (curInst.k === 'rec') showRecHoles(n);
   me.playT = now; spawnNote(me, curInst.k);
@@ -2226,7 +2326,8 @@ function readMeta(m) {
     color: (typeof m.c === 'string' && /^#[0-9a-f]{6}$/i.test(m.c)) ? m.c : '#dddddd',
     acc: ACC_IDS.includes(m.a) ? m.a : 'none',
     x: num(m.x, .5, COLS - .5, SPAWN[0]), y: num(m.y, 2.5, ROWS - .5, SPAWN[1]),
-    fx: num(m.fx, -1, 1, 0), fy: num(m.fy, -1, 1, 1), sit: !!m.sit, tool: TOOL_IDS.includes(m.h) ? m.h : null, host: !!m.t, mu: !!m.t && !!m.mu
+    fx: num(m.fx, -1, 1, 0), fy: num(m.fy, -1, 1, 1), sit: !!m.sit, tool: TOOL_IDS.includes(m.h) ? m.h : null, host: !!m.t, mu: !!m.t && !!m.mu,
+    tt: m.t && m.tt && typeof m.tt.u === 'string' && /^https:\/\/upload\.wikimedia\.org\//.test(m.tt.u) ? { u: m.tt.u, t: sanitizeText(m.tt.t, 90) || '음악', s: +m.tt.s || 0, p: typeof m.tt.p === 'number' ? m.tt.p : -1, v: +m.tt.v || 0, d: +m.tt.d || 0 } : null
   };
 }
 function updateWho() {
@@ -2291,7 +2392,7 @@ let presenceTimes = [], presenceTimer = 0, stateTimer = 0;
 function myMeta() {
   return { n: me.name, c: me.color, a: me.acc, h: me.tool || '', t: me.host && mode === 'class' ? 1 : 0, mu: me.host && mode === 'class' && instMute ? 1 : 0,
     x: Math.round(me.x*100)/100, y: Math.round(me.y*100)/100,
-    fx: Math.round(me.fx*100)/100, fy: Math.round(me.fy*100)/100, sit: me.sitting };
+    fx: Math.round(me.fx*100)/100, fy: Math.round(me.fy*100)/100, sit: me.sitting, ...(me.host && mode === 'class' && ttState ? { tt: ttState } : {}) };
 }
 function pushPresence() {
   presenceTimer = 0;
@@ -2343,7 +2444,7 @@ function onNotes(p, fromRoom) {
   const r = p && validId(p.id) && remotes.get(p.id); if (!r || !entered) return;
   const k = p.k; if (!NOTE_RANGE[k] || !Array.isArray(p.n) || p.n.length > 40) return;
   if (fromRoom ? k !== 'u' : k === 'u') return;
-  if (instMuted() && !r.host) return;
+  if (instMuted() && (!r.host || clsGameOn())) return;
   let vol = 0; const myRoom = roomOf(me.x, me.y);
   if (fromRoom) vol = (myRoom === fromRoom) ? 1 : 0;
   else if (myRoom === 0) vol = Math.max(.3, 1 - Math.hypot(me.x - r.x, me.y - r.y)/16);
@@ -2379,7 +2480,7 @@ function onSync() {
 }
 function applyMeta(r, d) {
   const wasMuted = instMuted();
-  r.name = d.name; r.color = d.color; r.acc = d.acc; r.tool = d.tool; r.host = d.host; r.mu = d.mu;
+  r.name = d.name; r.color = d.color; r.acc = d.acc; r.tool = d.tool; r.host = d.host; r.mu = d.mu; r.tt = d.tt;
   if (instMuted() !== wasMuted && !me.host) { toast(instMuted() ? '🔇 택상쌤이 악기 소리를 껐어요' : '🔊 택상쌤이 악기 소리를 켰어요'); updateMuteBtn(); }
   if (!r.path.length) {
     const dist = Math.hypot(d.x - r.x, d.y - r.y);
@@ -2413,6 +2514,7 @@ function onAct(p) {
   const r = p && validId(p.id) && remotes.get(p.id); if (!r) return;
   if (p.a === 'jump') r.jumpAt = now;
   else if (p.a === 'clap') { r.clapAt = now; const v = actVolume(r); if (v > 0) clapSound(v); }
+  else if (p.a === 'lid') ttOnAct(p);
 }
 let joinSeq = 0;
 function joinClass(n) {
@@ -2528,7 +2630,7 @@ function stepWalker(w, dt, speed) {
       const s = w.goal && seatAt(w.goal[0], w.goal[1]);
       if (s) { w.sitting = true; w.fx = s.fx; w.fy = s.fy; }
       if (w === me && me.pickup) { const id = me.pickup; me.pickup = null; equip(me.tool === id ? null : id); }
-      if (w === me) { if (s && s.inst) openInst(s); else if (s && typeof fpLookAtSeat === 'function') fpLookAtSeat(s); if (s && s.kind === 'pc') pcSit(); updatePlayBtn(); track(); }
+      if (w === me) { if (s && s.inst) openInst(s); else if (s && typeof fpLookAtSeat === 'function') fpLookAtSeat(s); if (s && s.kind === 'pc') pcSit(); if (s && s.kind === 'tt') ttTouch(); updatePlayBtn(); track(); }
     }
   } else w.moving = false;
   w.lift = w.moving ? Math.abs(Math.sin(w.phase)) : w.lift * Math.pow(.001, dt);
@@ -2566,7 +2668,7 @@ function tapPoint(wx, wy) {
   if (inCart(wx, wy)) { const t = TOOLS.reduce((b, t) => Math.abs(t.x - wx) < Math.abs(b.x - wx) ? t : b); me.pickup = t.id; gx = t.x; gy = TOOL_Y; tx = Math.floor(gx); ty = Math.floor(gy); }
   else if (red) { [tx, ty] = red; gx = tx + .5; gy = ty + .5; }
   else if (seatAt(tx, ty)) { gx = tx + .5; gy = ty + .5; }
-  if (me.sitting && !me.moving && Math.floor(me.x) === tx && Math.floor(me.y) === ty) { const s = mySeat(); if (s && s.inst && !curInst) openInst(s); else if (s && s.kind === 'pc') pcSit(); return; }
+  if (me.sitting && !me.moving && Math.floor(me.x) === tx && Math.floor(me.y) === ty) { const s = mySeat(); if (s && s.inst && !curInst) openInst(s); else if (s && s.kind === 'pc') pcSit(); else if (s && s.kind === 'tt') ttTouch(); return; }
   const plan = planPathPt(me.x, me.y, gx, gy);
   if (!plan) return;
   closeInst();
@@ -2598,14 +2700,14 @@ const settings = { move: 'auto', view: 'top', vol: 90, cb: 'auto' };
 try { const sv = JSON.parse(localStorage.getItem('music-settings') || '{}'); if (['auto','touch','keys','both'].includes(sv.move)) settings.move = sv.move; if (['top','fp'].includes(sv.view)) settings.view = sv.view; if (typeof sv.vol === 'number') settings.vol = Math.max(0, Math.min(100, sv.vol)); if (['auto','on','off'].includes(sv.cb)) settings.cb = sv.cb; } catch (e) {}
 function saveSettings() { try { localStorage.setItem('music-settings', JSON.stringify(settings)); } catch (e) {} }
 function cbMode() { return settings.cb === 'auto' ? isChromebook : settings.cb === 'on'; }   // Chromebook: keyboard + touchpad, no mouse
-function moveMode() { return settings.move === 'auto' ? (cbMode() ? 'both' : isTouchDevice ? 'touch' : 'keys') : settings.move; }
+function moveMode() { return settings.move === 'auto' ? (isTouchDevice && !cbMode() ? 'touch' : 'both') : settings.move; }   // a computer: mouse click and WASD both work
 function allowTap() { return moveMode() !== 'keys'; }
 function allowKeys() { return moveMode() !== 'touch'; }
 function hintText() {
   const m = moveMode();
   if (cbMode()) return '방향키·WASD로 걷거나 터치패드로 바닥을 눌러요 · / 키로 단축키 보기';
   if (m === 'keys') return 'WASD·방향키로 걸어가요 · 의자나 피아노 앞에서 멈추면 앉아요';
-  if (m === 'both') return '터치하거나 WASD·방향키로 걸어가요 · 의자에서 멈추면 앉아요';
+  if (m === 'both') return isTouchDevice ? '터치하거나 WASD·방향키로 걸어가요 · 의자에서 멈추면 앉아요' : '바닥을 클릭하거나 WASD·방향키로 걸어가요 · 의자에서 멈추면 앉아요';
   return '바닥을 터치하면 걸어가요 · 피아노나 드럼을 누르면 앉아서 연주해요';
 }
 const canStand = (x, y) => freeAt(x, y);
@@ -2635,7 +2737,7 @@ function separate(dt) {
 }
 const held = new Set();
 const MOVE_KEYS = ['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','q','z','pageup','pagedown'];
-function overlayOpen() { return !document.getElementById('pcPop').classList.contains('hide') || !document.getElementById('gate').classList.contains('hide') || !document.getElementById('lobby').classList.contains('hide') || !document.getElementById('modal').classList.contains('hide') || !document.getElementById('settings').classList.contains('hide'); }
+function overlayOpen() { return ttPopOpen() || !document.getElementById('pcPop').classList.contains('hide') || !document.getElementById('gate').classList.contains('hide') || !document.getElementById('lobby').classList.contains('hide') || !document.getElementById('modal').classList.contains('hide') || !document.getElementById('settings').classList.contains('hide'); }
 addEventListener('keydown', (e) => {
   const tag = document.activeElement && document.activeElement.tagName; if (tag === 'INPUT') return;
   const k = e.key.toLowerCase();
@@ -2690,7 +2792,7 @@ function updateKeys(dt) {
     keyMoving = false; me.moving = false;
     const tx = Math.floor(me.x), ty = Math.floor(me.y), st0 = seatAt(tx, ty);
     const st = st0 && Math.hypot(me.x - tx - .5, me.y - ty - .5) < .34 && freeAt(tx + .5, ty + .5) ? st0 : null;
-    if (st) { me.x = tx + .5; me.y = ty + .5; me.sitting = true; me.fx = st.fx; me.fy = st.fy; if (st.inst) openInst(st); else if (typeof fpLookAtSeat === 'function') fpLookAtSeat(st); if (st.kind === 'pc') pcSit(); }
+    if (st) { me.x = tx + .5; me.y = ty + .5; me.sitting = true; me.fx = st.fx; me.fy = st.fy; if (st.inst) openInst(st); else if (typeof fpLookAtSeat === 'function') fpLookAtSeat(st); if (st.kind === 'pc') pcSit(); if (st.kind === 'tt') ttTouch(); }
     else if (fpOn) { me.fx = Math.sin(yaw); me.fy = -Math.cos(yaw); }
     sendPos(); lastKeySend = now; track(); updatePlayBtn();
   }
@@ -3008,7 +3110,7 @@ function syncSettingsUI() {
   document.querySelectorAll('#segView button').forEach(b => b.classList.toggle('on', b.dataset.v === (fpOn ? 'fp' : 'top')));
   document.querySelectorAll('#segCb button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.cb));
   document.getElementById('cbNote').textContent = `자동: 이 기기는 ${isChromebook ? '크롬북으로' : '크롬북이 아닌 것으로'} 인식했어요 · 지금: ${cbMode() ? '켜짐 — 마우스 없이 키보드와 터치패드로 다 할 수 있어요' : '꺼짐'}`;
-  document.getElementById('autoNote').textContent = `자동: 이 기기는 ${isTouchDevice ? '터치' : '키보드(WASD·방향키)'}로 움직여요 · 지금: ${({touch:'터치·클릭', keys:'키보드', both:'둘 다'})[moveMode()]}`;
+  document.getElementById('autoNote').textContent = `자동: ${isTouchDevice && !cbMode() ? '터치로' : '마우스 클릭과 WASD·방향키 둘 다로'} 움직여요 · 지금: ${({touch:'클릭·터치만', keys:'WASD·방향키만', both:'클릭 + WASD 둘 다'})[moveMode()]}`;
   document.getElementById('volRange').value = settings.vol;
   const vb = document.getElementById('viewBtn');
   vb.innerHTML = fpOn ? '🗺️<span class="lbl"> 위에서</span>' : '👀<span class="lbl"> 1인칭</span>';
@@ -3159,7 +3261,19 @@ function openModal() {
   refreshModal(); lobby.classList.add('hide'); modal.classList.remove('hide');
 }
 $('modalBack').addEventListener('click', () => { showScreen('scrMain'); mode = null; });
-nameInput.addEventListener('input', () => { draft.name = nameInput.value; $('nameErr').textContent = ''; });
+nameInput.addEventListener('input', () => { draft.name = nameInput.value; $('nameErr').textContent = ''; nameInput.classList.remove('dup'); });
+// is somebody in the classroom already using this name?
+const nameSame = (a, b) => String(a || '').normalize('NFC').replace(/\s+/g, '').toLowerCase() === String(b || '').normalize('NFC').replace(/\s+/g, '').toLowerCase();
+async function nameTaken(nm) {
+  if (mode !== 'class' || fbConfigMissing()) return false;
+  try {
+    const L = await loadFirebase();
+    const snap = await Promise.race([L.get(L.ref(L.db, 'rooms/music-school-' + (ban || 'A') + '/u')), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))]);
+    const us = snap.val() || {};
+    return Object.entries(us).some(([id, u]) => id !== myId && u && nameSame(u.n, nm));
+  } catch (e) { return false; }          // can't check (offline): let them in rather than block the class
+}
+let nameChecking = false;
 $('editBtn').addEventListener('click', openModal);
 let pvTaps = [];
 const T_NAME = '택상쌤', T_COLOR = '#5b8cff', T_ACC = 'gradcap';
@@ -3169,9 +3283,20 @@ $('preview').addEventListener('pointerdown', (e) => {      // no visible reactio
   const t = performance.now(); pvTaps = pvTaps.filter(x => t - x < 3000); pvTaps.push(t);
   if (pvTaps.length >= 5) { pvTaps = []; if (tReady() && mode === 'class') draft.host = true; }
 });
-$('enterBtn').addEventListener('click', () => {
+$('enterBtn').addEventListener('click', async () => {
   const nm = sanitizeText(nameInput.value.trim(), 8);
   if (!nm) { $('nameErr').textContent = '이름을 입력해 주세요'; nameInput.focus(); return; }
+  if (nameChecking) return;
+  if (mode === 'class' && !(entered && nameSame(nm, me.name))) {
+    nameChecking = true; const btn = $('enterBtn'), old = btn.textContent; btn.textContent = '이름 확인 중…'; btn.disabled = true;
+    const taken = await nameTaken(nm);
+    nameChecking = false; btn.textContent = old; btn.disabled = false;
+    if (taken) {
+      nameInput.classList.remove('dup'); void nameInput.offsetWidth; nameInput.classList.add('dup');
+      $('nameErr').textContent = '이름이 중복됩니다! 다른 이름으로 설정해주십시오.'; nameInput.focus(); return;
+    }
+  }
+  nameInput.classList.remove('dup');
   me.host = !!draft.host && tReady() && mode === 'class'; draft.host = false;
   me.name = nm; me.color = draft.color; me.acc = draft.acc;
   try { localStorage.setItem('ppolpol-char', JSON.stringify({ name: me.name, color: me.color, acc: me.acc })); } catch (e) {}
@@ -3361,7 +3486,7 @@ function renderWalker(w, isMe, overlays) {
     if (w.emo) drawEmote(px, py - R*2.1, w.emo, now - w.emoAt);
   });
 }
-const baseOf = { hbench:.6, hplant:.3, desk:.95, chair:.3, pcdesk:.95, office:.3, tdesk:.95, gbench:.25, grand:1.95, stool:.25, drums:1.95, vwall:1, hwall:.7, ubench:.25, upright:1.95 };
+const baseOf = { tt:.95, hbench:.6, hplant:.3, desk:.95, chair:.3, pcdesk:.95, office:.3, tdesk:.95, gbench:.25, grand:1.95, stool:.25, drums:1.95, vwall:1, hwall:.7, ubench:.25, upright:1.95 };
 function render() {
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle = '#e3e7ec'; ctx.fillRect(0, 0, W, H);
@@ -3693,6 +3818,7 @@ function buildFP(THREE) {
         piano.grand = { lidPivot, fallPivot, prop, stand };
         break;
       }
+      case 'tt': box(1.84, .62, .8, M('#8a5a3c'), x + 1, .31, y + .5); box(1.64, .08, .56, M('#2b2d34'), x + 1, .66, y + .32); cyl(.25, .25, .02, M('#111111'), x + .78, .71, y + .3, scene, 28); cyl(.08, .08, .025, M('#e9c46a'), x + .78, .72, y + .3, scene, 16); box(.04, .03, .42, M('#d7d9de'), x + 1.38, .72, y + .3); break;
       case 'stool': cyl(.2, .2, .07, dark, x + .5, .5, y + .5); cyl(.03, .03, .46, metal, x + .5, .24, y + .5, scene, 8); cyl(.2, .22, .02, metal, x + .5, .01, y + .5); break;
       case 'drums': {
         const shell = M('#2f6fb0', .35, .2), head = M('#f4f1ea', .6), ch = M('#c9ccd3', .3, .8), gold = M('#e6b84a', .3, .75);
@@ -4089,12 +4215,13 @@ let last = performance.now();
    ===================================================================== */
 const MG_COUNT = 30;
 const MG_GAMES = {
-  1: { key: 'jump', name: '점프맵', icon: '🦘', title: '🦘 점프맵 · 같이 올라가요!', info: '꼭대기 🏁에 먼저 오르면 1등!<br>발차기는 20초에 한 번' },
+  1: { key: 'jump', name: '점프맵', icon: '🦘', title: '🦘 점프맵 · 같이 올라가요!', info: '꼭대기 🏁에 먼저 오르면 1등!<br>발차기는 5초에 한 번' },
   2: { key: 'ox', name: 'OX 퀴즈', icon: '⭕', title: '⭕❌ 음악 OX 퀴즈 · 끝까지 살아남아요!', info: '음악 문제 5개!<br>정답 쪽 발판 위에 서 있어요' },
   4: { key: 'rhythm', name: '리듬 합주', icon: '🎼', title: '🎼 리듬 합주 · 지휘자와 함께 연주해요!', info: '각자 악기를 맡아 합주해요<br>막대가 선에 닿을 때 눌러요' },
-  7: { key: 'chase', name: '술래잡기', icon: '🔑', title: '🔑 술래잡기 · 열쇠로 학교를 탈출하라!', info: '술래를 피해 같은 색 열쇠로<br>문을 열고 탈출해요' },
+  7: { key: 'chase', name: '술래잡기', icon: '🔑', title: '🔑 술래잡기 · 열쇠로 학교를 탈출하라!', info: '열쇠 2개 이상으로 문을 열고 탈출!<br>도망자는 하트 2개 (두 번 맞으면 탈락)' },
   6: { key: 'mingle', name: '둥글게 둥글게', icon: '🎠', title: '🎠 둥글게 둥글게 · 숫자만큼 모여서 방으로!', info: '음악이 멈추면 숫자만큼<br>모여서 방에 들어가요' },
-  5: { key: 'bell', name: '도전 음악벨', icon: '🔔', title: '🔔 도전! 음악벨 · 30문제 골든벨!', info: '단답형 음악 문제 30개!<br>틀리면 응원석에서 응원해요' },
+  5: { key: 'bell', name: '도전 음악벨', icon: '🔔', title: '🔔 도전! 음악벨 · 12문제 골든벨!', info: '5지선다 음악 문제 12개!<br>10번부터는 한 명 남을 때까지' },
+  8: { key: 'note', name: '음표 피하기', icon: '🎹', title: '🎹 음표 피하기 · 건반으로 순간이동!', info: '계이름 자리로 건반을 눌러 이동!<br>3초 → 0.5초까지 살아남아요' },
   3: { key: 'hole', name: '뽈뽈 먹방', icon: '😮', title: '😮 뽈뽈 먹방 · 음악실을 통째로 삼켜요!', info: '먹을수록 입이 커져요!<br>1분 안에 음악실을 통째로!' }
 };
 let mgGame = 1;                     // which minigame is open
@@ -4348,7 +4475,7 @@ $('mgStartBtn').addEventListener('click', () => {
     const st = { phase: 'playing', round, startAt: mgNow() + (mgGame === 4 ? 6500 : 3500), beat: mgNow(), players: roster };
     if (mgGame === 2) { st.qs = pickOX(); st.dur = OX_TOTAL; }
     if (mgGame === 3) { st.seed = 1 + Math.floor(Math.random()*1e9); st.dur = HOLE_DUR; }
-    if (mgGame === 4) { const sg = rhLobbySong && songFromSpecCached(rhLobbySong); if (!sg) return; const { dur, t, ...spec } = rhLobbySong; st.song = spec; const rl = spec.kind === 'lib' && RH_REC[spec.id] ? RH_REC[spec.id].len + 6 : 0; st.dur = Math.round(Math.max(sg.dur, rl)*1000) + 4000; }
+    if (mgGame === 4) { const sg = rhLobbySong && songFromSpecCached(rhLobbySong); if (!sg) return; const { dur, t, ...spec } = rhLobbySong; st.song = spec; const rl = spec.kind === 'lib' && RH_REC[spec.id] ? Math.min(RH_REC[spec.id].len, RH_MAX) + 6 : 0; st.dur = Math.round(Math.max(sg.dur, rl)*1000) + 4000; }
     return st;
   }).catch((e) => { toast('게임을 시작하지 못했어요 · ' + (/permission/i.test(String(e && (e.code || e.message))) ? 'Firebase 규칙을 확인해 주세요' : '다시 눌러 주세요')); renderMgLobby(); });
 });
@@ -4440,6 +4567,7 @@ function pcStartGame() {
       st.g = { ph: 'intro', k: 0, at: st.startAt, until: st.startAt + BELL_PH.intro };
     }
     if (g === 6) st.g = { ph: 'intro', rd: 0, at: st.startAt, until: st.startAt + MM_PH.intro };
+    if (g === 8) st.g = { ph: 'intro', k: -1, at: st.startAt, until: st.startAt + NT_PH.intro, out: {} };
     if (g === 7) {          // half taggers, half runners (an odd one out runs)
       const ks = Object.keys(roster).filter(k => !roster[k].h);
       for (let i = ks.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i + 1)); [ks[i], ks[j]] = [ks[j], ks[i]]; }
@@ -4448,7 +4576,7 @@ function pcStartGame() {
       st.seed = 1 + Math.floor(Math.random()*1e9); st.g = chInitialG(pl, st.startAt);
       st.g.until = st.startAt + CH.INTRO;
     }
-    if (g === 4) { const sg = songFromSpecCached(rhLobbySong); if (!sg) return; const { dur, t, ...spec } = rhLobbySong; st.song = spec; const rl = spec.kind === 'lib' && RH_REC[spec.id] ? RH_REC[spec.id].len + 6 : 0; st.dur = Math.round(Math.max(sg.dur, rl)*1000) + 4000; }
+    if (g === 4) { const sg = songFromSpecCached(rhLobbySong); if (!sg) return; const { dur, t, ...spec } = rhLobbySong; st.song = spec; const rl = spec.kind === 'lib' && RH_REC[spec.id] ? Math.min(RH_REC[spec.id].len, RH_MAX) + 6 : 0; st.dur = Math.round(Math.max(sg.dur, rl)*1000) + 4000; }
     return st;
   }).then(() => { closePcPop(); }).catch((e) => { toast('게임을 시작하지 못했어요 · ' + (/permission/i.test(String(e && (e.code || e.message))) ? 'Firebase 규칙을 확인해 주세요' : '다시 눌러 주세요')); renderPcPop(); });
 }
@@ -4469,8 +4597,19 @@ function unwatchClassGames() { for (const u of clsUnsubs) { try { u(); } catch (
 function classGameCheck(id) {        // a game started (or is running and I'm on its list) → join it with my classroom look
   if (!entered || mode !== 'class' || mgOn || clsJoining) return;
   const key = MG_GAMES[id].key, st = clsState[key];
-  if (!st || st.phase !== 'playing' || mgAbandoned(st) || !st.players || !st.players[nameKey(me.name)]) return;
+  if (!st || st.phase !== 'playing' || mgAbandoned(st) || !st.players) return;
   if (st.round === clsJoinedRound) return;     // I already played this round (and left it)
+  if (!st.players[nameKey(me.name)]) {          // came in after the start: watch, join next time
+    if (clsLateTold !== st.round) { clsLateTold = st.round; toast(`${MG_GAMES[id].icon} ${MG_GAMES[id].name} 진행 중이에요 · 다음 판부터 함께할 수 있어요`); }
+    return;
+  }
+  // I'm on the list but the game started a while ago (my tab dropped and I came back) → ask first
+  if (mgNow() - (st.startAt || 0) > 10000 && !clsAsked[st.round]) {
+    if (clsAskOpen) return;
+    clsAskOpen = true;
+    mgAskRejoin(id, (yes) => { clsAskOpen = false; clsAsked[st.round] = yes ? 'yes' : 'no'; if (!yes) clsJoinedRound = st.round; else classGameCheck(id); });
+    return;
+  }
   clsJoining = true; clsJoinedRound = st.round;
   closePcPop(); closeInst(); closeChat(); if (typeof closePop === 'function') closePop();
   clsLookKeep = { n: mgLook.n, c: mgLook.c };
@@ -4484,7 +4623,21 @@ function classGameCheck(id) {        // a game started (or is running and I'm on
     $('mgStopBtn').classList.toggle('hide', !(J && me.host));
   });
 }
-let clsJoinedRound = '';
+let clsJoinedRound = '', clsLateTold = '', clsAskOpen = false; const clsAsked = {};
+function mgAskRejoin(id, done) {
+  let el = $('rejoinPop');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'rejoinPop';
+    el.innerHTML = '<div class="rjBox"><div class="rjIc"></div><div class="rjT"></div><div class="rjS">게임 도중에 연결이 끊겼던 것 같아요.<br>다시 들어가면 하던 곳부터 이어서 할 수 있어요.</div><div class="rjBtns"><button class="rjNo">교실에 있을래요</button><button class="rjYes">다시 참여하기</button></div></div>';
+    document.body.appendChild(el);
+  }
+  el.querySelector('.rjIc').textContent = MG_GAMES[id].icon;
+  el.querySelector('.rjT').textContent = `${MG_GAMES[id].name} 진행 중이에요! 다시 참여할까요?`;
+  el.classList.remove('hide');
+  const close = (yes) => { el.classList.add('hide'); el.querySelector('.rjYes').onclick = el.querySelector('.rjNo').onclick = null; done(yes); };
+  el.querySelector('.rjYes').onclick = () => close(true);
+  el.querySelector('.rjNo').onclick = () => close(false);
+}
 function mgFromClassEnd() {
   if (clsLookKeep) { mgLook.n = clsLookKeep.n; mgLook.c = clsLookKeep.c; clsLookKeep = null; }
   mgHostMode = false; mgMode = 'off';
@@ -4536,10 +4689,10 @@ const JMAP = (() => {
 
 /* ---------------- jump map: game state, physics ---------------- */
 const JR = .3, JH = 1.0, JEYE = .82, JG = 22, JV = 8.6, JSPD = 4.6;
-const KICK_CD = 20, KICK_FREEZE = .7, KICK_R = 1.9;
+const KICK_CD = 5, KICK_FREEZE = .7, KICK_R = 1.9;
 let J = null;                        // current game
 let JT = null;                       // three.js stuff (built once)
-function startGame(opt) { if (mgGame === 7) startChase(opt); else if (mgGame === 6) startMingle(opt); else if (mgGame === 5) startBell(opt); else if (mgGame === 2) startOX(opt); else if (mgGame === 3) startHole(opt); else if (mgGame === 4) startRhythm(opt); else startJump(opt); }
+function startGame(opt) { if (mgGame === 8) startNote(opt); else if (mgGame === 7) startChase(opt); else if (mgGame === 6) startMingle(opt); else if (mgGame === 5) startBell(opt); else if (mgGame === 2) startOX(opt); else if (mgGame === 3) startHole(opt); else if (mgGame === 4) startRhythm(opt); else startJump(opt); }
 function joinNext() { audio(); if (mgMode === 'off') { if (mgGame === 4) rhOfflineStart(); else startGame({ online: false }); } else openMgLobby(); }
 // 점프맵 view: 광각 (default) · 기본 · 3인칭 — button 🔭 or the V key, remembered on this device
 const J_VIEWS = [{ id: 'wide', name: '광각', fov: 100 }, { id: 'fp', name: '기본', fov: 72 }, { id: 'tp', name: '3인칭', fov: 80 }];
@@ -4562,6 +4715,7 @@ function startJump(opt) {
     remotes: new Map(), chan: null, lastSend: 0, lastSent: null, lastSave: 0, lastBeat: 0, oob: false, best: 0
   };
   if (opt.resume) { J.p.x = opt.resume.x; J.p.y = opt.resume.y; J.p.z = opt.resume.z; J.startAt = 0; J.localStart = 0; }
+  if (opt.online && mgHostMode) { J.spec = J.specAll = true; specIdx = -1; }      // 택상쌤 = 관전 + 관리
   openArena(opt, loadJumpScene);
 }
 function openArena(opt, loadScene) {
@@ -4582,6 +4736,7 @@ function openArena(opt, loadScene) {
   hideMgPop();
   const ox = J.kind === 'ox';
   $('mgKick').classList.toggle('hide', ox); $('oxCard').classList.toggle('hide', !ox); $('mgHeight').classList.toggle('hide', ox);
+  if (J.spec) { $('mgCross').classList.add('hide'); $('mgPad').classList.add('hide'); $('mgActs').classList.add('hide'); $('mgViewBtn').classList.add('hide'); $('mgHelp').textContent = '👑 관리자 화면 · ← → 로 학생 시점, ↑ 로 전체 보기'; specShow(true); }
   $('mgTitle').textContent = `${MG_GAMES[J.game].icon} ${MG_GAMES[J.game].name}`;
   $('mgDark').style.opacity = '0';
   loadScene().then((T3) => {
@@ -4597,7 +4752,7 @@ function exitJump(toMain = true) { if (typeof rhRecStop === 'function') rhRecSto
   const j = J; J = null; mgOn = false; document.body.classList.remove('mgOn');
   if (j.chan && sb) sb.removeChannel(j.chan);
   if (j.T) { for (const r of j.remotes.values()) j.T.scene.remove(r.m); if (j.T.me) { j.T.scene.remove(j.T.me); j.T.me = null; } }
-  $('mgViewBtn').classList.add('hide');
+  $('mgViewBtn').classList.add('hide'); specShow(false); ntHide(); if (typeof chMission === 'function') chMission(false); if ($('rhX2')) $('rhX2').classList.add('hide');
   if (document.pointerLockElement) document.exitPointerLock();
   jHeld.clear(); padDir = null; renderPad();
   $('mg').classList.add('hide'); $('mg').classList.remove('flat'); document.body.classList.remove('mgFlat'); $('holeRank').classList.add('hide'); $('rhBoard').classList.add('hide'); $('bellCard').classList.add('hide'); $('bellIn').classList.add('hide'); $('mmCard').classList.add('hide'); $('mmActs').classList.add('hide'); $('chCard').classList.add('hide'); $('chActs').classList.add('hide'); $('rhPodium').classList.add('hide'); $('mgCross').classList.remove('hide'); hideMgPop();
@@ -4637,6 +4792,7 @@ function jInput() {
   return { f, s, turn: cb ? (h('arrowright') ? 1 : 0) - (h('arrowleft') ? 1 : 0) : 0, look: cb ? ((h('q') || h('pageup')) ? 1 : 0) - ((h('z') || h('pagedown')) ? 1 : 0) : 0 };
 }
 function jStep(dt) {
+  if (J.spec) return;                 // spectators don't move
   const P = J.p, inp = jInput();
   if (inp.turn) J.yaw += inp.turn*2.3*dt;
   if (inp.look) J.pitch = Math.max(-1.2, Math.min(1.1, J.pitch + inp.look*1.3*dt));
@@ -4718,10 +4874,11 @@ function reachGoal() {
 function onGameState(st) {
   if (!J) return;
   if (st && st.stopped && st.stopped === J.round) { if (!J.stopping) { toast('🛑 선생님이 게임을 중단했어요 · 교실로 돌아가요'); exitJump(); } return; }
-  if (st.round !== J.round) { if (!J.winner || J.kind === 'bell' || J.kind === 'mingle' || J.kind === 'chase') { toast('게임이 끝났어요'); exitJump(); } return; }
+  if (st.round !== J.round) { if (!J.winner || J.kind === 'bell' || J.kind === 'mingle' || J.kind === 'chase' || J.kind === 'note') { toast('게임이 끝났어요'); exitJump(); } return; }
   if (J.kind === 'bell') { bellOnState(st); return; }
   if (J.kind === 'mingle') { mmOnState(st); return; }
   if (J.kind === 'chase') { chOnState(st); return; }
+  if (J.kind === 'note') { ntOnState(st); return; }
   if (st.phase === 'ended' && st.winner && !J.winner) showWinner(st.winner.n, performance.now() + Math.max(0, (st.endAt || mgNow()) - mgNow()));
   if (st.startAt) J.startAt = st.startAt;
 }
@@ -4747,6 +4904,7 @@ function joinJumpNet() {
    .on('broadcast', { event: 'th' }, ({ payload }) => { if (J === j && J.kind === 'chase') chOnThrow(payload); })
    .on('broadcast', { event: 'sw' }, ({ payload }) => { if (J === j && J.kind === 'chase') chOnSwing(payload); })
    .on('broadcast', { event: 'stn' }, ({ payload }) => { if (J === j && J.kind === 'chase') chOnStun(payload); })
+   .on('broadcast', { event: 'np' }, ({ payload }) => { if (J === j && J.kind === 'note') ntOnPress(payload); })
    .on('broadcast', { event: 'hc' }, ({ payload }) => { if (J === j && J.kind === 'bell') bellOnHelpMsg(payload); })
    .on('broadcast', { event: 'hp' }, ({ payload }) => { if (J === j && J.kind === 'bell') bellOnHelpReq(payload); })
    .subscribe((st) => { if (J !== j) return; if (st === 'SUBSCRIBED') { c.track(myGameMeta()); jSendPos(true); } });
@@ -4828,7 +4986,7 @@ function onJKick(p) {
   } else if (p.t && J.remotes.get(p.t)) { J.remotes.get(p.t).kickedAt = t; thwack(v*.6); }
 }
 function jSendPos(force) {
-  if (!J || !J.chan) return;
+  if (!J || !J.chan || J.specAll) return;      // 택상쌤 (관리자 관전) sends no body
   const t = performance.now(), P = J.p, s = [Math.round(P.x*100)/100, Math.round(P.y*100)/100, Math.round(P.z*100)/100, Math.round(J.yaw*100)/100];
   if (J.kind === 'hole') s.push(Math.round(J.R*100)/100);
   const L = J.lastSent, moved = !L || Math.abs(L[0] - s[0]) + Math.abs(L[1] - s[1]) + Math.abs(L[2] - s[2]) > .03 || Math.abs(L[3] - s[3]) > .06 || L[4] !== s[4];
@@ -4983,8 +5141,20 @@ function jFrame(t) {
   // camera (광각 / 기본 = first person, 3인칭 = behind me) + my foot
   const V = J.kind === 'jump' ? J_VIEWS[jView] : J_VIEWS[1];
   if (JT.cam.fov !== V.fov) { JT.cam.fov = V.fov; JT.cam.updateProjectionMatrix(); }
-  const third = V.id === 'tp';
-  if (third) {
+  const third = V.id === 'tp' && !J.spec;
+  if (J.spec) {                      // 관전: behind the chosen player, or circling the whole tower
+    const tg = specTarget();
+    if (tg) {
+      const yw = tg.yaw || 0, d = 4, lim = JA - .25;
+      JT.cam.position.set(Math.max(-lim, Math.min(lim, tg.x - Math.sin(yw)*d)), Math.max(.4, tg.y + JEYE + 1.2), Math.max(-lim, Math.min(lim, tg.z + Math.cos(yw)*d)));
+      JT.cam.lookAt(tg.x, tg.y + 1, tg.z);
+    } else {
+      let top = 2; for (const r of J.remotes.values()) top = Math.max(top, r.y || 0);
+      const a = T*.12, R0 = JA - .6;           // a corner inside the room, above the highest friend, looking down at the tower
+      JT.cam.position.set(Math.cos(a)*R0, top + 6, Math.sin(a)*R0); JT.cam.lookAt(0, Math.max(0, top - 4), 0);
+    }
+    if (JT.me) JT.me.visible = false;
+  } else if (third) {
     const cp = Math.cos(J.pitch), lx = Math.sin(J.yaw)*cp, ly = Math.sin(J.pitch), lz = -Math.cos(J.yaw)*cp, d = 3.3, lim = JA - .25;
     const hy = P.y + JEYE + .2;
     JT.cam.position.set(Math.max(-lim, Math.min(lim, P.x - lx*d)), Math.max(.3, hy - ly*d + .45), Math.max(-lim, Math.min(lim, P.z - lz*d)));
@@ -4997,7 +5167,7 @@ function jFrame(t) {
     JT.cam.position.set(P.x, P.y + JEYE, P.z); JT.cam.rotation.set(J.pitch, -J.yaw, 0);
     if (JT.me) JT.me.visible = false;
   }
-  const kk = third ? -1 : T - J.kickAnim;
+  const kk = third || J.spec ? -1 : T - J.kickAnim;
   if (kk >= 0 && kk < .55) { const a = Math.sin(kk/.55*Math.PI); JT.myFoot.visible = true; JT.myFoot.position.set(.18, -.62 + a*.3, -.25 - a*.45); JT.myFoot.rotation.x = -.4 - a*.5; }
   else JT.myFoot.visible = false;
   if (JT.gold) JT.gold.material.emissive.setRGB(.25 + .15*Math.sin(T*3), .18, 0);
@@ -5009,8 +5179,8 @@ function jFrame(t) {
 }
 function updateJHud(T) {
   if (J.kind === 'ox') { oxHud(T); return; }
-  const P = J.p;
-  $('mgHeight').textContent = `📏 ${Math.max(0, P.y).toFixed(1)}m / ${JMAP.top.toFixed(0)}m`;
+  const P = J.spec ? (specTarget() || { y: Math.max(0, ...[...J.remotes.values()].map(r => r.y || 0)) }) : J.p;
+  $('mgHeight').textContent = `📏 ${Math.max(0, P.y).toFixed(1)}m / ${JMAP.top.toFixed(0)}m${J.spec && !specTarget() ? ' (가장 높은 친구)' : ''}`;
   const msg = $('mgMsg');
   if (J.winner) {
     const s = Math.max(0, Math.ceil((J.endAt - performance.now())/1000));
@@ -5088,7 +5258,7 @@ addEventListener('keyup', (e) => jHeld.delete(e.key.toLowerCase()));
 addEventListener('blur', () => jHeld.clear());
 let jDrag = null;
 mgCanvas.addEventListener('pointerdown', (e) => {
-  if (!J || J.kind === 'hole') return;
+  if (!J || J.kind === 'hole' || J.spec) return;
   if (e.pointerType === 'mouse' && !cbMode()) {
     if (document.pointerLockElement !== mgCanvas) { try { const r = mgCanvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (err) {} return; }
     if (e.button === 0) doKick();
@@ -5186,7 +5356,7 @@ const OXMAP = (() => {
   const W = 18, H = 17.6;
   const stage = { x0: 1, x1: 17, z0: 2.7, z1: 12.3 };
   const mid = 9, FW = .35;                                 // yellow centre stripe: standing on it counts as neither side
-  const stand = { x0: 1.6, x1: 16.4, z0: 14.3, z1: 16.8 };
+  const stand = { x0: 1.6, x1: 13.2, z0: 14.3, z1: 16.8 }, gold = { x0: 14.1, x1: 16.6, z0: 14.3, z1: 16.8 };   // gold = 택상쌤 관전석
   const cols = 4, rows = 5;
   const tiles = [];
   for (const [side, x0, x1] of [['O', stage.x0, mid - FW], ['X', mid + FW, stage.x1]])
@@ -5195,7 +5365,7 @@ const OXMAP = (() => {
       tiles.push({ side, x0: x0 + i*tw, z0: stage.z0 + j*th, w: tw, h: th, open: 0, seed: (i*7 + j*13) % 5 });
     }
   const outside = (P) => !isFinite(P.x + P.z) || P.x < -1 || P.x > W + 1 || P.z < -1 || P.z > H + 1;
-  return { W, H, stage, mid, FW, stand, tiles, outside, spawn: { x: mid, y: 0, z: 7.5 } };
+  return { W, H, stage, mid, FW, stand, gold, tiles, outside, spawn: { x: mid, y: 0, z: 7.5 } };
 })();
 const oxClock = () => !J ? 0 : J.online ? mgNow() - J.startAt : performance.now() - J.localStart;
 const oxSide = (x) => x < OXMAP.mid - OXMAP.FW ? 'O' : x > OXMAP.mid + OXMAP.FW ? 'X' : '-';
@@ -5209,8 +5379,9 @@ function startOX(opt) {
     p: { x: M.mid + side*(1.2 + Math.random()*6), y: 0, z: M.stage.z0 + .8 + Math.random()*(M.stage.z1 - M.stage.z0 - 1.6) },
     fx: 0, fy: 1, yaw: Math.PI, pitch: 0, moving: false, phase: 0, tgt: null,
     ended: false, winner: null, endAt: 0, remotes: new Map(), chan: null, lastSend: 0, lastSent: null, lastSave: 0, lastBeat: 0, oob: false,
-    out: false, score: 0, oxJudged: -1, falling: 0, result: null, T: null
+    out: false, score: 0, oxJudged: -1, falling: 0, result: null, T: null, host: !!(opt.online && mgHostMode)
   };
+  if (J.host) { J.out = true; J.p = { x: (M.gold.x0 + M.gold.x1)/2, y: 0, z: (M.gold.z0 + M.gold.z1)/2 }; J.fx = 0; J.fy = -1; }   // 택상쌤 watches from the gold seat
   const r = opt.resume;
   if (r) {
     J.score = Number(r.s) || 0; J.oxJudged = Number.isFinite(r.k) ? r.k : -1;
@@ -5237,7 +5408,7 @@ function openOX2D(opt) {
   o2Last = performance.now(); requestAnimationFrame(o2Frame);
 }
 function placeOnStand() {
-  const S = OXMAP.stand;
+  const S = J.host ? OXMAP.gold : OXMAP.stand;
   J.p = { x: S.x0 + .8 + Math.random()*(S.x1 - S.x0 - 1.6), y: 0, z: S.z0 + .5 + Math.random()*(S.z1 - S.z0 - 1) };
   J.fx = 0; J.fy = -1; J.yaw = 0; J.tgt = null;
 }
@@ -5265,6 +5436,10 @@ function oxStep(dt) {
   // judging: the moment the time is up
   if (ph.ph === 'reveal' && J.oxJudged < ph.k) {
     J.oxJudged = ph.k;
+    if (!J.out && inRect(M.stage, P.x, P.z) && oxSide(P.x) === '-') {      // nobody stays on the yellow stripe: slide to the nearer side
+      const d = P.x < M.mid ? -1 : P.x > M.mid ? 1 : (Math.random() < .5 ? -1 : 1);
+      P.x = M.mid + d*(M.FW + .3); J.tgt = null;
+    }
     if (!J.out) {
       const ok = inRect(M.stage, P.x, P.z) && oxSide(P.x) === oxAnswer(ph.k);
       if (ok) { J.score++; toast('정답! 통과 🎉'); } else { J.falling = t; J.tgt = null; }
@@ -5313,11 +5488,14 @@ function oxHud() {
   if (ph.ph === 'count') { card.classList.add('hide'); msg.innerHTML = `${Math.ceil(ph.left/1000)}<small>정답이라고 생각하는 쪽 발판에 서 있어요!</small>`; return; }
   card.classList.remove('hide');
   const k = Math.min(ph.k, OX_N - 1), q = OX_Q[J.qs[k]];
-  const head = `<div class="oxNo">문제 ${k + 1} / ${OX_N}${J.out ? ' · 👀 관전 중' : ''}</div><div class="oxText">${escapeHTML(q[0])}</div>`;
+  const head = `<div class="oxNo">문제 ${k + 1} / ${OX_N}${J.host ? ' · 👑 택상쌤 관전석' : J.out ? ' · 👀 관전 중' : ''}</div><div class="oxText">${escapeHTML(q[0])}</div>`;
   if (ph.ph === 'ask') {
     const sec = Math.ceil(ph.left/1000), pct = ph.left/OX_ASK*100;
     card.className = 'ask' + (sec <= 3 ? ' hurry' : '');
     card.innerHTML = head + `<div class="oxBar"><i style="width:${pct}%"></i></div><div class="oxSec">${sec}</div>`;
+  } else if (J.host) {             // 택상쌤 screen: the question only, no answer
+    card.className = 'ask';
+    card.innerHTML = head + `<div class="oxSec" style="font-size:18px">정답 발표 중…</div>`;
   } else {
     card.className = 'rev ' + (q[1] === 'O' ? 'isO' : 'isX');
     card.innerHTML = head + `<div class="oxAns">정답은 ${q[1] === 'O' ? '⭕' : '❌'}</div><div class="oxWhy">${escapeHTML(q[2])}</div>`;
@@ -5347,10 +5525,11 @@ function o2Move(dt) {
   else if (J.tgt) { const dx = J.tgt.x - P.x, dz = J.tgt.z - P.z, d = Math.hypot(dx, dz); if (d < .06) J.tgt = null; else { mx = dx/d; mz = dz/d; } }
   const can = J.online ? mgNow() >= J.startAt : performance.now() >= J.localStart;
   if (!can || J.ended || J.falling) { mx = mz = 0; J.tgt = null; }
+  if (!J.out && oxPhase().ph === 'reveal') { mx = mz = 0; J.tgt = null; }        // the answer is out: everybody on the stage freezes
   const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
   J.moving = !!(mx || mz);
   if (J.moving) {
-    const sp = 4.3*dt, R = J.out ? M.stand : M.stage, pad = .3;
+    const sp = 4.3*dt, R = J.host ? M.gold : J.out ? M.stand : M.stage, pad = .3;
     let nx = P.x + mx*sp, nz = P.z + mz*sp;
     if (J.tgt && Math.hypot(J.tgt.x - P.x, J.tgt.z - P.z) < sp) { nx = J.tgt.x; nz = J.tgt.z; }
     P.x = Math.max(R.x0 + pad, Math.min(R.x1 - pad, nx)); P.z = Math.max(R.z0 + pad, Math.min(R.z1 - pad, nz));
@@ -5428,8 +5607,16 @@ function o2Draw(T, dt) {
   for (let i = 0; i < 3; i++) { g.fillStyle = i % 2 ? '#a77d54' : '#b98b5e'; g.fillRect(X(S.x0), X(S.z0 + i*(S.z1 - S.z0)/3), X(S.x1 - S.x0), X((S.z1 - S.z0)/3)); }
   g.fillStyle = '#d6dde8'; g.fillRect(X(S.x0 - .3), X(S.z0 - .38), X(S.x1 - S.x0 + .6), Math.max(2, X(.1)));
   for (let x = S.x0 - .3; x <= S.x1 + .3; x += 1.2) g.fillRect(X(x) - 1, X(S.z0 - .45), 2, X(.25));
-  g.fillStyle = '#ffd23f'; rr(g, X(8), X(S.z1 + .05), X(2), X(.5), X(.25)); g.fill();
-  g.fillStyle = '#3b2f2a'; g.font = `${Math.max(9, X(.34))}px Jua, sans-serif`; g.fillText('👀 관전대', X(9), X(S.z1 + .31));
+  const smid = (S.x0 + S.x1)/2;
+  g.fillStyle = '#ffd23f'; rr(g, X(smid - 1), X(S.z1 + .05), X(2), X(.5), X(.25)); g.fill();
+  g.fillStyle = '#3b2f2a'; g.font = `${Math.max(9, X(.34))}px Jua, sans-serif`; g.fillText('👀 관전대', X(smid), X(S.z1 + .31));
+  // 택상쌤's gold seat
+  const G2 = M.gold, gg = g.createLinearGradient(0, X(G2.z0), 0, X(G2.z1)); gg.addColorStop(0, '#ffe38a'); gg.addColorStop(.5, '#f5b82e'); gg.addColorStop(1, '#d99a12');
+  g.fillStyle = '#9a6a10'; rr(g, X(G2.x0 - .25), X(G2.z0 - .25), X(G2.x1 - G2.x0 + .5), X(G2.z1 - G2.z0 + .5), X(.3)); g.fill();
+  g.fillStyle = gg; rr(g, X(G2.x0), X(G2.z0), X(G2.x1 - G2.x0), X(G2.z1 - G2.z0), X(.2)); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.45)'; for (let i = 0; i < 4; i++) { const sx = X(G2.x0 + .3 + i*.62), sy = X(G2.z0 + .3 + (i % 2)*.4); g.beginPath(); g.arc(sx, sy, Math.max(1, X(.05)), 0, Math.PI*2); g.fill(); }
+  g.fillStyle = '#ffd23f'; rr(g, X((G2.x0 + G2.x1)/2 - 1.15), X(G2.z1 + .05), X(2.3), X(.5), X(.25)); g.fill();
+  g.fillStyle = '#5a3d00'; g.fillText('👑 택상쌤 관전석', X((G2.x0 + G2.x1)/2), X(G2.z1 + .31));
   // tap target
   if (J.tgt) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 2; g.beginPath(); g.ellipse(X(J.tgt.x), X(J.tgt.z), X(.32), X(.16), 0, 0, Math.PI*2); g.stroke(); }
   // characters (back to front)
@@ -5459,7 +5646,7 @@ function o2Draw(T, dt) {
 // tap / click to walk
 mg2d.addEventListener('pointerdown', (e) => {
   if (!J || J.kind !== 'ox' || J.falling || J.ended) return;
-  const { s, ox, oy } = o2View, x = (e.clientX - ox)/s, z = (e.clientY - oy)/s, R = J.out ? OXMAP.stand : OXMAP.stage;
+  const { s, ox, oy } = o2View, x = (e.clientX - ox)/s, z = (e.clientY - oy)/s, R = J.host ? OXMAP.gold : J.out ? OXMAP.stand : OXMAP.stage;
   J.tgt = { x: Math.max(R.x0 + .3, Math.min(R.x1 - .3, x)), z: Math.max(R.z0 + .3, Math.min(R.z1 - .3, z)) };
   $('mgHelp').style.opacity = '0';
 });
@@ -5598,15 +5785,18 @@ function startHole(opt) {
     J.score = Number(r.s) || 0; J.R = holeRofScore(J.score); J.out = !!r.o;
     J.p.x = jnum(r.x, 1, HW - 1, J.p.x); J.p.z = jnum(r.z, 1, HH - 1, J.p.z);
     holeApplyEatenStr(r.e);
+    if (J.out) { J.spec = true; specIdx = 0; }
     if (mgL) mgL.get(mgL.ref(mgL.db, mgSavePath().replace(/\/$/, ''))).then((s) => {
       const all = (s && s.val && s.val()) || {};
       for (const k of Object.keys(all)) if (all[k] && all[k].r === J.round) holeApplyEatenStr(all[k].e);
     }).catch(() => {});
   }
+  if (opt.online && mgHostMode) { J.out = true; J.spec = J.specAll = true; J.host = true; specIdx = -1; }     // 택상쌤 = 관전 + 관리 (맵 전체)
   mgOn = true; document.body.classList.add('mgOn');
   lobby.classList.add('hide');
   $('mg').classList.remove('hide', 'flat');
   $('mgCross').classList.add('hide');
+  if (J.spec) specShow(true);
   $('mgWho').classList.toggle('hide', !J.online);
   $('mgPad').classList.add('hide'); $('mgActs').classList.add('hide'); $('oxCard').classList.add('hide');
   $('mgHeight').classList.remove('hide'); $('holeRank').classList.remove('hide');
@@ -5698,14 +5888,16 @@ function onHoleEaten(p) {
   const r = J.remotes.get(p.id);
   if (r && r.out) return;                 // I already swallowed them first
   J.out = true; J.eatenBy = p.id; J.steer = null;
-  hurtFlash(); toast(`${r ? r.n.replace(/^👑 /, '') : '친구'}님에게 먹혔어요! 😵 남은 게임을 구경해요`);
+  J.spec = true; specIdx = Math.max(0, specList().indexOf(r)); specShow(true);        // watch the others: ◀ ▶ to switch
+  hurtFlash(); toast(`${r ? r.n.replace(/^👑 /, '') : '친구'}님에게 먹혔어요! 😵 ◀ ▶ 로 친구들 시점에서 구경해요`);
   if (J.T) J.T.setOut(myId);
   jSendPos(true); if (J.chan) J.chan.track(myGameMeta());
 }
 function holeFinish(cleared) {
-  const list = [{ n: mgLook.n, s: J.score, me: true, out: J.out }];
+  const list = J.host ? [] : [{ n: mgLook.n, s: J.score, me: true, out: J.out }];
   for (const r of J.remotes.values()) list.push({ n: r.n.replace(/^👑 /, ''), s: r.ts || 0, out: !!r.out });
   list.sort((a, b) => b.s - a.s);
+  if (!list.length) list.push({ n: '-', s: 0 });
   J.result = { list, cleared }; J.ended = true; J.winner = list[0].n; J.endAt = performance.now() + 10000;
   const a = audio(); if (a) [523, 659, 784, 1047].forEach((f, i) => tone(a, a.currentTime + i*.12, f, f, .3, .2, .35, 'triangle'));
 }
@@ -5733,7 +5925,7 @@ function h3Hud() {
   const remain = J.objs.reduce((n, o) => n + (o.gone ? 0 : 1), 0);
   $('mgHeight').textContent = `⏱ ${mm}:${String(ss).padStart(2, '0')} · ⭐ ${J.score} · 남은 물건 ${remain}`;
   if (J.online) $('mgWho').textContent = `😮 ${(J.out ? 0 : 1) + [...J.remotes.values()].filter(r => !r.out).length}명 남음`;
-  const list = [{ n: mgLook.n, s: J.score, me: true, out: J.out }, ...[...J.remotes.values()].map(r => ({ n: r.n.replace(/^👑 /, ''), s: r.ts || 0, out: r.out }))].sort((a, b) => b.s - a.s);
+  const list = [...(J.host ? [] : [{ n: mgLook.n, s: J.score, me: true, out: J.out }]), ...[...J.remotes.values()].map(r => ({ n: r.n.replace(/^👑 /, ''), s: r.ts || 0, out: r.out }))].sort((a, b) => b.s - a.s);
   $('holeRank').innerHTML = '<b>🏆 순위</b>' + list.slice(0, 5).map((p, i) => `<div class="${p.me ? 'me' : ''}"><span>${i + 1}</span>${escapeHTML(p.n)}${p.out ? ' 😵' : ''}<em>${p.s}</em></div>`).join('');
   if (J.result) {
     const s = Math.max(0, Math.ceil((J.endAt - performance.now())/1000)), R = J.result.list;
@@ -5743,7 +5935,8 @@ function h3Hud() {
       : `🎉 ${J.score}점!<small>${head || `물건 ${J.count}개를 먹었어요`}</small><small>${s}초 뒤에 메인 화면으로 나가요</small>`;
   } else if (el < 0) msg.innerHTML = `${Math.ceil(-el/1000)}<small>입보다 작은 건 다 먹을 수 있어요!</small>`;
   else if (el < 1200) msg.innerHTML = '시작! 😮';
-  else if (J.out) msg.innerHTML = '<span style="font-size:.55em">😵 먹혔어요 · 구경 중</span>';
+  else if (J.host) msg.innerHTML = '';
+  else if (J.out) msg.innerHTML = '<span style="font-size:.55em">😵 먹혔어요 · ◀ ▶ 로 친구 시점 보기</span>';
   else if (left < 10000) msg.innerHTML = `<span style="font-size:.7em">${Math.ceil(left/1000)}</span>`;
   else msg.innerHTML = '';
 }
@@ -5880,10 +6073,14 @@ function buildHoleScene(THREE, objs) {
   const frame = (T, dt) => {
     const P = J.p;
     // camera: from diagonally above, further away as you grow
-    const R = J.R, dist = 9 + R*5.5;
+    let R = J.R, dist = 9 + R*5.5;
     let fx = P.x, fz = P.z;
-    if (J.out && J.eatenBy && J.remotes.get(J.eatenBy)) { const e = J.remotes.get(J.eatenBy); fx = e.x; fz = e.z; }
-    fx = Math.max(2.5, Math.min(HW - 2.5, fx)); fz = Math.max(2, Math.min(HH - 3.5, fz));   // keep the room in view near the walls
+    if (J.spec) {                      // 관전: a friend's view, or (택상쌤) the whole room
+      const tg = specTarget();
+      if (tg) { fx = tg.x; fz = tg.z; dist = 9 + (tg.R || HOLE_R0)*5.5; }
+      else { fx = HW/2; fz = HH/2 + 1; dist = Math.max(HW*.62, HH*.86); }
+    } else if (J.out && J.eatenBy && J.remotes.get(J.eatenBy)) { const e = J.remotes.get(J.eatenBy); fx = e.x; fz = e.z; }
+    if (!(J.spec && !specTarget())) { fx = Math.max(2.5, Math.min(HW - 2.5, fx)); fz = Math.max(2, Math.min(HH - 3.5, fz)); }   // keep the room in view near the walls
     const c0 = J.cam || (J.cam = { x: fx, z: fz, d: dist });
     c0.x += (fx - c0.x)*.12; c0.z += (fz - c0.z)*.12; c0.d += (dist - c0.d)*.05;
     J.shake = Math.max(0, J.shake - dt);
@@ -5891,7 +6088,7 @@ function buildHoleScene(THREE, objs) {
     cam.position.set(c0.x + (Math.random() - .5)*sk, c0.d*1.05, c0.z + c0.d*.82 + (Math.random() - .5)*sk);
     cam.lookAt(c0.x, 0, c0.z - .5);
     // mouths
-    setHole(myId, P.x, P.z, J.R, mgHostMode ? HOST_SHOW : mgLook.c, mgLook.n, true, !J.out);
+    setHole(myId, P.x, P.z, J.R, mgHostMode ? HOST_SHOW : mgLook.c, mgLook.n, true, !J.out && !J.host);
     for (const [id, r] of J.remotes) if (r.R != null) setHole(id, r.x, r.z, r.R, r.c, r.n, false, !r.out);
     for (const [id, h] of holes) if (id !== myId && !J.remotes.has(id)) { scene.remove(h.g); holes.delete(id); }
     // falling things: slide toward the mouth's centre and drop into the throat
@@ -5918,7 +6115,7 @@ function buildHoleScene(THREE, objs) {
   return { THREE, renderer, scene, cam, frame, toScreen, pop, setOut };
 }
 // steering: hold and point
-mgCanvas.addEventListener('pointerdown', (e) => { if (!J || J.kind !== 'hole') return; J.steer = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { mgCanvas.setPointerCapture(e.pointerId); } catch (err) {} $('mgHelp').style.opacity = '0'; }, { capture: true });
+mgCanvas.addEventListener('pointerdown', (e) => { if (!J || J.kind !== 'hole' || J.spec) return; J.steer = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { mgCanvas.setPointerCapture(e.pointerId); } catch (err) {} $('mgHelp').style.opacity = '0'; }, { capture: true });
 mgCanvas.addEventListener('pointermove', (e) => { if (J && J.kind === 'hole' && J.steer && J.steer.id === e.pointerId) { J.steer.x = e.clientX; J.steer.y = e.clientY; } });
 for (const ev of ['pointerup', 'pointercancel']) mgCanvas.addEventListener(ev, (e) => { if (J && J.kind === 'hole' && J.steer && J.steer.id === e.pointerId) J.steer = null; });
 
@@ -6248,7 +6445,16 @@ function buildChart(parts, part) {
   return res;
 }
 // one function turns a song choice into music
-function songFromSpec(spec) {
+// every song is cut to about a minute and a half (it used to run ~3 minutes)
+const RH_MAX = 90;
+function rhCap(s) {
+  if (!s || s.cage || !(s.dur > RH_MAX)) return s;
+  const cut = RH_MAX - .6, parts = {};
+  for (const k of Object.keys(s.parts || {})) parts[k] = s.parts[k].filter(n => n.t < cut).map(n => n.t + (n.d || 0) > RH_MAX ? { ...n, d: Math.max(.1, RH_MAX - n.t) } : n);
+  return { ...s, parts, beats: (s.beats || []).filter(b => (b.t != null ? b.t : b) < RH_MAX), mv: s.mv ? s.mv.filter(m => m[0] < RH_MAX) : s.mv, dur: RH_MAX };
+}
+function songFromSpec(spec) { return rhCap(songFromSpec0(spec)); }
+function songFromSpec0(spec) {
   if (!spec) return null;
   if (spec.kind === 'cage') return { title: '4분 33초', by: '존 케이지', cage: true, parts: { mel: [], har: [], bas: [], drm: [] }, beats: [], dur: 273.5, mv: [[0, 30, 'I'], [30, 173, 'II'], [173, 273, 'III']] };
   if (spec.kind === 'lib') { const s = RH_LIB.find(x => x.id === spec.id); if (!s) return null; const a = arrange(s); return { title: s.title, by: s.by, ...a }; }
@@ -6720,7 +6926,7 @@ function startRhythm(opt) {
   const arr = songFromSpecCached(spec);
   if (!arr) { toast('곡을 불러오지 못했어요'); return; }
   const recR = spec.kind === 'lib' && RH_REC[spec.id] && !opt.noRec ? RH_REC[spec.id] : null;
-  const song = recR ? { title: arr.title, by: arr.by, rec: true, parts: { mel: [], har: [], bas: [], drm: [] }, beats: [], dur: recR.len } : arr;
+  const song = recR ? { title: arr.title, by: arr.by, rec: true, parts: { mel: [], har: [], bas: [], drm: [] }, beats: [], dur: Math.min(recR.len, RH_MAX) } : arr;
   const myKey = nameKey(mgLook.n), roster = st.players || {};
   let ins = opt.ins || (roster[myKey] && roster[myKey].ins) || rhInsByName(mgLook.n);
   if (ins !== 'cond' && !RH_INS.some(x => x.id === ins)) ins = rhInsByName(mgLook.n);
@@ -6741,6 +6947,7 @@ function startRhythm(opt) {
     famIdx: { mel: 0, har: 0, bas: 0, drm: 0 }, bIdx: 0, meAct: -9999, npcs,
     ended: false, endAt: 0, result: null, remotes: new Map(), chan: null, lastSc: 0, lastSave: 0, lastBeat: 0, oob: false, T: null, roster, arr, rec: null
   };
+  { const L = 12 + (hashStr(String(J.round || '') + J.song.title) % 7); J.bonusAt = song.cage ? 1e9 : Math.max(10, song.dur - L); J.bonusLen = L; }    // 🔥 2배 점수 타임
   if (recR) { recR.start = recR.start || 0; J.rec = rhRecStart(spec.id); if (!J.rec) { J.song = arr; J.chart = part === 'cond' ? [] : buildChart(arr.parts, part); } }
   const r = opt.resume;
   if (r) { J.score = Number(r.s) || 0; J.maxCombo = Number(r.mc) || 0; if (Array.isArray(r.cn)) J.cnt = r.cn.slice(0, 5).map(Number); }
@@ -6752,7 +6959,7 @@ function startRhythm(opt) {
   $('mg').classList.remove('hide'); $('mg').classList.add('flat');
   $('mgWho').classList.toggle('hide', !J.online);
   $('mgPad').classList.add('hide'); $('mgActs').classList.add('hide'); $('oxCard').classList.add('hide');
-  $('mgHeight').classList.remove('hide'); $('holeRank').classList.remove('hide'); $('rhPodium').classList.add('hide');
+  $('mgHeight').classList.remove('hide'); $('holeRank').classList.remove('hide'); $('rhPodium').classList.add('hide'); $('rhBoard').innerHTML = '';
   $('mgTitle').textContent = `🎼 ${song.title}`; $('mgMsg').innerHTML = '';
   $('mgDark').style.opacity = '0';
   $('mgHelp').textContent = song.cage ? '🤫 4분 33초 동안 아무것도 누르지 마세요 · 누르면 소음으로 감점' : part === 'cond' ? '지휘자 자리예요 · 오케스트라 전체가 보여요' : isTouchDevice ? '막대가 흰 선에 닿을 때 그 줄을 눌러요' : '막대가 흰 선에 닿을 때 Q W E R (또는 ← ↓ ↑ →)';
@@ -6817,7 +7024,7 @@ function rhAmbient(a, kind) {
 const RH_PTS_PER_SEC = 1000;
 function rhNoteScore(n, ji) {
   const gap = n.gap != null ? n.gap : .5, comboSec = ji <= 2 ? Math.max(0, n.t - (J.comboT0 ?? n.t)) : 0;
-  return Math.round(RH_PTS_PER_SEC*gap*(RH_J[ji][2]/1000)*(1 + Math.min(comboSec, 60)/60));
+  return Math.round(RH_PTS_PER_SEC*gap*(RH_J[ji][2]/1000)*(1 + Math.min(comboSec, 60)/60))*(n.t >= J.bonusAt ? 2 : 1);
 }
 function rhStep() {
   const t = rhClock(), a = audio();
@@ -6858,12 +7065,13 @@ const rName = (r) => String(r.n || '').replace(/^👑 /, '');
 const rInsOf = (r) => { const k = (J.roster[nameKey(rName(r))] || {}).ins; const v = r.ins || k || rhInsByName(rName(r)); return v === 'cond' || RH_INS.some(x => x.id === v) ? v : rhInsByName(rName(r)); };
 function rhRanking() {
   const list = [];
-  if (J.part !== 'cond') list.push({ n: mgLook.n, c: mgHostMode ? HOST_SHOW : mgLook.c, s: J.score, me: true, ins: J.ins, mc: J.maxCombo, host: !!mgHostMode });
-  for (const r of J.remotes.values()) { const ins = rInsOf(r); if (ins !== 'cond') list.push({ n: rName(r), c: r.c, s: r.ts || 0, ins, mc: r.mc || 0, host: /^👑/.test(r.n) }); }
+  if (J.part !== 'cond') list.push({ k: myId, n: mgLook.n, c: mgHostMode ? HOST_SHOW : mgLook.c, s: J.score, me: true, ins: J.ins, mc: J.maxCombo, host: !!mgHostMode });
+  for (const [id, r] of J.remotes) { const ins = rInsOf(r); if (ins !== 'cond') list.push({ k: id, n: rName(r), c: r.c, s: r.ts || 0, ins, mc: r.mc || 0, host: /^👑/.test(r.n) }); }
   return list.sort((a, b) => b.s - a.s);
 }
 function rhFinish() {
   J.ended = true; J.endAt = performance.now() + 16000;
+  try { if (rhMedia && rhMedia.g) { const a0 = audio(); rhMedia.g.gain.setTargetAtTime(0, a0.currentTime, .7); } } catch (e) {}      // the recording fades out at the cut
   if (J.chan) J.chan.send({ type: 'broadcast', event: 'sc', payload: { id: myId, s: J.score, c: J.combo, mc: J.maxCombo, cn: J.cnt, pt: J.part, ins: J.ins } });
   setTimeout(() => { if (J && J.kind === 'rhythm') showPodium(); }, 2200);
   const a = audio(); if (a) { const ng = a.createGain(); ng.connect(master); ng.gain.setValueAtTime(0, a.currentTime + .4); ng.gain.linearRampToValueAtTime(.12, a.currentTime + .9); ng.gain.linearRampToValueAtTime(0, a.currentTime + 2.6); const s = a.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1200; bp.Q.value = .4; s.connect(bp); bp.connect(ng); s.start(a.currentTime + .4); s.stop(a.currentTime + 2.7); }   // applause
@@ -6888,19 +7096,48 @@ function rhTrackRanks(R, t) {
   const nowP = performance.now(), dt = Math.min(.25, (nowP - (J.rankAt || nowP))/1000); J.rankAt = nowP;
   if (t < 0 || J.ended || !dt) return;
   J.rankT = J.rankT || {};
-  for (let i = 0; i < 3; i++) { const p = R[i]; if (!p || p.s <= 0) continue; const k = nameKey(p.n); (J.rankT[k] = J.rankT[k] || [0, 0, 0])[i] += dt; }
+  for (let i = 0; i < 3; i++) { const p = R[i]; if (!p || p.s <= 0) continue; const k = p.k || nameKey(p.n); (J.rankT[k] = J.rankT[k] || [0, 0, 0])[i] += dt; }
 }
-const rhRankTxt = (p, short) => { const v = (J.rankT || {})[nameKey(p.n)]; if (!v) return ''; return ['🥇', '🥈', '🥉'].map((m, i) => v[i] >= 1 ? (short ? `${m}${Math.round(v[i])}초` : `${m} ${i + 1}등 ${Math.round(v[i])}초 유지`) : '').filter(Boolean).join(short ? ' ' : ' · '); };
-function renderRhBoard(R) {      // the conductor sees everybody: name, instrument, score, and how long they held 1st/2nd/3rd
+const rhRankTxt = (p, short) => { const v = (J.rankT || {})[p.k || nameKey(p.n)]; if (!v) return ''; return ['🥇', '🥈', '🥉'].map((m, i) => v[i] >= 1 ? (short ? `${m}${Math.round(v[i])}초` : `${m} ${i + 1}등 ${Math.round(v[i])}초 유지`) : '').filter(Boolean).join(short ? ' ' : ' · '); };
+// the conductor (택상쌤) sees a live podium: 뽈뽈이들 climb up and step down as the ranking changes;
+// whoever steps off the podium is only listed below
+const RH_SLOT = [{ x: 50, b: 66 }, { x: 18, b: 46 }, { x: 82, b: 32 }];       // 1st, 2nd, 3rd: centre (%) and how high they stand (px)
+function renderRhBoard(R) {
   const el = $('rhBoard'); if (!el) return;
   const nowP = performance.now(); if (nowP - (J.boardAt || 0) < 250) return; J.boardAt = nowP;
-  el.innerHTML = `<div class="bh"><b>🎼 전체 순위</b><span>${R.length}명</span></div><div class="bl">` + R.map((p, i) => `<div class="br${i < 3 ? ' top' + (i + 1) : ''}"><span class="rk">${i + 1}</span><img src="${insImg(p.ins, p.host ? HOST_SHOW : p.c, 40)}" alt=""><span class="nm">${escapeHTML(p.n)}<small>${escapeHTML(p.ins === 'cond' ? '지휘' : insOf(p.ins).name)}${rhRankTxt(p, true) ? ' · ' + rhRankTxt(p, true) : ''}</small></span><em>${p.s.toLocaleString()}</em></div>`).join('') + (R.length ? '' : '<div class="br"><span class="nm">아직 연주자가 없어요</span></div>') + '</div>';
+  if (!el.querySelector('.rpod')) {
+    el.innerHTML = `<div class="bh"><b>🎼 실시간 순위</b><span></span></div><div class="rpod"><div class="blk b2"><i>2</i></div><div class="blk b1"><i>1</i></div><div class="blk b3"><i>3</i></div></div><div class="bl"></div>`;
+    J.podEls = new Map();
+  }
+  el.querySelector('.bh span').textContent = `${R.length}명` + (rhClock() >= J.bonusAt && !J.ended ? ' · 🔥 2배 점수 타임' : '');
+  const pod = el.querySelector('.rpod'), top = R.slice(0, 3).filter(p => p.s > 0), keep = new Set();
+  top.forEach((p, i) => {
+    keep.add(p.k);
+    let d = J.podEls.get(p.k);
+    if (!d) {                  // climbs up from below
+      d = document.createElement('div'); d.className = 'pc up'; d.innerHTML = '<img alt=""><b></b><em></em>'; pod.appendChild(d); J.podEls.set(p.k, d);
+      d.style.left = RH_SLOT[i].x + '%'; d.style.bottom = '-40px'; void d.offsetWidth; d.classList.remove('up');
+    }
+    const img = insImg(p.ins, p.host ? HOST_SHOW : p.c, 64); if (d.dataset.img !== img) { d.dataset.img = img; d.querySelector('img').src = img; }
+    d.querySelector('b').textContent = p.n; d.querySelector('em').textContent = p.s.toLocaleString();
+    if (d.dataset.slot !== String(i)) { d.dataset.slot = String(i); d.classList.remove('hop'); void d.offsetWidth; d.classList.add('hop'); }
+    d.style.left = RH_SLOT[i].x + '%'; d.style.bottom = RH_SLOT[i].b + 'px'; d.classList.toggle('gold', i === 0);
+  });
+  for (const [k, d] of J.podEls) if (!keep.has(k)) {           // steps down and leaves the podium
+    J.podEls.delete(k); d.classList.add('down'); d.style.bottom = '-60px'; setTimeout(() => d.remove(), 700);
+  }
+  const rest = R.filter(p => !keep.has(p.k));
+  el.querySelector('.bl').innerHTML = rest.map((p) => `<div class="br"><span class="rk">${R.indexOf(p) + 1}</span><span class="nm">${escapeHTML(p.n)}<small>${escapeHTML(insOf(p.ins).name)}${rhRankTxt(p, true) ? ' · ' + rhRankTxt(p, true) : ''}</small></span><em>${p.s.toLocaleString()}</em></div>`).join('') + (R.length ? '' : '<div class="br"><span class="nm">아직 연주자가 없어요</span></div>');
 }
 function rhHud() {
   const t = rhClock(), dur = J.song.dur;
   const left = Math.max(0, dur - Math.max(0, t)), mm = Math.floor(left/60), ss = Math.floor(left % 60);
   $('mgHeight').textContent = J.part === 'cond' ? `⏱ ${mm}:${String(ss).padStart(2, '0')}` : `⏱ ${mm}:${String(ss).padStart(2, '0')} · ⭐ ${J.score.toLocaleString()}`;
   if (J.online) $('mgWho').textContent = `👥 ${J.remotes.size + 1}명`;
+  const x2 = t >= J.bonusAt && t < dur && !J.ended;
+  if (x2 && !J.x2Told) { J.x2Told = true; const a = audio(); if (a) [784, 988, 1175, 1568].forEach((f, i) => tone(a, a.currentTime + i*.08, f, f, .18, .2, .2, 'square')); }
+  const xb = $('rhX2') || (() => { const d = document.createElement('div'); d.id = 'rhX2'; $('mg').appendChild(d); return d; })();
+  xb.classList.toggle('hide', !x2); if (x2) xb.textContent = `🔥 2배 점수 타임! ${Math.ceil(dur - t)}초`;
   const R = rhRanking();
   rhTrackRanks(R, t);
   const condB = J.part === 'cond';
@@ -7108,66 +7345,66 @@ mg2d.addEventListener('pointerdown', (e) => {
    ===================================================================== */
 const BELL_Q = [
   // ---------- 1-10 : warm-up ----------
-  { c: '악보', d: 1, q: '높은음자리표 악보예요. 이 음의 계이름은? (다장조)', s: { n: 'G4/1' }, a: ['솔', 'sol', 'so', 'g', '사'], x: '높은음자리표의 둘째 줄이 솔(G)이에요. 그래서 높은음자리표를 ‘사음자리표(G음자리표)’라고도 해요.' },
-  { c: '음악이론', d: 1, q: '‘매우 세게’를 뜻하는 셈여림표는? (알파벳으로)', a: ['ff', '포르티시모', 'fortissimo'], x: 'ff(포르티시모)는 매우 세게, pp(피아니시모)는 매우 여리게예요.' },
-  { c: '악기', d: 1, q: '흰 건반과 검은 건반, 모두 88개의 건반으로 이루어진 악기는?', a: ['피아노', 'piano', '그랜드피아노'], x: '표준 피아노는 흰 건반 52개와 검은 건반 36개, 모두 88개예요.' },
-  { c: '국악', d: 1, q: '가야금의 줄은 전통적으로 무엇으로 만들까요?', a: ['명주실', '명주', '비단실', '비단', '실', '견사'], x: '가야금·거문고 같은 전통 현악기의 줄은 누에고치에서 뽑은 명주실을 꼬아서 만들어요.' },
-  { c: '음악이론', d: 1, q: '4분음표 2개를 합친 길이의 음표는?', a: ['2분음표', '이분음표'], x: '2분음표 하나 = 4분음표 둘이에요.' },
-  { c: '가요', d: 1, q: '2012년 ‘강남스타일’로 전 세계적인 인기를 얻은 가수는?', a: ['싸이', 'psy', '박재상'], x: '‘강남스타일’ 뮤직비디오는 유튜브에서 처음으로 조회수 10억 회를 넘었어요.' },
-  { c: '서양음악사', d: 1, q: '‘음악의 아버지’라 불리는 바로크 시대 독일 작곡가는?', a: ['바흐', 'bach', '요한세바스티안바흐', '세바스티안바흐', '세바스찬바흐', 'js바흐', 'jsbach'], x: 'J. S. 바흐(1685-1750)는 ‘무반주 첼로 모음곡’, ‘브란덴부르크 협주곡’ 등을 남겼어요.' },
-  { c: '가요', d: 1, q: '걸그룹 블랙핑크(BLACKPINK)의 멤버는 모두 몇 명일까요?', a: ['4', '4명', '네명', '넷', '사명'], x: '지수·제니·로제·리사, 모두 네 명이에요.' },
-  { c: '국악', d: 1, q: '소리꾼 한 명과 북을 치는 고수가 긴 이야기를 노래·말·몸짓으로 풀어 가는 우리 음악은?', a: ['판소리'], x: '판소리는 2003년 유네스코 인류무형유산 걸작으로 선정됐어요.' },
-  { c: '악보', d: 1, q: '이 선율로 시작하는 동요는? (우리말 제목)', s: { time: '4/4', n: 'E4/4 D4/4 C4/4 D4/4 | E4/4 E4/4 E4/2 | D4/4 D4/4 D4/2 | E4/4 G4/4 G4/2 ||' }, p: 1, a: ['떴다떴다비행기', '비행기', '떴다떴다', 'maryhadalittlelamb', '메리의어린양', '메리에게는작은양이있었네'], x: '외국 동요 ‘Mary Had a Little Lamb’의 선율로, 우리나라에서는 ‘떴다 떴다 비행기’로 불러요.' },
+  { c: '악보', d: 1, q: '높은음자리표 악보예요. 이 음의 계이름은? (다장조)', s: { n: 'G4/1' }, a: ['솔', 'sol', 'so', 'g', '사'], x: '높은음자리표의 둘째 줄이 솔(G)이에요. 그래서 높은음자리표를 ‘사음자리표(G음자리표)’라고도 해요.' , o: ["솔", "도", "레", "미", "라"]},
+  { c: '음악이론', d: 1, q: '‘매우 세게’를 뜻하는 셈여림표는? (알파벳으로)', a: ['ff', '포르티시모', 'fortissimo'], x: 'ff(포르티시모)는 매우 세게, pp(피아니시모)는 매우 여리게예요.' , o: ["ff", "pp", "mf", "mp", "f"]},
+  { c: '악기', d: 1, q: '흰 건반과 검은 건반, 모두 88개의 건반으로 이루어진 악기는?', a: ['피아노', 'piano', '그랜드피아노'], x: '표준 피아노는 흰 건반 52개와 검은 건반 36개, 모두 88개예요.' , o: ["피아노", "오르간", "첼레스타", "하프시코드", "실로폰"]},
+  { c: '국악', d: 1, q: '가야금의 줄은 전통적으로 무엇으로 만들까요?', a: ['명주실', '명주', '비단실', '비단', '실', '견사'], x: '가야금·거문고 같은 전통 현악기의 줄은 누에고치에서 뽑은 명주실을 꼬아서 만들어요.' , o: ["명주실", "쇠줄", "나일론줄", "말총", "대나무"]},
+  { c: '음악이론', d: 1, q: '4분음표 2개를 합친 길이의 음표는?', a: ['2분음표', '이분음표'], x: '2분음표 하나 = 4분음표 둘이에요.' , o: ["2분음표", "온음표", "8분음표", "점4분음표", "16분음표"]},
+  { c: '가요', d: 1, q: '2012년 ‘강남스타일’로 전 세계적인 인기를 얻은 가수는?', a: ['싸이', 'psy', '박재상'], x: '‘강남스타일’ 뮤직비디오는 유튜브에서 처음으로 조회수 10억 회를 넘었어요.' , o: ["싸이", "비", "세븐", "빅뱅", "동방신기"]},
+  { c: '서양음악사', d: 1, q: '‘음악의 아버지’라 불리는 바로크 시대 독일 작곡가는?', a: ['바흐', 'bach', '요한세바스티안바흐', '세바스티안바흐', '세바스찬바흐', 'js바흐', 'jsbach'], x: 'J. S. 바흐(1685-1750)는 ‘무반주 첼로 모음곡’, ‘브란덴부르크 협주곡’ 등을 남겼어요.' , o: ["바흐", "헨델", "하이든", "모차르트", "비발디"]},
+  { c: '가요', d: 1, q: '걸그룹 블랙핑크(BLACKPINK)의 멤버는 모두 몇 명일까요?', a: ['4', '4명', '네명', '넷', '사명'], x: '지수·제니·로제·리사, 모두 네 명이에요.' , o: ["4", "3", "5", "6", "7"]},
+  { c: '국악', d: 1, q: '소리꾼 한 명과 북을 치는 고수가 긴 이야기를 노래·말·몸짓으로 풀어 가는 우리 음악은?', a: ['판소리'], x: '판소리는 2003년 유네스코 인류무형유산 걸작으로 선정됐어요.' , o: ["판소리", "민요", "가곡", "산조", "시나위"]},
+  { c: '악보', d: 1, q: '이 선율로 시작하는 동요는? (우리말 제목)', s: { time: '4/4', n: 'E4/4 D4/4 C4/4 D4/4 | E4/4 E4/4 E4/2 | D4/4 D4/4 D4/2 | E4/4 G4/4 G4/2 ||' }, p: 1, a: ['떴다떴다비행기', '비행기', '떴다떴다', 'maryhadalittlelamb', '메리의어린양', '메리에게는작은양이있었네'], x: '외국 동요 ‘Mary Had a Little Lamb’의 선율로, 우리나라에서는 ‘떴다 떴다 비행기’로 불러요.' , o: ["떴다 떴다 비행기", "학교 종", "작은 별", "나비야", "산토끼"]},
   // ---------- 11-20 ----------
-  { c: '악보', d: 2, q: '가운데 표시된 쉼표의 이름은?', s: { time: '4/4', n: 'C5/4 r/4* C5/4 C5/4 ||' }, a: ['4분쉼표', '사분쉼표'], x: '4분쉼표는 4분음표와 같은 길이(1박)만큼 쉬어요.' },
-  { c: '음악이론', d: 2, q: '‘도’에서 바로 위의 ‘도’까지의 음정은 몇 도일까요?', a: ['8도', '완전8도', '8', '팔도', '옥타브', '완전팔도'], x: '같은 이름의 한 옥타브 위 음까지는 완전 8도예요.' },
-  { c: '서양음악사', d: 2, q: '교향곡 ‘운명’과 ‘합창’을 작곡한 작곡가는?', a: ['베토벤', 'beethoven', '루트비히판베토벤', '루드비히판베토벤'], x: '베토벤(1770-1827)은 귀가 거의 들리지 않게 된 뒤에도 교향곡 9번 ‘합창’ 같은 대작을 썼어요.' },
-  { c: '국악', d: 2, q: '세마치장단은 한 장단이 몇 박일까요?', a: ['3박', '3', '세박', '3박자', '삼박', '세박자'], x: '세마치장단은 3박(9/8박자)으로, ‘아리랑’ 같은 민요에 많이 쓰여요.' },
-  { c: '악보', d: 2, q: '이 조표를 가진 장조는?', s: { key: 1, n: '' }, a: ['사장조', 'g장조', 'gmajor', 'g', '사', '지장조'], x: '♯이 하나(파♯)면 사장조(G장조)예요.' },
-  { c: '악기', d: 2, q: '현악기 중 가장 크고 가장 낮은 음을 내는, 서서 연주하는 악기는?', a: ['더블베이스', '콘트라베이스', 'doublebass', 'contrabass', '베이스'], x: '더블베이스는 오케스트라 현악기 중 가장 낮은 소리를 맡아요.' },
-  { c: '가요', d: 2, q: '방탄소년단(BTS)이 처음으로 미국 빌보드 ‘핫 100’ 1위에 오른 곡은? (2020년)', a: ['다이너마이트', '다이나마이트', 'dynamite'], x: '2020년 ‘Dynamite’로 한국 가수 최초로 빌보드 핫 100 1위에 올랐어요.' },
-  { c: '음악이론', d: 2, q: '‘처음으로 돌아가라’는 뜻의 반복 기호 D.C.는 어떻게 읽을까요?', a: ['다카포', 'dacapo'], x: 'D.C.(다 카포)는 처음으로, D.S.(달 세뇨)는 세뇨 표로 돌아가라는 뜻이에요.' },
-  { c: '국악', d: 2, q: '사물놀이의 네 악기는 꽹과리, 징, 장구 그리고 무엇일까요?', a: ['북', '소리북', '큰북'], x: '사물놀이는 1978년 김덕수 등이 풍물을 무대 음악으로 새롭게 꾸민 거예요.' },
-  { c: '서양음악사', d: 2, q: '바이올린 협주곡 ‘사계’를 작곡한 이탈리아 바로크 작곡가는?', a: ['비발디', 'vivaldi', '안토니오비발디'], x: '‘사계’는 봄·여름·가을·겨울, 네 곡의 바이올린 협주곡이에요.' },
+  { c: '악보', d: 2, q: '가운데 표시된 쉼표의 이름은?', s: { time: '4/4', n: 'C5/4 r/4* C5/4 C5/4 ||' }, a: ['4분쉼표', '사분쉼표'], x: '4분쉼표는 4분음표와 같은 길이(1박)만큼 쉬어요.' , o: ["4분쉼표", "온쉼표", "2분쉼표", "8분쉼표", "16분쉼표"]},
+  { c: '음악이론', d: 2, q: '‘도’에서 바로 위의 ‘도’까지의 음정은 몇 도일까요?', a: ['8도', '완전8도', '8', '팔도', '옥타브', '완전팔도'], x: '같은 이름의 한 옥타브 위 음까지는 완전 8도예요.' , o: ["8도", "5도", "6도", "7도", "9도"]},
+  { c: '서양음악사', d: 2, q: '교향곡 ‘운명’과 ‘합창’을 작곡한 작곡가는?', a: ['베토벤', 'beethoven', '루트비히판베토벤', '루드비히판베토벤'], x: '베토벤(1770-1827)은 귀가 거의 들리지 않게 된 뒤에도 교향곡 9번 ‘합창’ 같은 대작을 썼어요.' , o: ["베토벤", "모차르트", "하이든", "브람스", "슈베르트"]},
+  { c: '국악', d: 2, q: '세마치장단은 한 장단이 몇 박일까요?', a: ['3박', '3', '세박', '3박자', '삼박', '세박자'], x: '세마치장단은 3박(9/8박자)으로, ‘아리랑’ 같은 민요에 많이 쓰여요.' , o: ["3박", "2박", "4박", "6박", "12박"]},
+  { c: '악보', d: 2, q: '이 조표를 가진 장조는?', s: { key: 1, n: '' }, a: ['사장조', 'g장조', 'gmajor', 'g', '사', '지장조'], x: '♯이 하나(파♯)면 사장조(G장조)예요.' , o: ["사장조", "다장조", "라장조", "바장조", "가장조"]},
+  { c: '악기', d: 2, q: '현악기 중 가장 크고 가장 낮은 음을 내는, 서서 연주하는 악기는?', a: ['더블베이스', '콘트라베이스', 'doublebass', 'contrabass', '베이스'], x: '더블베이스는 오케스트라 현악기 중 가장 낮은 소리를 맡아요.' , o: ["더블베이스", "첼로", "비올라", "바이올린", "하프"]},
+  { c: '가요', d: 2, q: '방탄소년단(BTS)이 처음으로 미국 빌보드 ‘핫 100’ 1위에 오른 곡은? (2020년)', a: ['다이너마이트', '다이나마이트', 'dynamite'], x: '2020년 ‘Dynamite’로 한국 가수 최초로 빌보드 핫 100 1위에 올랐어요.' , o: ["다이너마이트", "버터", "봄날", "작은 것들을 위한 시", "피 땀 눈물"]},
+  { c: '음악이론', d: 2, q: '‘처음으로 돌아가라’는 뜻의 반복 기호 D.C.는 어떻게 읽을까요?', a: ['다카포', 'dacapo'], x: 'D.C.(다 카포)는 처음으로, D.S.(달 세뇨)는 세뇨 표로 돌아가라는 뜻이에요.' , o: ["다카포", "달세뇨", "피네", "코다", "페르마타"]},
+  { c: '국악', d: 2, q: '사물놀이의 네 악기는 꽹과리, 징, 장구 그리고 무엇일까요?', a: ['북', '소리북', '큰북'], x: '사물놀이는 1978년 김덕수 등이 풍물을 무대 음악으로 새롭게 꾸민 거예요.' , o: ["북", "소고", "대금", "태평소", "가야금"]},
+  { c: '서양음악사', d: 2, q: '바이올린 협주곡 ‘사계’를 작곡한 이탈리아 바로크 작곡가는?', a: ['비발디', 'vivaldi', '안토니오비발디'], x: '‘사계’는 봄·여름·가을·겨울, 네 곡의 바이올린 협주곡이에요.' , o: ["비발디", "바흐", "헨델", "코렐리", "텔레만"]},
   // ---------- 21-30 ----------
-  { c: '악보', d: 2, q: '이 악보의 곡 제목은?', s: { time: '4/4', n: 'C4/4 C4/4 G4/4 G4/4 | A4/4 A4/4 G4/2 | F4/4 F4/4 E4/4 E4/4 | D4/4 D4/4 C4/2 ||' }, p: 1, a: ['작은별', '반짝반짝작은별', '반짝반짝', 'twinkletwinklelittlestar', 'twinkle', '작은별노래'], x: '프랑스 민요에서 온 선율이에요. 모차르트는 이 선율로 ‘작은 별 변주곡’을 만들었어요.' },
-  { c: '악보', d: 2, q: '이 음표는 4분음표 몇 개의 길이일까요?', s: { n: 'B4/2.' }, a: ['3', '3개', '3박', '세개', '세박', '3박자', '셋'], x: '점은 원래 길이의 절반을 더해요. 2분음표(4분음표 2개) + 1개 = 3개' },
-  { c: '악기', d: 3, q: '오케스트라가 연주 전에 음을 맞출 때 기준음 ‘라(A)’를 내주는 목관악기는?', a: ['오보에', '오보애', 'oboe'], x: '오보에는 음색이 또렷하고 음높이가 안정적이라 조율 기준음을 맡아요.' },
-  { c: '음악 상식', d: 3, q: '뮤지컬 ‘오페라의 유령’과 ‘캣츠’를 작곡한 영국 작곡가는?', a: ['앤드루로이드웨버', '앤드류로이드웨버', '로이드웨버', '웨버', 'andrewlloydwebber', 'lloydwebber'], x: '앤드루 로이드 웨버는 ‘에비타’, ‘지저스 크라이스트 슈퍼스타’도 만들었어요.' },
-  { c: '국악', d: 3, q: '조선 세종 때 만들어진, 음의 높이와 길이를 함께 나타내는 우리 악보는?', a: ['정간보'], x: '‘우물 정(井)’ 자 모양의 칸으로 박을 나타내서 정간보라고 해요.' },
-  { c: '음악이론', d: 3, q: '장음계에서 반음은 3-4음 사이와 몇-몇음 사이에 있을까요? (예: 1-2)', a: ['7-8', '78', '7과8', '7음과8음', '7번째와8번째', '시도', '시와도', '시-도'], x: '장음계는 ‘온-온-반-온-온-온-반’이라서 미-파, 시-도가 반음이에요.' },
-  { c: '서양음악사', d: 3, q: '‘마왕’, ‘송어’ 등 600곡이 넘는 가곡을 남겨 ‘가곡의 왕’이라 불리는 작곡가는?', a: ['슈베르트', 'schubert', '프란츠슈베르트'], x: '슈베르트(1797-1828)는 서른한 해의 짧은 생애 동안 600곡이 넘는 가곡을 썼어요.' },
-  { c: '음악이론', d: 2, q: '셈여림표 ‘크레셴도(cresc.)’의 뜻은?', a: ['점점세게', '점점크게', '점점강하게', '점점세계'], x: '크레셴도는 점점 세게, 데크레셴도(디미누엔도)는 점점 여리게예요.' },
-  { c: '악기', d: 3, q: '피아노는 건반을 누르면 안에서 무엇이 줄을 때려 소리가 날까요?', a: ['해머', '햄머', '망치', 'hammer', '펠트해머'], x: '양털 천(펠트)으로 싼 해머가 줄을 때려요. 그래서 피아노를 ‘타현악기’라고도 해요.' },
-  { c: '가요', d: 3, q: '1992년 ‘난 알아요’로 데뷔해 한국 대중음악에 큰 변화를 가져온 그룹은?', a: ['서태지와아이들', '서태지'], x: '랩과 댄스를 결합한 새로운 음악으로 ‘문화 대통령’이라는 별명을 얻었어요.' },
+  { c: '악보', d: 2, q: '이 악보의 곡 제목은?', s: { time: '4/4', n: 'C4/4 C4/4 G4/4 G4/4 | A4/4 A4/4 G4/2 | F4/4 F4/4 E4/4 E4/4 | D4/4 D4/4 C4/2 ||' }, p: 1, a: ['작은별', '반짝반짝작은별', '반짝반짝', 'twinkletwinklelittlestar', 'twinkle', '작은별노래'], x: '프랑스 민요에서 온 선율이에요. 모차르트는 이 선율로 ‘작은 별 변주곡’을 만들었어요.' , o: ["작은 별", "학교 종", "나비야", "산토끼", "곰 세 마리"]},
+  { c: '악보', d: 2, q: '이 음표는 4분음표 몇 개의 길이일까요?', s: { n: 'B4/2.' }, a: ['3', '3개', '3박', '세개', '세박', '3박자', '셋'], x: '점은 원래 길이의 절반을 더해요. 2분음표(4분음표 2개) + 1개 = 3개' , o: ["3", "1", "2", "4", "1.5"]},
+  { c: '악기', d: 3, q: '오케스트라가 연주 전에 음을 맞출 때 기준음 ‘라(A)’를 내주는 목관악기는?', a: ['오보에', '오보애', 'oboe'], x: '오보에는 음색이 또렷하고 음높이가 안정적이라 조율 기준음을 맡아요.' , o: ["오보에", "플루트", "클라리넷", "바순", "호른"]},
+  { c: '음악 상식', d: 3, q: '뮤지컬 ‘오페라의 유령’과 ‘캣츠’를 작곡한 영국 작곡가는?', a: ['앤드루로이드웨버', '앤드류로이드웨버', '로이드웨버', '웨버', 'andrewlloydwebber', 'lloydwebber'], x: '앤드루 로이드 웨버는 ‘에비타’, ‘지저스 크라이스트 슈퍼스타’도 만들었어요.' , o: ["앤드루 로이드 웨버", "존 윌리엄스", "한스 짐머", "엔니오 모리코네", "레너드 번스타인"]},
+  { c: '국악', d: 3, q: '조선 세종 때 만들어진, 음의 높이와 길이를 함께 나타내는 우리 악보는?', a: ['정간보'], x: '‘우물 정(井)’ 자 모양의 칸으로 박을 나타내서 정간보라고 해요.' , o: ["정간보", "오선보", "육보", "율자보", "공척보"]},
+  { c: '음악이론', d: 3, q: '장음계에서 반음은 3-4음 사이와 몇-몇음 사이에 있을까요? (예: 1-2)', a: ['7-8', '78', '7과8', '7음과8음', '7번째와8번째', '시도', '시와도', '시-도'], x: '장음계는 ‘온-온-반-온-온-온-반’이라서 미-파, 시-도가 반음이에요.' , o: ["7-8", "1-2", "2-3", "5-6", "6-7"]},
+  { c: '서양음악사', d: 3, q: '‘마왕’, ‘송어’ 등 600곡이 넘는 가곡을 남겨 ‘가곡의 왕’이라 불리는 작곡가는?', a: ['슈베르트', 'schubert', '프란츠슈베르트'], x: '슈베르트(1797-1828)는 서른한 해의 짧은 생애 동안 600곡이 넘는 가곡을 썼어요.' , o: ["슈베르트", "슈만", "멘델스존", "브람스", "베토벤"]},
+  { c: '음악이론', d: 2, q: '셈여림표 ‘크레셴도(cresc.)’의 뜻은?', a: ['점점세게', '점점크게', '점점강하게', '점점세계'], x: '크레셴도는 점점 세게, 데크레셴도(디미누엔도)는 점점 여리게예요.' , o: ["점점 세게", "점점 여리게", "점점 빠르게", "점점 느리게", "매우 세게"]},
+  { c: '악기', d: 3, q: '피아노는 건반을 누르면 안에서 무엇이 줄을 때려 소리가 날까요?', a: ['해머', '햄머', '망치', 'hammer', '펠트해머'], x: '양털 천(펠트)으로 싼 해머가 줄을 때려요. 그래서 피아노를 ‘타현악기’라고도 해요.' , o: ["해머", "피크", "활", "댐퍼", "페달"]},
+  { c: '가요', d: 3, q: '1992년 ‘난 알아요’로 데뷔해 한국 대중음악에 큰 변화를 가져온 그룹은?', a: ['서태지와아이들', '서태지'], x: '랩과 댄스를 결합한 새로운 음악으로 ‘문화 대통령’이라는 별명을 얻었어요.' , o: ["서태지와 아이들", "H.O.T.", "젝스키스", "god", "듀스"]},
   // ---------- 31-40 ----------
-  { c: '세계음악', d: 3, q: '인도네시아의 전통 합주 음악으로, 청동으로 만든 타악기가 중심이 되는 음악은?', a: ['가믈란', '가멜란', '가믈렌', 'gamelan'], x: '가믈란은 자바·발리에서 발달했고, 드뷔시도 이 음악에 큰 영향을 받았어요.' },
-  { c: '악보', d: 3, q: '이 조표를 가진 장조는?', s: { key: -1, n: '' }, a: ['바장조', 'f장조', 'fmajor', 'f', '바', '에프장조'], x: '♭이 하나(시♭)면 바장조(F장조)예요.' },
-  { c: '국악', d: 3, q: '판소리에서 소리꾼이 노래가 아니라 말하듯이 이야기를 풀어 가는 부분은?', a: ['아니리'], x: '노래하는 부분은 ‘창’, 몸짓은 ‘발림’, 고수·관객의 맞장구는 ‘추임새’예요.' },
-  { c: '서양음악사', d: 3, q: '오페라 ‘마술피리’와 ‘피가로의 결혼’을 작곡한 고전파 작곡가는?', a: ['모차르트', 'mozart', '볼프강아마데우스모차르트'], x: '모차르트(1756-1791)는 서른다섯 해의 짧은 생애 동안 600곡이 넘는 작품을 남겼어요.' },
-  { c: '음악이론', d: 3, q: '‘도-미-솔’처럼 어떤 음 위에 3도씩 두 번 쌓은 화음을 무엇이라 할까요?', a: ['3화음', '삼화음'], x: '1·3·5음으로 된 화음이 3화음이에요. 으뜸음 위의 3화음은 으뜸화음(I)이에요.' },
-  { c: '악보', d: 3, q: '이 악보에 맞는 박자표는? (4분의 ○박자)', s: { time: '?', n: 'C5/4 E5/4 G5/4 | C5/2. ||' }, a: ['4분의3박자', '4분의3', '3/4', '3박자', '3', '삼박자', '사분의삼박자', '3/4박자'], x: '한 마디에 4분음표가 3개 들어가니 4분의 3박자예요. 왈츠가 대표적이에요.' },
-  { c: '국악', d: 4, q: '가야금을 처음 만들었다고 전해지는 가야의 임금은?', a: ['가실왕', '가실'], x: '‘삼국사기’에 따르면 가실왕이 가야금을 만들고, 우륵에게 곡을 짓게 했어요.' },
-  { c: '서양음악사', d: 3, q: '‘피아노의 시인’이라 불리며 녹턴·폴로네즈·마주르카를 많이 남긴 폴란드 작곡가는?', a: ['쇼팽', 'chopin', '프레데리크쇼팽', '프레데릭쇼팽'], x: '그의 이름을 딴 ‘쇼팽 국제 피아노 콩쿠르’에서 2015년 조성진이 우승했어요.' },
-  { c: '국악', d: 3, q: '판소리에서 고수나 관객이 ‘얼씨구!’, ‘좋다!’ 하며 흥을 돋우는 소리는?', a: ['추임새'], x: '추임새는 소리꾼의 흥을 북돋우는 판소리의 중요한 부분이에요.' },
-  { c: '음악 상식', d: 4, q: '영화 ‘스타워즈’, ‘쥬라기 공원’, ‘해리 포터’(1-3편)의 음악을 만든 미국 작곡가는?', a: ['존윌리엄스', '존윌리암스', '윌리엄스', 'johnwilliams'], x: '‘E.T.’, ‘인디아나 존스’의 음악도 존 윌리엄스의 작품이에요.' },
+  { c: '세계음악', d: 3, q: '인도네시아의 전통 합주 음악으로, 청동으로 만든 타악기가 중심이 되는 음악은?', a: ['가믈란', '가멜란', '가믈렌', 'gamelan'], x: '가믈란은 자바·발리에서 발달했고, 드뷔시도 이 음악에 큰 영향을 받았어요.' , o: ["가믈란", "가곡", "시타르", "탱고", "삼바"]},
+  { c: '악보', d: 3, q: '이 조표를 가진 장조는?', s: { key: -1, n: '' }, a: ['바장조', 'f장조', 'fmajor', 'f', '바', '에프장조'], x: '♭이 하나(시♭)면 바장조(F장조)예요.' , o: ["바장조", "사장조", "라장조", "다장조", "내림나장조"]},
+  { c: '국악', d: 3, q: '판소리에서 소리꾼이 노래가 아니라 말하듯이 이야기를 풀어 가는 부분은?', a: ['아니리'], x: '노래하는 부분은 ‘창’, 몸짓은 ‘발림’, 고수·관객의 맞장구는 ‘추임새’예요.' , o: ["아니리", "발림", "추임새", "창", "너름새"]},
+  { c: '서양음악사', d: 3, q: '오페라 ‘마술피리’와 ‘피가로의 결혼’을 작곡한 고전파 작곡가는?', a: ['모차르트', 'mozart', '볼프강아마데우스모차르트'], x: '모차르트(1756-1791)는 서른다섯 해의 짧은 생애 동안 600곡이 넘는 작품을 남겼어요.' , o: ["모차르트", "하이든", "베토벤", "바흐", "슈베르트"]},
+  { c: '음악이론', d: 3, q: '‘도-미-솔’처럼 어떤 음 위에 3도씩 두 번 쌓은 화음을 무엇이라 할까요?', a: ['3화음', '삼화음'], x: '1·3·5음으로 된 화음이 3화음이에요. 으뜸음 위의 3화음은 으뜸화음(I)이에요.' , o: ["3화음", "7화음", "딸림화음", "불협화음", "2화음"]},
+  { c: '악보', d: 3, q: '이 악보에 맞는 박자표는? (4분의 ○박자)', s: { time: '?', n: 'C5/4 E5/4 G5/4 | C5/2. ||' }, a: ['4분의3박자', '4분의3', '3/4', '3박자', '3', '삼박자', '사분의삼박자', '3/4박자'], x: '한 마디에 4분음표가 3개 들어가니 4분의 3박자예요. 왈츠가 대표적이에요.' , o: ["4분의 3박자", "4분의 2박자", "4분의 4박자", "8분의 6박자", "2분의 2박자"]},
+  { c: '국악', d: 4, q: '가야금을 처음 만들었다고 전해지는 가야의 임금은?', a: ['가실왕', '가실'], x: '‘삼국사기’에 따르면 가실왕이 가야금을 만들고, 우륵에게 곡을 짓게 했어요.' , o: ["가실왕", "우륵", "왕산악", "박연", "세종대왕"]},
+  { c: '서양음악사', d: 3, q: '‘피아노의 시인’이라 불리며 녹턴·폴로네즈·마주르카를 많이 남긴 폴란드 작곡가는?', a: ['쇼팽', 'chopin', '프레데리크쇼팽', '프레데릭쇼팽'], x: '그의 이름을 딴 ‘쇼팽 국제 피아노 콩쿠르’에서 2015년 조성진이 우승했어요.' , o: ["쇼팽", "리스트", "슈만", "라흐마니노프", "드뷔시"]},
+  { c: '국악', d: 3, q: '판소리에서 고수나 관객이 ‘얼씨구!’, ‘좋다!’ 하며 흥을 돋우는 소리는?', a: ['추임새'], x: '추임새는 소리꾼의 흥을 북돋우는 판소리의 중요한 부분이에요.' , o: ["추임새", "아니리", "발림", "시김새", "장단"]},
+  { c: '음악 상식', d: 4, q: '영화 ‘스타워즈’, ‘쥬라기 공원’, ‘해리 포터’(1-3편)의 음악을 만든 미국 작곡가는?', a: ['존윌리엄스', '존윌리암스', '윌리엄스', 'johnwilliams'], x: '‘E.T.’, ‘인디아나 존스’의 음악도 존 윌리엄스의 작품이에요.' , o: ["존 윌리엄스", "한스 짐머", "하워드 쇼어", "엔니오 모리코네", "히사이시 조"]},
   // ---------- 41-50 ----------
-  { c: '악보', d: 3, q: '이 선율은 베토벤의 교향곡 제 몇 번에 나올까요?', s: { time: '4/4', n: 'E4/4 E4/4 F4/4 G4/4 | G4/4 F4/4 E4/4 D4/4 | C4/4 C4/4 D4/4 E4/4 | E4/4. D4/8 D4/2 ||' }, p: 1, a: ['9', '9번', '제9번', '교향곡9번', '합창', '합창교향곡', '구번'], x: '교향곡 9번 ‘합창’ 4악장의 ‘환희의 송가’ 선율이에요.' },
-  { c: '국악', d: 4, q: '조선 왕실의 사당에서 제사를 지낼 때 연주하는 음악으로, 유네스코 인류무형유산에 오른 것은?', a: ['종묘제례악', '종묘제례', '종묘악'], x: '종묘제례악은 2001년 ‘종묘제례’와 함께 유네스코 인류무형유산 걸작으로 선정됐어요.' },
-  { c: '음악이론', d: 4, q: '다장조와 조표가 같은 단조(나란한조)는?', a: ['가단조', 'a단조', 'aminor', 'a', '가', '에이단조'], x: '조표가 같은 장조와 단조를 나란한조라고 해요. 다장조와 가단조는 조표가 없어요.' },
-  { c: '서양음악사', d: 3, q: '서양 음악사 순서: 바로크 → 고전 → ○○ → 근현대. ○○에 들어갈 시대는?', a: ['낭만', '낭만주의', '낭만파', '낭만시대', 'romantic', '로맨틱'], x: '낭만파 작곡가로는 쇼팽·슈만·리스트·차이콥스키 등이 있어요.' },
-  { c: '국악', d: 4, q: '줄이 6개이고 ‘술대’로 줄을 내려치거나 뜯어서 연주하는 국악 현악기는?', a: ['거문고', '현금'], x: '거문고는 고구려의 왕산악이 만들었다고 전해져요.' },
-  { c: '악기', d: 3, q: '금관악기 중 ‘슬라이드’를 밀고 당겨 음높이를 바꾸는 악기는?', a: ['트롬본', '트럼본', 'trombone'], x: '트럼펫·호른·튜바 같은 다른 금관악기는 대부분 밸브로 음높이를 바꿔요.' },
-  { c: '음악이론', d: 5, q: '‘도♯’과 ‘레♭’처럼 이름은 다르지만 피아노에서 같은 건반(같은 높이)인 음을 무엇이라 할까요?', a: ['딴이름한소리', '이명동음', '딴이름한음', 'enharmonic'], x: '이름은 다르고 소리는 같은 음을 딴이름한소리(이명동음)라고 해요.' },
-  { c: '세계음악', d: 3, q: '하와이를 대표하는, 줄이 4개인 작은 기타 모양의 현악기는?', a: ['우쿨렐레', '우쿠렐레', '우크렐레', 'ukulele'], x: '포르투갈 이민자들이 가져온 작은 기타가 하와이에서 우쿨렐레로 발전했어요.' },
-  { c: '음악 상식', d: 4, q: '오케스트라의 모든 악기 파트를 위아래로 모아 한눈에 볼 수 있게 만든 악보는?', a: ['총보', '스코어', '풀스코어', '총악보', 'score', 'fullscore'], x: '지휘자는 총보를 보며 지휘하고, 연주자는 자기 파트만 있는 ‘파트보’를 봐요.' },
-  { c: '서양음악사', d: 5, q: '바흐와 같은 해(1685년)에 태어나 영국에서 활동하며 오라토리오 ‘메시아’를 작곡한, ‘음악의 어머니’라 불리는 작곡가는?', a: ['헨델', '핸델', 'handel', 'händel', '게오르크프리드리히헨델'], x: '‘메시아’의 ‘할렐루야’ 합창이 연주될 때 청중이 일어서는 전통이 있어요.' }
+  { c: '악보', d: 3, q: '이 선율은 베토벤의 교향곡 제 몇 번에 나올까요?', s: { time: '4/4', n: 'E4/4 E4/4 F4/4 G4/4 | G4/4 F4/4 E4/4 D4/4 | C4/4 C4/4 D4/4 E4/4 | E4/4. D4/8 D4/2 ||' }, p: 1, a: ['9', '9번', '제9번', '교향곡9번', '합창', '합창교향곡', '구번'], x: '교향곡 9번 ‘합창’ 4악장의 ‘환희의 송가’ 선율이에요.' , o: ["9", "3", "5", "6", "7"]},
+  { c: '국악', d: 4, q: '조선 왕실의 사당에서 제사를 지낼 때 연주하는 음악으로, 유네스코 인류무형유산에 오른 것은?', a: ['종묘제례악', '종묘제례', '종묘악'], x: '종묘제례악은 2001년 ‘종묘제례’와 함께 유네스코 인류무형유산 걸작으로 선정됐어요.' , o: ["종묘제례악", "수제천", "여민락", "영산회상", "문묘제례악"]},
+  { c: '음악이론', d: 4, q: '다장조와 조표가 같은 단조(나란한조)는?', a: ['가단조', 'a단조', 'aminor', 'a', '가', '에이단조'], x: '조표가 같은 장조와 단조를 나란한조라고 해요. 다장조와 가단조는 조표가 없어요.' , o: ["가단조", "라단조", "마단조", "다단조", "바단조"]},
+  { c: '서양음악사', d: 3, q: '서양 음악사 순서: 바로크 → 고전 → ○○ → 근현대. ○○에 들어갈 시대는?', a: ['낭만', '낭만주의', '낭만파', '낭만시대', 'romantic', '로맨틱'], x: '낭만파 작곡가로는 쇼팽·슈만·리스트·차이콥스키 등이 있어요.' , o: ["낭만", "르네상스", "중세", "인상주의", "고전"]},
+  { c: '국악', d: 4, q: '줄이 6개이고 ‘술대’로 줄을 내려치거나 뜯어서 연주하는 국악 현악기는?', a: ['거문고', '현금'], x: '거문고는 고구려의 왕산악이 만들었다고 전해져요.' , o: ["거문고", "가야금", "해금", "아쟁", "비파"]},
+  { c: '악기', d: 3, q: '금관악기 중 ‘슬라이드’를 밀고 당겨 음높이를 바꾸는 악기는?', a: ['트롬본', '트럼본', 'trombone'], x: '트럼펫·호른·튜바 같은 다른 금관악기는 대부분 밸브로 음높이를 바꿔요.' , o: ["트롬본", "트럼펫", "호른", "튜바", "유포니움"]},
+  { c: '음악이론', d: 5, q: '‘도♯’과 ‘레♭’처럼 이름은 다르지만 피아노에서 같은 건반(같은 높이)인 음을 무엇이라 할까요?', a: ['딴이름한소리', '이명동음', '딴이름한음', 'enharmonic'], x: '이름은 다르고 소리는 같은 음을 딴이름한소리(이명동음)라고 해요.' , o: ["딴이름한소리", "반음", "온음", "같은음", "옥타브"]},
+  { c: '세계음악', d: 3, q: '하와이를 대표하는, 줄이 4개인 작은 기타 모양의 현악기는?', a: ['우쿨렐레', '우쿠렐레', '우크렐레', 'ukulele'], x: '포르투갈 이민자들이 가져온 작은 기타가 하와이에서 우쿨렐레로 발전했어요.' , o: ["우쿨렐레", "만돌린", "밴조", "시타르", "발랄라이카"]},
+  { c: '음악 상식', d: 4, q: '오케스트라의 모든 악기 파트를 위아래로 모아 한눈에 볼 수 있게 만든 악보는?', a: ['총보', '스코어', '풀스코어', '총악보', 'score', 'fullscore'], x: '지휘자는 총보를 보며 지휘하고, 연주자는 자기 파트만 있는 ‘파트보’를 봐요.' , o: ["총보", "파트보", "피아노보", "리드시트", "악보집"]},
+  { c: '서양음악사', d: 5, q: '바흐와 같은 해(1685년)에 태어나 영국에서 활동하며 오라토리오 ‘메시아’를 작곡한, ‘음악의 어머니’라 불리는 작곡가는?', a: ['헨델', '핸델', 'handel', 'händel', '게오르크프리드리히헨델'], x: '‘메시아’의 ‘할렐루야’ 합창이 연주될 때 청중이 일어서는 전통이 있어요.' , o: ["헨델", "바흐", "하이든", "텔레만", "퍼셀"]}
 ];
 // 패자부활전 (one per game, picked at random)
 const BELL_RQ = [
-  { c: '패자부활전', d: 2, q: '지금 우리가 부르는 ‘애국가’의 선율을 작곡한 사람은?', a: ['안익태'], x: '지금의 애국가 선율은 작곡가 안익태가 만들었어요.' },
-  { c: '패자부활전', d: 2, q: '사물놀이 악기 중 ‘비’를 나타낸다고 하는 악기는?', a: ['장구', '장고'], x: '꽹과리는 천둥, 징은 바람, 장구는 비, 북은 구름을 나타낸다고 해요.' },
-  { c: '패자부활전', d: 2, q: '4분음표 절반 길이의 음표는?', a: ['8분음표', '팔분음표'], x: '8분음표 2개가 4분음표 1개와 같아요.' }
+  { c: '패자부활전', d: 2, q: '지금 우리가 부르는 ‘애국가’의 선율을 작곡한 사람은?', a: ['안익태'], x: '지금의 애국가 선율은 작곡가 안익태가 만들었어요.' , o: ["안익태", "홍난파", "윤이상", "현제명", "윤극영"]},
+  { c: '패자부활전', d: 2, q: '사물놀이 악기 중 ‘비’를 나타낸다고 하는 악기는?', a: ['장구', '장고'], x: '꽹과리는 천둥, 징은 바람, 장구는 비, 북은 구름을 나타낸다고 해요.' , o: ["장구", "북", "징", "꽹과리", "소고"]},
+  { c: '패자부활전', d: 2, q: '4분음표 절반 길이의 음표는?', a: ['8분음표', '팔분음표'], x: '8분음표 2개가 4분음표 1개와 같아요.' , o: ["8분음표", "4분음표", "2분음표", "16분음표", "온음표"]}
 ];
 
 /* =====================================================================
@@ -7179,24 +7416,29 @@ const BELL_RQ = [
    rooms/mg-bell-meta/u/state = { phase:'playing', round, startAt, beat, players:{key:{n,c,h,no}}, bq:[30], rq, g:{…} }
    ===================================================================== */
 const BELL_CAT = { '음악이론': ['📏', '#2f63d6'], '악보': ['🎼', '#7a4fd6'], '국악': ['🥁', '#c0392b'], '서양음악사': ['🏛️', '#8e6b2f'], '악기': ['🎻', '#1f8a6e'], '가요': ['🎤', '#e0458a'], '세계음악': ['🌏', '#0f8fb3'], '음악 상식': ['💡', '#c27a00'], '패자부활전': ['🔄', '#4a4a4a'] };
-const BELL_N = 30, BELL_SEC = [0, 10, 15, 20, 25, 30];
+const BELL_N = 12, BELL_SEC = [0, 10, 15, 20, 25, 30];
 const bellSec = (q) => Math.min(30, BELL_SEC[q.d] + (q.s ? 5 : 0));
 const BELL_PH = { intro: 7000, cat: 3200, lock: 1500, reveal: 7500, rvIntro: 6000, rvAsk: 20000, rvLock: 1500, rvReveal: 7000, help: 12000 };
-const BELL_HELP_LAST = BELL_N - 3, BELL_STAR_UNTIL = 21, BELL_WALK = 3.4, BELL_END_SHOW = 25000;
+const BELL_SD = 9;     // from question 10 (k = 9): sudden death — 2+ left keep going until one remains, all wrong = all fail
+const BELL_HELP_LAST = BELL_N - 3, BELL_STAR_UNTIL = 8, BELL_WALK = 3.4, BELL_END_SHOW = 25000;
 const BELL_CHEERS = [['👏', '박수'], ['📣', '화이팅!'], ['💖', '사랑해'], ['🎉', '최고!']];
 const BM = { W: 26, H: 16.8 };
-const bellQ = (k) => BELL_Q[J.bq[Math.max(0, Math.min(BELL_N - 1, k))]];
+const bellQ = (k) => BELL_Q[J.bq[Math.max(0, Math.min(J.bq.length - 1, k))]];
+// the five choices of a question, in an order every screen agrees on
+function bellOpts(q, key) { const o = (q.o || [q.a[0]]).slice(); let h = hashStr(String(J.round || '') + '|' + key + '|' + q.q); for (let i = o.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const bNow = () => J && J.online ? mgNow() : Date.now();
 const bellClean = (o) => JSON.parse(JSON.stringify(o));
-function pickBell() {        // 30 out of the 50: six from each step of ten (easy → hard), the hardest one is always last
-  const o = [];
+function pickBell() {        // 12 out of the 50 (easy → hard, the hardest one is the golden bell), then spares for sudden death
+  const o = [], rest = [], take = [2, 2, 3, 2, 2];
   for (let t = 0; t < 5; t++) {
     const lo = t*10, hi = t === 4 ? 49 : lo + 10, part = [];
     for (let i = lo; i < hi; i++) part.push(i);
     for (let i = part.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i + 1)); [part[i], part[j]] = [part[j], part[i]]; }
-    o.push(...part.slice(0, t === 4 ? 5 : 6));
+    o.push(...part.slice(0, take[t])); rest.push(...part.slice(take[t]));
   }
-  o.push(49); return o;
+  o.push(49);
+  rest.sort((a, b) => a - b);
+  return o.concat(rest.slice(-12).sort(() => Math.random() - .5));     // sudden-death spares (harder ones)
 }
 // short answers: ignore spaces, punctuation, upper/lower case and a polite ending ("…요")
 const bellNorm = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/[\s.,·・'"!?()\[\]{}\-–—~_/\\:;`‘’“”♪♩#*]/g, '').replace(/(입니다|이에요|예요|이요|요)$/, '');
@@ -7209,7 +7451,7 @@ function bellSeat(no, N) {
   return { x: 13 + (c - (inRow - 1)/2)*sx, z: 6.3 + r*sz + Math.max(0, 4 - rows)*sz*.5 };
 }
 function bellAliveList(g) { const out = (g && g.out) || {}; return Object.values(J.players).filter(p => !out[p.nk]).sort((a, b) => a.no - b.no); }
-function bellZone(g, n) { return g.k >= BELL_N - 1 ? 'bell' : n <= 5 ? 'center' : 'seat'; }
+function bellZone(g, n) { return g.k >= BELL_N - 1 && n <= 1 ? 'bell' : n <= 5 ? 'center' : 'seat'; }
 function bellTargets(g) {
   const T = {}, out = (g && g.out) || {}, alive = bellAliveList(g), n = alive.length, zone = bellZone(g, n);
   alive.forEach((p, i) => {
@@ -7242,7 +7484,7 @@ function startBell(opt) {
     game: 5, kind: 'bell', map: { spawn: { x: 13, y: 0, z: 10 }, outside: () => false }, online, round: opt.round || '', startAt: online ? (opt.startAt || 0) : 0,
     p: { x: 13, y: 0, z: 10 }, remotes: new Map(), chan: null, lastSend: 0, lastSent: null, lastSave: 0, lastBeat: 0, ended: false, winner: null, endAt: 0,
     players, N: Object.keys(players).length, hostN: hp ? sanitizeText(String(hp.n || HOST_NAME), 8) : '',
-    bq: Array.isArray(st.bq) && st.bq.length === BELL_N ? st.bq.map(n => Math.max(0, Math.min(BELL_Q.length - 1, n | 0))) : pickBell(),
+    bq: Array.isArray(st.bq) && st.bq.length >= BELL_N ? st.bq.map(n => Math.max(0, Math.min(BELL_Q.length - 1, n | 0))) : pickBell(),
     rq: Number.isFinite(st.rq) ? Math.abs(st.rq | 0) % BELL_RQ.length : Math.floor(Math.random()*BELL_RQ.length),
     g: st.g ? bellClean(st.g) : null, me: !mgHostMode && players[myK] ? myK : null,
     myAns: null, ansSentAt: 0, ansTimer: 0, disp: {}, fx: [], help: [], cheerAt: 0, panelKey: '', cardKey: '', sfxKey: '', tickSec: -1,
@@ -7339,16 +7581,17 @@ function bellAdvance() {
 function bellAfterReveal(g, now) {
   const before = bellTargets(J.g), alive = bellAliveList(g), v = g.v || {}, wrong = alive.filter(p => !v[p.nk]);
   g.saved = []; g.newOut = []; g.rescue = 0;
-  if (wrong.length && wrong.length === alive.length && alive.length >= 2) g.rescue = 1;          // everybody wrong → everybody stays
+  if (wrong.length && wrong.length === alive.length && alive.length >= 2 && g.k < BELL_SD) g.rescue = 1;          // everybody wrong → everybody stays (until question 10)
   else for (const p of wrong) {
     if (g.star[p.nk] === 1 && g.k < BELL_STAR_UNTIL) { g.star[p.nk] = 2; g.saved.push(p.nk); }   // ⭐ 생존권
     else { g.out[p.nk] = g.k + 1; g.newOut.push(p.nk); }
   }
   const left = bellAliveList(g);
-  if (!left.length) { Object.assign(g, { end: 'fail', last: alive.map(p => p.nk), endK: g.k + 1, ph: 'done', at: now, until: now + 3600000 }); return bellGo(g); }
-  if (g.k >= BELL_N - 1) { Object.assign(g, { end: 'bell', win: left.map(p => p.nk), endK: BELL_N, ph: 'done', at: now, until: now + 3600000 }); return bellGo(g); }
+  if (!left.length) { Object.assign(g, { end: alive.length >= 2 && g.k >= BELL_SD ? 'allfail' : 'fail', last: alive.map(p => p.nk), endK: g.k + 1, ph: 'done', at: now, until: now + 3600000 }); return bellGo(g); }
+  if (left.length === 1 && alive.length >= 2 && g.k >= BELL_SD) { Object.assign(g, { end: 'sd', win: left.map(p => p.nk), endK: g.k + 1, ph: 'done', at: now, until: now + 3600000 }); return bellGo(g); }   // sudden death: the last one standing
+  if (g.k >= BELL_N - 1 && (left.length === 1 || g.k + 1 >= J.bq.length)) { Object.assign(g, { end: 'bell', win: left.map(p => p.nk), endK: g.k + 1, ph: 'done', at: now, until: now + 3600000 }); return bellGo(g); }
   const thr = Math.min(10, Math.ceil(J.N/3));
-  if (J.online && !g.rvDone && J.N >= 4 && left.length < thr && Object.keys(g.out).length && g.k < BELL_N - 8) {
+  if (J.online && !g.rvDone && J.N >= 4 && left.length < thr && Object.keys(g.out).length && g.k < BELL_SD - 2) {
     g.rvP = 1;
     if (g.k + 1 < BELL_STAR_UNTIL) for (const p of left) if (!g.star[p.nk]) g.star[p.nk] = 1;
   }
@@ -7499,18 +7742,19 @@ function bellUI() {
 function bellCardHTML(g, role, nA) {
   const host = role === 'host', k = g.k, q = bellQ(k), rq = BELL_RQ[J.rq], me = J.me && J.players[J.me];
   const head = (qq, no) => `<div class="bHead"><span class="bNo">${no}</span>${bCatChip(qq.c)}<span class="bLeft">🙋 ${nA}명</span></div>`;
-  const qBody = (qq) => `<div class="bQ">${escapeHTML(qq.q)}</div>${qq.s ? `<div class="bStaff"><canvas id="bcStaff"></canvas>${qq.p ? '<button id="bcPlay" class="bPlay">▶ 들어보기</button>' : ''}</div>` : ''}${host ? `<div class="bKey">🔑 정답: ${escapeHTML(qq.a[0])}</div>` : ''}`;
+  const optsOf = (qq, key) => `<div class="bOpts">${bellOpts(qq, key).map((o, i) => `<span><b>${i + 1}</b>${escapeHTML(o)}</span>`).join('')}</div>`;
+  const qBody = (qq, key) => `<div class="bQ">${escapeHTML(qq.q)}</div>${qq.s ? `<div class="bStaff"><canvas id="bcStaff"></canvas>${qq.p ? '<button id="bcPlay" class="bPlay">▶ 들어보기</button>' : ''}</div>` : ''}${optsOf(qq, key == null ? k : key)}${host ? `<div class="bKey">🔑 정답: ${escapeHTML(qq.o ? qq.o[0] : qq.a[0])}</div>` : ''}`;
   const timer = `<div class="bBar"><i id="bcBar"></i></div><div class="bSec" id="bcSec"></div>`;
   switch (g.ph) {
-    case 'intro': return `<div class="bTitle">🔔 도전! 음악벨</div><div class="bSub">${J.online ? `${J.N}명 도전` : '혼자 도전'} · 모두 ${BELL_N}문제 · 틀리면 응원석으로!</div>`
+    case 'intro': return `<div class="bTitle">🔔 도전! 음악벨</div><div class="bSub">${J.online ? `${J.N}명 도전` : '혼자 도전'} · 모두 ${BELL_N}문제 · 5지선다 · 틀리면 응원석으로!</div>`
       + (me ? `<div class="bMine">내 모자 번호는 <b>${me.no}번</b>이에요</div>` : host ? '<div class="bMine">🎤 오늘의 사회자는 <b>택상쌤</b>!</div>' : '')
-      + '<div class="bSub2">문제마다 카테고리가 먼저 나오고, 난이도에 따라 10-30초 동안 답을 적어요</div>';
-    case 'cat': return `<div class="bNo big">${k + 1}번 문제${k === BELL_N - 1 ? ' · 🔔 골든벨 문제!' : ''}</div><div class="bCatBig" style="--cc:${(BELL_CAT[q.c] || ['', '#555'])[1]}"><span>${(BELL_CAT[q.c] || ['❓'])[0]}</span>${escapeHTML(q.c)}</div><div class="bSub2">난이도 ${'★'.repeat(q.d)}${'☆'.repeat(5 - q.d)} · ${bellSec(q)}초</div>`;
-    case 'ask': return head(q, `${k + 1} / ${BELL_N}`) + qBody(q) + timer + (g.hu && g.hu.k === k ? `<div class="bHelp"><div class="bHelpT">🙋 ${bName(g.hu.by)}의 도움 요청! 친구들의 힌트</div><div id="bcHelp"></div></div>` : '');
-    case 'lock': return head(q, `${k + 1} / ${BELL_N}`) + qBody(q) + '<div class="bStop">✋ 그만! 펜을 내려놓으세요</div>';
+      + '<div class="bSub2">문제마다 카테고리가 먼저 나오고, 난이도에 따라 10-30초 동안 5개 중 하나를 골라요 · 10번 문제부터는 한 명이 남을 때까지!</div>';
+    case 'cat': return `<div class="bNo big">${k + 1}번 문제${k >= BELL_N - 1 && bellAliveList(g).length <= 1 ? ' · 🔔 골든벨 문제!' : k >= BELL_SD && bellAliveList(g).length >= 2 ? ' · 🔥 서든데스!' : ''}</div><div class="bCatBig" style="--cc:${(BELL_CAT[q.c] || ['', '#555'])[1]}"><span>${(BELL_CAT[q.c] || ['❓'])[0]}</span>${escapeHTML(q.c)}</div><div class="bSub2">난이도 ${'★'.repeat(q.d)}${'☆'.repeat(5 - q.d)} · ${bellSec(q)}초</div>`;
+    case 'ask': return head(q, `${k + 1} / ${Math.max(BELL_N, k + 1)}`) + qBody(q) + timer + (g.hu && g.hu.k === k ? `<div class="bHelp"><div class="bHelpT">🙋 ${bName(g.hu.by)}의 도움 요청! 친구들의 힌트</div><div id="bcHelp"></div></div>` : '');
+    case 'lock': return head(q, `${k + 1} / ${Math.max(BELL_N, k + 1)}`) + qBody(q) + '<div class="bStop">✋ 그만! 펜을 내려놓으세요</div>';
     case 'reveal': {
       const v = g.v || {}, ks = Object.keys(v), ok = ks.filter(x => v[x]).length, mine = J.me && J.me in v ? (v[J.me] ? '<div class="bMineRes ok">⭕ 정답이에요!</div>' : '<div class="bMineRes no">❌ 아쉬워요…</div>') : '';
-      return head(q, `${k + 1} / ${BELL_N}`) + `<div class="bQ small">${escapeHTML(q.q)}</div><div class="bAns">정답 <b>${escapeHTML(q.a[0])}</b></div><div class="bWhy">${escapeHTML(q.x)}</div>${mine}<div class="bSub2">⭕ ${ok}명 · ❌ ${ks.length - ok}명</div>`;
+      return head(q, `${k + 1} / ${Math.max(BELL_N, k + 1)}`) + `<div class="bQ small">${escapeHTML(q.q)}</div><div class="bAns">정답 <b>${escapeHTML(q.o ? q.o[0] : q.a[0])}</b></div><div class="bWhy">${escapeHTML(q.x)}</div>${mine}<div class="bSub2">⭕ ${ok}명 · ❌ ${ks.length - ok}명</div>`;
     }
     case 'walk': {
       const L = [], al = bellAliveList(g);
@@ -7524,15 +7768,17 @@ function bellCardHTML(g, role, nA) {
       return `<div class="bNo big">${g.rvBack ? '패자부활전 결과' : `${g.k}번 문제 결과`}</div><div class="bWalk">${L.map(s => `<div>${s}</div>`).join('') || '다음 문제로!'}</div>`;
     }
     case 'rvIntro': return `<div class="bTitle">🔄 패자부활전!</div><div class="bSub">응원석 친구들이 이 문제를 맞히면 다시 무대로 돌아와요</div>${g.k < BELL_STAR_UNTIL ? `<div class="bSub2">⭐ 지금 살아남은 친구들은 생존권을 받아요 (${BELL_STAR_UNTIL}번 문제 전까지 한 번 틀려도 통과)</div>` : ''}`;
-    case 'rvAsk': return head(rq, '패자부활전') + qBody(rq) + timer;
-    case 'rvLock': return head(rq, '패자부활전') + qBody(rq) + '<div class="bStop">✋ 그만! 펜을 내려놓으세요</div>';
-    case 'rvReveal': { const v = g.v || {}, back = Object.keys(v).filter(x => v[x]); return head(rq, '패자부활전') + `<div class="bAns">정답 <b>${escapeHTML(rq.a[0])}</b></div><div class="bWhy">${escapeHTML(rq.x)}</div><div class="bSub2">${back.length ? `🔄 부활: ${back.map(bName).join(', ')}` : '부활한 친구가 없어요'}</div>`; }
+    case 'rvAsk': return head(rq, '패자부활전') + qBody(rq, 'r') + timer;
+    case 'rvLock': return head(rq, '패자부활전') + qBody(rq, 'r') + '<div class="bStop">✋ 그만! 펜을 내려놓으세요</div>';
+    case 'rvReveal': { const v = g.v || {}, back = Object.keys(v).filter(x => v[x]); return head(rq, '패자부활전') + `<div class="bAns">정답 <b>${escapeHTML(rq.o ? rq.o[0] : rq.a[0])}</b></div><div class="bWhy">${escapeHTML(rq.x)}</div><div class="bSub2">${back.length ? `🔄 부활: ${back.map(bName).join(', ')}` : '부활한 친구가 없어요'}</div>`; }
     case 'done': {
       const out = g.out || {}, ps = Object.values(J.players);
       const rank = ps.slice().sort((a, b) => ((out[b.nk] || 99) - (out[a.nk] || 99)) || (a.no - b.no));
       const title = g.end === 'bell' ? `<div class="bTitle gold">🔔 골든벨을 울렸어요!</div><div class="bSub"><b>${(g.win || []).map(bName).join(', ')}</b></div>`
+        : g.end === 'sd' ? `<div class="bTitle gold">👑 최후의 1인 우승!</div><div class="bSub"><b>${(g.win || []).map(bName).join(', ')}</b> · ${g.endK}번 문제까지 살아남았어요</div>`
+        : g.end === 'allfail' ? `<div class="bTitle">😢 모두 실패!</div><div class="bSub">${g.endK}번 문제에서 남은 친구들이 모두 틀렸어요 · <b>${(g.last || []).map(bName).join(', ')}</b></div>`
         : `<div class="bTitle">${(g.last || []).length === 1 && J.N > 1 ? '👑 최후의 1인' : '🏁 도전 끝'}</div><div class="bSub"><b>${(g.last || []).map(bName).join(', ')}</b> · ${g.endK}번 문제에서 아쉽게 탈락</div>`;
-      const list = J.N > 1 ? `<div class="bList">${rank.map(p => `<span class="${(g.win || []).includes(p.nk) ? 'w' : ''}">${p.no}번 ${escapeHTML(p.n)} <em>${(g.win || []).includes(p.nk) ? '🔔 골든벨' : out[p.nk] ? out[p.nk] + '번 탈락' : ''}</em></span>`).join('')}</div>` : '';
+      const list = J.N > 1 ? `<div class="bList">${rank.map(p => `<span class="${(g.win || []).includes(p.nk) ? 'w' : ''}">${p.no}번 ${escapeHTML(p.n)} <em>${(g.win || []).includes(p.nk) ? (g.end === 'sd' ? '👑 우승' : '🔔 골든벨') : out[p.nk] ? out[p.nk] + '번 탈락' : ''}</em></span>`).join('')}</div>` : '';
       return title + list + '<div class="bSub2" id="bcDone"></div>';
     }
   }
@@ -7541,17 +7787,20 @@ function bellCardHTML(g, role, nA) {
 function bellPanel(g, role, nA, helpOn) {
   const el = $('bellIn'), keep = $('biAns') ? $('biAns').value : '', ph = g.ph;
   let h = '';
-  const ansBox = (ph2, ph3) => `<div class="biRow"><input id="biAns" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph2}"><button id="biGo" class="go">✏️ 제출</button></div><div class="biSt" id="biSt">${ph3}</div>`;
+  const ansBox = (ph2, ph3) => {           // five choices (1-5 keys work too)
+    const key = ph === 'rvAsk' ? 'r' : g.k, q = ph === 'rvAsk' ? BELL_RQ[J.rq] : bellQ(g.k), mine = J.myAns && J.myAns.q === key ? J.myAns.t : '';
+    return `<div class="biOpts">${bellOpts(q, key).map((o, i) => `<button data-o="${escapeHTML(o)}" class="${mine === o ? 'sel' : ''}"><b>${i + 1}</b>${escapeHTML(o)}</button>`).join('')}</div><div class="biSt" id="biSt">${mine ? `✔ 골랐어요: ${escapeHTML(mine)} · 시간 안에는 바꿀 수 있어요` : ph3}</div>`;
+  };
   if (role === 'alive') {
-    if (ph === 'ask') h = ansBox('정답을 적어요', '시간이 끝날 때 적혀 있는 답으로 채점해요 · 시간 안에는 고칠 수 있어요') + (bellHelpOK() ? '<button id="biHelp" class="help">🙋 도와줘 친구들! (한 번만)</button>' : '');
-    else if (ph === 'lock' || ph === 'reveal') h = `<div class="biMsg">내 답: <b>${escapeHTML((J.myAns && J.myAns.q === g.k && J.myAns.t) || '(안 적었어요)')}</b></div>`;
+    if (ph === 'ask') h = ansBox('', '정답을 골라요 · 시간이 끝날 때 고른 답으로 채점해요') + (bellHelpOK() ? '<button id="biHelp" class="help">🙋 도와줘 친구들! (한 번만)</button>' : '');
+    else if (ph === 'lock' || ph === 'reveal') h = `<div class="biMsg">내 답: <b>${escapeHTML((J.myAns && J.myAns.q === g.k && J.myAns.t) || '(안 골랐어요)')}</b></div>`;
     else if (ph === 'rvAsk' || ph === 'rvIntro') h = '<div class="biMsg">패자부활전 중이에요 · 응원석 친구들을 기다려요</div>';
     else if (ph === 'done') h = '';
     else h = `<div class="biMsg">${(g.star || {})[J.me] === 1 ? '⭐ 생존권이 있어요 · ' : ''}다음 문제를 기다려요</div>`;
   } else if (ph === 'done') h = '';
   else if (role === 'out') {
     const cheers = `<div class="biCheer">${BELL_CHEERS.map((c, i) => `<button data-c="${i}">${c[0]}<small>${c[1]}</small></button>`).join('')}</div>`;
-    if (ph === 'rvAsk') h = ansBox('패자부활전! 정답을 적어요', '맞히면 다시 무대로 돌아가요');
+    if (ph === 'rvAsk') h = ansBox('', '패자부활전! 정답을 고르면 다시 무대로 돌아갈 수 있어요');
     else if (helpOn && ph === 'ask') h = `<div class="biRow"><input id="biHelpIn" maxlength="20" autocomplete="off" placeholder="최후의 1인에게 힌트 보내기"><button id="biHelpGo" class="go">💬 보내기</button></div>` + cheers;
     else h = cheers;
   } else if (role === 'host') {
@@ -7574,6 +7823,12 @@ function bellPanel(g, role, nA, helpOn) {
     $('biGo').addEventListener('click', done);
     if (!isTouchDevice) setTimeout(() => { try { ans.focus(); } catch (e) {} }, 30);
   }
+  el.querySelectorAll('.biOpts button').forEach(b => b.addEventListener('click', () => {
+    bellSetAns(b.dataset.o, true);
+    el.querySelectorAll('.biOpts button').forEach(x => x.classList.toggle('sel', x === b));
+    const st = $('biSt'); if (st) st.textContent = `✔ 골랐어요: ${b.dataset.o} · 시간 안에는 바꿀 수 있어요`;
+    const a = audio(); if (a) tone(a, a.currentTime, 990, 990, .04, .08, .06, 'sine');
+  }));
   const hb = $('biHelp'); if (hb) hb.addEventListener('click', bellAskHelp);
   const hi = $('biHelpIn');
   if (hi) { const send = () => { bellSendHelp(hi.value); hi.value = ''; }; hi.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } }); $('biHelpGo').addEventListener('click', send); }
@@ -7830,6 +8085,12 @@ function bellBubble(g, x, y, text, alpha, X) {
   g.fillStyle = '#3b2f2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y - h/2 + .5); g.globalAlpha = 1;
 }
 
+addEventListener('keydown', (e) => {         // 1-5 picks a choice
+  if (!mgOn || !J || J.kind !== 'bell' || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+  const n = '12345'.indexOf(e.key); if (n < 0) return;
+  const b = document.querySelectorAll('#bellIn .biOpts button')[n]; if (b) { e.preventDefault(); b.click(); }
+}, { capture: true });
+
 /* =====================================================================
    MINIGAME #6 — 둥글게 둥글게 (seen from the sky)
    Music plays while everybody rides the turning carousel in the middle. When it stops a number is called:
@@ -7932,9 +8193,10 @@ function mmPosOf(nk) {
   return null;
 }
 function mmPickN(A) {
-  const top = Math.min(6, A - 1), c = [];
+  // 4명 이상 살아 있으면 방이 꼭 2개 이상 열려야 해요: open (≥2) × n < A → n ≤ (A-1)/2
+  const top = A <= 3 ? Math.min(6, A - 1) : Math.min(6, Math.floor((A - 1)/2)), c = [];
   for (let n = 2; n <= top; n++) c.push(n);
-  if (!c.length) return 2;
+  if (!c.length) return A <= 3 ? 2 : 1;
   const hard = c.filter(n => A % n !== 0);           // usually a number that can't fit everybody
   const pool = hard.length && Math.random() < .75 ? hard : c;
   return pool[Math.floor(Math.random()*pool.length)];
@@ -7968,7 +8230,7 @@ function mmAdvance() {
     case 'intro': g.rd = 1; delete g.rooms; delete g.closed; go('music', 7000 + Math.random()*5000); break;
     case 'music': {
       const A = mmAlive(g).length; g.n = mmPickN(A); delete g.rooms; delete g.closed; delete g.early;
-      const open = Math.min(MM.ROOMS, Math.max(1, Math.floor((A - 1)/g.n)));      // open rooms × n < everybody
+      const open = Math.min(MM.ROOMS, Math.max(A <= 3 ? 1 : 2, Math.floor((A - 1)/g.n)));      // open rooms × n < everybody, and 2+ rooms unless 3 or fewer are left
       const ids = [...Array(MM.ROOMS).keys()];
       for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
       g.locked = {}; for (const i of ids.slice(open)) g.locked['r' + i] = 1;
@@ -8328,7 +8590,7 @@ function chBuildMap(seed) {
     if (f > 0) for (const x of [1, 2, 65, 66]) set(x, 11, 5);
     T.push(t);
   }
-  // exits: 4 single-colour, 2 two-colour, 1 three-colour, 1 four-colour, spread over the floors
+  // exits: every two-colour pair (6), one three-colour, one four-colour — no door opens with a single key
   const cand = [];
   for (let f = 0; f < F; f++) {
     cand.push({ f, x: 0, y: 10, ix: 1.5, iz: 10.5 }, { f, x: 67, y: 10, ix: 66.5, iz: 10.5 });
@@ -8336,7 +8598,7 @@ function chBuildMap(seed) {
   }
   for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd()*(i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
   const pickKeys = (n) => { const k = CH_KEYS.slice(); for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(rnd()*(i + 1)); [k[i], k[j]] = [k[j], k[i]]; } return k.slice(0, n).sort((a, b) => CH_KEYS.indexOf(a) - CH_KEYS.indexOf(b)); };
-  const sets = [['r'], ['b'], ['y'], ['g'], pickKeys(2), pickKeys(2), pickKeys(3), CH_KEYS.slice()];
+  const sets = [['r', 'b'], ['r', 'y'], ['r', 'g'], ['b', 'y'], ['b', 'g'], ['y', 'g'], pickKeys(3), CH_KEYS.slice()];
   const perFloor = [0, 0, 0, 0, 0];
   for (const cols of sets) {
     const minF = Math.min(...perFloor), c = cand.findIndex(q => perFloor[q.f] === minF && !doors.some(d => d.f === q.f && Math.abs(d.x - q.x) < 12 && d.y === q.y));
@@ -8419,7 +8681,9 @@ function chInitialG(players, t0) {
   const cols = []; while (cols.length < runners.length) { const c = CH_KEYS.slice(); for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random()*(i + 1)); [c[i], c[j]] = [c[j], c[i]]; } cols.push(...c); }
   const keys = {}; runners.forEach((p, i) => { keys[p.nk] = cols[i]; });
   const sticks = {}; for (const p of taggers) sticks['s_' + p.nk] = { h: p.nk };
-  return { ph: 'intro', at: t0, until: t0 + CH.INTRO, v: 1, keys, sticks };
+  // spare keys lie in the corridors (one of each colour) — a runner can put in one key, then fetch another
+  const fk = {}; CH_KEYS.forEach((c, i) => { let x = 8 + Math.random()*52; if (x > 30 && x < 38) x += 10; fk['s' + i] = { c, x: Math.round(x*10)/10, z: 10.5, f: Math.floor(Math.random()*CH.F) }; });
+  return { ph: 'intro', at: t0, until: t0 + CH.INTRO, v: 1, keys, sticks, fk, hit: {} };
 }
 // Start spots (the same on every screen): taggers wait one per floor in the middle of the corridor,
 // runners are shared out evenly over the floors and start in the end classrooms, far from the taggers.
@@ -8510,7 +8774,11 @@ function chReq(nk, q) {
       g.lc = g.lc || {}; if (now - (g.lc[nk] || 0) < CH.CATCH_CD) return;               // the tagger is still in the 1.2 s hit motion
       const pa = chPosOf(nk), pb = chPosOf(to), reach = q.how === 'th' ? CH.RV + 1.5 : CH.SWING + 1.3;
       if (pa && pb && Math.hypot(pa.x - pb.x, pa.z - pb.z) > reach) return;
-      g.out[to] = now; g.catches[nk] = (g.catches[nk] || 0) + 1; g.lc[nk] = now;
+      g.hit = g.hit || {};
+      if (now - (g.hit[to] || 0) < 1500) return;                 // just lost a heart: a moment to run
+      g.lc[nk] = now;
+      if (!g.hit[to]) { g.hit[to] = now; break; }                  // 💔 the heart hairpin is gone — next hit counts
+      g.out[to] = now; g.catches[nk] = (g.catches[nk] || 0) + 1;
       const x = jnum(q.x, 0, CH.W, 34), z = jnum(q.z, 0, CH.H, 10), f = Math.max(0, Math.min(4, q.f | 0));
       if (g.keys[to]) { g.fk['k' + now % 100000 + to.length] = { c: g.keys[to], x, z, f }; g.keys[to] = ''; }
       dropStick(to, x, z, f); break;
@@ -8696,23 +8964,28 @@ function chFleeRoute(f, x, z, foes) {
   if (last && (t === 4 || t === 5)) out.push({ f: f + (t === 4 ? 1 : -1), x: last.x, z: 10.5 });
   return out;
 }
-// a runner decides where to go: my colour's own door first (put the key in, or try it if somebody already did)
+// a runner decides where to go. Doors need 2+ keys now: put my key into the door that is closest to opening,
+// then fetch a spare key (or wait for friends) — and go through as soon as a door is open
 function chRunnerPlan(b, g, tNow, now) {
   const key = chKeyOf(b.nk), doors = J.map2.doors, filled = (d, c) => (chSlot(g, d, c) || {}).k === 1 || chSlotDone(g, d, c, tNow);
   const goDoor = (d, act, at) => { b.goal = { door: d.id, act, at: at || 0 }; chBotGo(b, (f, x, y) => f === d.f && x === Math.floor(d.ix) && y === Math.floor(d.iz)); };
+  const near = (d) => Math.abs(d.f - b.f)*40 + Math.abs(d.ix - b.x);
+  const open = doors.filter(d => d.cols.every(c => chSlotDone(g, d, c, tNow))).sort((p, q) => near(p) - near(q))[0];
+  if (open) return goDoor(open, 'open');
   if (key) {
-    const single = doors.find(d => d.cols.length === 1 && d.cols[0] === key);
-    if (single && !filled(single, key)) return goDoor(single, 'ki');
-    if (single) { const s = chSlot(g, single, key) || {}; return goDoor(single, 'open', (s.at || 0) - tNow + now + chSlotT(single)); }
-    const multi = doors.filter(d => d.cols.includes(key) && !filled(d, key)).sort((p, q) => Math.abs(p.f - b.f) - Math.abs(q.f - b.f))[0];
-    if (multi) return goDoor(multi, 'ki');
+    const cand = doors.filter(d => d.cols.includes(key) && !filled(d, key))
+      .sort((p, q) => (q.cols.filter(c => filled(q, c)).length/q.cols.length - p.cols.filter(c => filled(p, c)).length/p.cols.length)*60 + near(p) - near(q));
+    if (cand[0]) return goDoor(cand[0], 'ki');
   } else {
-    const fk = Object.entries(g.fk || {}).find(([, K]) => K.f === b.f && Math.hypot(K.x - b.x, K.z - b.z) < 8);
-    if (fk) { const K = fk[1]; b.goal = { fk: fk[0] }; return chBotGo(b, (f, x, y) => f === K.f && x === Math.floor(K.x) && y === Math.floor(K.z)); }
+    // a door that only waits for its timers: go and wait there
+    const soon = doors.filter(d => d.cols.every(c => filled(d, c))).sort((p, q) => near(p) - near(q))[0];
+    if (soon) { const left = Math.max(0, ...soon.cols.map(c => { const sl = chSlot(g, soon, c) || {}; return chSlotDone(g, soon, c, tNow) ? 0 : (sl.at || 0) + chSlotT(soon) - tNow; })); return goDoor(soon, 'open', now + left + 300); }
+    // a spare key that some door is missing
+    const needs = new Set(); for (const d of doors) for (const c of d.cols) if (!filled(d, c) && d.cols.some(c2 => filled(d, c2))) needs.add(c);
+    const fks = Object.entries(g.fk || {}).sort(([, A], [, B]) => (needs.has(B.c) - needs.has(A.c))*30 + (Math.abs(A.f - b.f)*40 + Math.abs(A.x - b.x)) - (Math.abs(B.f - b.f)*40 + Math.abs(B.x - b.x)));
+    if (fks[0]) { const [id, K] = fks[0]; b.goal = { fk: id }; return chBotGo(b, (f, x, y) => f === K.f && x === Math.floor(K.x) && y === Math.floor(K.z)); }
     const mine = doors.find(d => d.cols.some(c => (chSlot(g, d, c) || {}).by === b.nk));
-    if (mine) return goDoor(mine, 'open');
-    const full = doors.filter(d => d.cols.every(c => filled(d, c)));
-    if (full.length) return goDoor(full[Math.floor(Math.random()*full.length)], 'open');
+    if (mine) return goDoor(mine, 'open', now + 4000);
   }
   b.goal = { wander: 1 }; const tf = Math.floor(Math.random()*CH.F), tx = 5 + Math.floor(Math.random()*58);
   chBotGo(b, (f, x, y) => f === tf && Math.abs(x - tx) < 3 && chTile(f, x, y) === 7);
@@ -8784,7 +9057,7 @@ function chStepBots(dt) {
       }
       if (myStick) {
         const o = foes.find(o => Math.hypot(o.x - b.x, o.z - b.z) < 1.15);
-        if (o && now - b.swingAt > 700) { b.swingAt = now; whoosh(); chReq(b.nk, { a: 'ct', to: o.nk, x: o.x, z: o.z, f: b.f, how: 'sw' }); b.swingHit = chIsOut(o.nk); b.stun = Math.max(b.stun, now + (b.swingHit ? CH.SW_HIT : CH.SW_MISS)); if (b.swingHit) b.swingAt = now; if (o.me && b.swingHit) chSfx('caught'); }
+        if (o && now - b.swingAt > 700) { b.swingAt = now; whoosh(); chReq(b.nk, { a: 'ct', to: o.nk, x: o.x, z: o.z, f: b.f, how: 'sw' }); b.swingHit = chIsOut(o.nk) || ((J.g.hit || {})[o.nk] || 0) > tNow - 50; b.stun = Math.max(b.stun, now + (b.swingHit ? CH.SW_HIT : CH.SW_MISS)); if (b.swingHit) b.swingAt = now; if (o.me && b.swingHit) chSfx('caught'); }
       } else { const s = (g.sticks || {})[b.goal && b.goal.stick]; if (s && !s.h && s.f === b.f && Math.hypot(s.x - b.x, s.z - b.z) < .8) chReq(b.nk, { a: 'pk', s: b.goal.stick }); }
     }
     // walk along the path
@@ -8834,6 +9107,8 @@ function chSounds() {
     if (Object.keys(g.out || {}).length > oldOut) { const last = Object.entries(g.out).sort((a, b) => b[1] - a[1])[0]; if (last && last[0] !== J.me) toast(`🥢 도망자 한 명이 잡혔어요!`); if (last && last[0] === J.me) { chSfx('caught'); toast('😵 잡혔어요… 이제 관전해요'); } }
     if (Object.keys(g.esc || {}).length > oldEsc) { const last = Object.entries(g.esc).sort((a, b) => b[1] - a[1])[0]; if (last && last[0] !== J.me) toast(`🚪 도망자 한 명이 탈출했어요!`); }
   }
+  const myHit = J.me && (g.hit || {})[J.me];
+  if (myHit && myHit !== J.myHitSeen) { J.myHitSeen = myHit; if (!chGone(J.me)) { chSfx('caught'); hurtFlash(); toast('💔 하트를 잃었어요! 한 번 더 맞으면 탈락해요'); } }
   if (g.peek && g.peek.at !== J.peekAt) { J.peekAt = g.peek.at; if (g.peek.who === J.me) toast('😱 청소함이 열렸어요! 들켰어요!'); }
   if (g.ph === 'done' && !J.ended) { J.ended = true; J.winner = 'done'; J.endAt = performance.now() + 30000; }
   if (J.online) $('mgWho').textContent = `👥 ${J.remotes.size + 1}`;
@@ -8853,8 +9128,35 @@ function chResults() {
   });
   return rows.sort((a, b) => (b.win - a.win) || (a.p.role < b.p.role ? -1 : 1));
 }
+// the mission, as a big popup at the start (and again with the ❓ button)
+const CH_MISSION = {
+  r: { t: '🏃 도망자의 임무: 탈출하기!', c: '#ffb21a', L: [
+    '🔑 내 몸 색깔 = 내 열쇠 색깔이에요. 같은 색 칸이 있는 <b>빛나는 문</b>을 찾아가요.',
+    '🚪 문은 <b>열쇠가 2개 이상</b> 있어야 열려요. 다른 색 열쇠를 가진 친구와 같은 문에 꽂거나, 복도에 떨어진 열쇠를 주워 하나 더 꽂아요.',
+    '⏳ 열쇠를 꽂으면(E) 시간이 지나야 칸이 풀려요. 칸이 모두 풀리면 <b>열기(F)</b>를 눌러 탈출!',
+    '❤️ 귀에 달린 하트가 내 목숨이에요. 술래에게 <b>두 번</b> 맞으면 탈락해요.',
+    '🧹 청소함(C)에 숨을 수 있어요. 술래는 처음 8초 동안 못 움직여요 — 그 사이에 흩어져요!'] },
+  t: { t: '👹 술래의 임무: 도망자 잡기!', c: '#8e5bd6', L: [
+    '🥢 궁굴채를 <b>휘두르거나</b>(스페이스·클릭) <b>던져서</b>(Q·오른쪽 클릭) 도망자를 맞혀요.',
+    '❤️ 도망자는 하트가 있어서 <b>두 번</b> 맞혀야 탈락해요.',
+    '🙈 던진 궁굴채는 꼭 다시 주워요. 도망자가 주우면 술래에게 던질 수 있어요!',
+    '🚪 빛나는 문 근처를 지키면 탈출하려는 도망자를 만날 수 있어요.',
+    '🏆 5분 안에 <b>1명 이상</b> 잡으면 승리! 처음 8초 동안은 움직일 수 없어요.'] }
+};
+function chMission(show) {
+  let el = $('chMission');
+  const role = J && J.me ? chRole(J.me) : '';
+  if (!show || !role) { if (el) el.classList.add('hide'); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'chMission'; document.body.appendChild(el); el.addEventListener('pointerdown', (e) => e.stopPropagation()); }
+  const M = CH_MISSION[role];
+  el.innerHTML = `<div class="cmBox" style="--mc:${M.c}"><div class="cmT">${M.t}</div><ul>${M.L.map(l => `<li>${l}</li>`).join('')}</ul><button class="cmOk">알겠어요! 💪</button></div>`;
+  el.querySelector('.cmOk').onclick = () => chMission(false);
+  el.classList.remove('hide');
+}
 function chUI() {
   const g = J.g, me = J.me, gone = me && chGone(me), spect = !me || gone, now = bNow();
+  if (!J.missionShown && me && (g.ph === 'intro' || g.ph === 'play')) { J.missionShown = true; chMission(true); }
+  if (J.missionShown === true && g.ph === 'play' && now - g.at > 9000) { J.missionShown = 'auto'; chMission(false); }
   const runners = Object.values(J.players).filter(p => p.role === 'r'), inside = runners.filter(p => !chGone(p.nk)).length;
   const key = [g.ph, me ? chRole(me) : 'h', gone ? 1 : 0, J.view, Object.keys(g.out || {}).length, Object.keys(g.esc || {}).length, innerWidth > 700 ? 1 : 0].join('|');
   const el = $('chCard');
@@ -8867,13 +9169,15 @@ function chUI() {
     } else if (g.ph === 'intro') {
       const r = me ? chRole(me) : '';
       h = r === 't' ? `<div class="chT tag">👹 당신은 술래!</div><div class="chS">궁굴채로 도망자를 때리거나 던져 맞히면 잡아요 · 1명 이상 잡아야 승리<br>도망자보다 ${CH.FREEZE/1000}초 늦게 출발해요</div>`
-        : r === 'r' ? `<div class="chT run">🏃 당신은 도망자!</div><div class="chS">손에 든 ${chKeyDot(chKeyOf(me))} 로 같은 색 문을 열고 5분 안에 탈출하세요<br>여러 색 문은 친구들의 열쇠가 모두 필요해요</div>`
+        : r === 'r' ? `<div class="chT run">🏃 당신은 도망자!</div><div class="chS">손에 든 ${chKeyDot(chKeyOf(me))} 를 같은 색 칸이 있는 빛나는 문에 꽂아요 · 5분 안에 탈출!<br>문은 열쇠가 2개 이상 있어야 열려요 · ❤️ 두 번 맞으면 탈락</div>`
         : `<div class="chT">🔑 술래잡기: 학교 탈출</div><div class="chS">술래 ${Object.values(J.players).filter(p => p.role === 't').length}명 · 도망자 ${runners.length}명</div>`;
     } else {
       h = `<div class="chRow"><span class="chTime" id="chTime"></span>${me && !gone ? (chRole(me) === 't' ? '<span class="chBadge tag">👹 술래</span>' : `<span class="chBadge run">🏃 도망자</span><span id="chMyKey"></span>`) : '<span class="chBadge">👀 관전 중</span>'}<span class="chBadge" id="chFloor"></span><span class="chInfo">🏃 ${inside}명 남음 · 🚪 ${Object.keys(g.esc || {}).length} · 🥢 ${Object.keys(g.out || {}).length}</span></div>`;
       if (spect) h += `<div class="chView">${[['all', '🗺️ 전체'], ['T', '👹 술래 시야'], ['R', '🏃 도망자 시야']].map(([v, l]) => `<button data-v="${v}" class="${J.view === v ? 'on' : ''}">${l}</button>`).join('')}<select id="chWho"><option value="">👤 한 사람 시점…</option>${(() => { const cnt = { t: 0, r: 0 }; return Object.values(J.players).filter(p => !chGone(p.nk)).map(p => { cnt[p.role] = (cnt[p.role] || 0) + 1; const lab = chNameOK({ role: p.role, me: p.nk === J.me }) ? escapeHTML(p.n) : (p.role === 't' ? '술래 ' : '도망자 ') + cnt[p.role]; return `<option value="${escapeHTML(p.nk)}" ${J.view === p.nk ? 'selected' : ''}>${p.role === 't' ? '👹' : '🏃'} ${lab}</option>`; }).join(''); })()}</select></div>`;
     }
+    if (me && !gone && g.ph !== 'done') h += '<button class="chMisBtn">❓ 내 임무</button>';
     el.innerHTML = h;
+    const mb = el.querySelector('.chMisBtn'); if (mb) mb.addEventListener('click', () => chMission(true));
     el.querySelectorAll('.chView button').forEach(b => b.addEventListener('click', () => { J.view = b.dataset.v; J.cardKey = ''; }));
     const ws = $('chWho'); if (ws) ws.addEventListener('change', () => { if (ws.value) { J.view = ws.value; J.cardKey = ''; } });
   }
@@ -9009,6 +9313,14 @@ function chDrawFloor(g, f, ox, oy, s, T, viewers, ppl, clip, overview) {
   for (const d of J.map2.doors) {
     if (d.f !== f) continue;
     const n = d.cols.length, vert = d.x === 0 || d.x === 67;
+    {   // a soft glow in the door's colours, so it is easy to find
+      const gx = vert ? X(d.x + .5) : X(d.x + .5), gz = vert ? Z(d.y + .5) : Z(d.y + .5), pulse = .55 + .25*Math.sin(T*3 + d.id);
+      d.cols.forEach((c, i) => {
+        const a = (i/n)*Math.PI*2 + T*.8, ox = Math.cos(a)*s*.35, oz = Math.sin(a)*s*.35, rg = g.createRadialGradient(gx + ox, gz + oz, 0, gx + ox, gz + oz, s*2.1);
+        rg.addColorStop(0, CH_COL[c][0] + 'cc'); rg.addColorStop(1, CH_COL[c][0] + '00');
+        g.globalAlpha = pulse; g.fillStyle = rg; g.beginPath(); g.arc(gx + ox, gz + oz, s*2.1, 0, Math.PI*2); g.fill(); g.globalAlpha = 1;
+      });
+    }
     d.cols.forEach((c, i) => {
       const sl = chSlot(G, d, c), cx = vert ? X(d.x + .5) : X(d.x - .5 + (i + .5)*2/n), cz = vert ? Z(d.y - .5 + (i + .5)*2/n) : Z(d.y + .5);
       g.fillStyle = CH_COL[c][0]; g.fillRect(cx - (vert ? s*.45 : s/n*.9), cz - (vert ? s/n*.9 : s*.45), vert ? s*.9 : s*2/n*.9, vert ? s*2/n*.9 : s*.9);
@@ -9031,7 +9343,10 @@ function chDrawFloor(g, f, ox, oy, s, T, viewers, ppl, clip, overview) {
     const px = X(o.x), py = Z(o.z);
     if (o.hidden) { g.globalAlpha = .45; }
     if (o.me) { g.strokeStyle = 'rgba(255,138,92,.95)'; g.lineWidth = Math.max(2, s*.06); g.beginPath(); g.ellipse(px, py, R2*1.2, R2*.45, 0, 0, Math.PI*2); g.stroke(); }
-    drawChar(g, px, py, R2, { color: o.role === 't' ? CH_TAG_C : CH_RUN_C, acc: 'none', t: T, seed: o.n.length, fx: o.fx, fy: o.fy, moving: o.mv, lift: o.mv ? Math.abs(Math.sin(o.ph)) : 0, phase: o.ph });
+    const kc = o.role === 'r' ? chKeyOf(o.nk) : '';
+    drawChar(g, px, py, R2, { color: o.role === 't' ? CH_TAG_C : kc ? CH_COL[kc][0] : CH_RUN_C, acc: 'none', t: T, seed: o.n.length, fx: o.fx, fy: o.fy, moving: o.mv, lift: o.mv ? Math.abs(Math.sin(o.ph)) : 0, phase: o.ph });
+    if (o.role === 'r' && !(G.hit || {})[o.nk]) chHeart(g, px - R2*.78, py - R2*1.72, R2*.42);     // ❤ hairpin by the ear
+    else if (o.role === 'r' && tNow - (G.hit || {})[o.nk] < 900) { const k = (tNow - G.hit[o.nk])/900; g.globalAlpha = 1 - k; chHeart(g, px - R2*.78, py - R2*1.72 - k*R2, R2*.42*(1 + k)); g.globalAlpha = 1; }
     const hand = { x: px + R2*.95, y: py - R2*.75 };
     const key = chKeyOf(o.nk); if (key) chDrawKey(g, hand.x, hand.y, Math.max(8, s*.75), key);
     if (chStickOf(o.nk)) {
@@ -9073,6 +9388,513 @@ function chDrawStick(g, x, y, s, k) {      // 궁굴채: a stick with a round wo
   g.beginPath(); g.moveTo(-s*.45*k, s*.2*k); g.lineTo(s*.3*k, -s*.12*k); g.stroke();
   g.fillStyle = '#e8c48a'; g.strokeStyle = '#7a4a22'; g.lineWidth = Math.max(1, s*.04); g.beginPath(); g.arc(s*.38*k, -s*.16*k, s*.16*k, 0, Math.PI*2); g.fill(); g.stroke();
   g.restore();
+}
+
+function chHeart(g, x, y, r) {      // a little heart hairpin
+  g.save(); g.translate(x, y); g.rotate(-.35);
+  g.fillStyle = '#ff4d6d'; g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, r*.18);
+  g.beginPath(); g.moveTo(0, r*.9); g.bezierCurveTo(-r*1.3, 0, -r*.7, -r*1.05, 0, -r*.35); g.bezierCurveTo(r*.7, -r*1.05, r*1.3, 0, 0, r*.9); g.closePath(); g.stroke(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(-r*.38, -r*.35, r*.18, 0, Math.PI*2); g.fill();
+  g.restore();
+}
+
+/* ---------------- 턴테이블: 택상쌤이 실제 클래식 연주 녹음을 찾아 교실 모두에게 틀어 줘요 ----------------
+   Recordings come from Wikimedia Commons (free recordings, many by Musopen and orchestras).
+   The teacher's presence carries what is playing: { u: audio URL, t: title, s: server time it started,
+   p: paused at (seconds) or -1, v: version }. Everyone's turntable plays the same spot of the same record.
+   Students can only open and close the lid (everybody sees it). */
+const TT_ALIAS = [      // Korean titles → words Commons knows
+  [/운명|교향곡\s*5번.*베토벤|베토벤.*교향곡\s*5/, 'Beethoven Symphony 5'], [/합창|교향곡\s*9번.*베토벤|베토벤.*9번/, 'Beethoven Symphony 9'],
+  [/전원|베토벤.*6번/, 'Beethoven Symphony 6'], [/영웅|베토벤.*3번/, 'Beethoven Symphony 3 Eroica'], [/월광/, 'Moonlight Sonata'],
+  [/비창/, 'Pathetique Sonata'], [/엘리제/, 'Fur Elise'], [/열정/, 'Appassionata'], [/황제/, 'Emperor Concerto Beethoven'],
+  [/사계.*봄|봄.*비발디/, 'Vivaldi Spring Four Seasons'], [/사계.*여름/, 'Vivaldi Summer'], [/사계.*가을/, 'Vivaldi Autumn'], [/사계.*겨울/, 'Vivaldi Winter'], [/사계/, 'Vivaldi Four Seasons'],
+  [/아이네\s*클라이네|소야곡/, 'Eine kleine Nachtmusik'], [/작은\s*별/, 'Twinkle Mozart variations'], [/터키\s*행진곡/, 'Rondo alla Turca'], [/마술\s*피리|밤의\s*여왕/, 'Magic Flute Mozart'],
+  [/피가로/, 'Marriage of Figaro'], [/모차르트.*40번|교향곡\s*40/, 'Mozart Symphony 40'], [/레퀴엠.*모차르트|모차르트.*레퀴엠/, 'Mozart Requiem'],
+  [/G선상|g선상|지선상/, 'Air on the G String'], [/토카타/, 'Toccata and Fugue in D minor'], [/브란덴부르크/, 'Brandenburg Concerto'], [/골드베르크/, 'Goldberg Variations'], [/무반주\s*첼로|첼로\s*모음곡/, 'Cello Suite Bach'],
+  [/예수.*기쁨|인간.*소망/, 'Jesu Joy of Man\'s Desiring'], [/할렐루야|메시아/, 'Hallelujah Messiah Handel'], [/수상\s*음악/, 'Water Music Handel'], [/캐논/, 'Pachelbel Canon'],
+  [/백조/, 'The Swan Saint-Saens'], [/동물의\s*사육제/, 'Carnival of the Animals'], [/호두까기|꽃의\s*왈츠|사탕\s*요정/, 'Nutcracker Tchaikovsky'], [/백조의\s*호수/, 'Swan Lake Tchaikovsky'], [/1812/, '1812 Overture'],
+  [/신세계/, 'New World Symphony Dvorak'], [/유머레스크/, 'Humoresque Dvorak'], [/아름답고\s*푸른\s*도나우|도나우/, 'Blue Danube'], [/라데츠키/, 'Radetzky March'],
+  [/헝가리\s*무곡/, 'Hungarian Dance Brahms'], [/자장가.*브람스|브람스.*자장가/, 'Brahms Lullaby'], [/녹턴|야상곡/, 'Chopin Nocturne'], [/강아지\s*왈츠/, 'Minute Waltz Chopin'], [/혁명/, 'Revolutionary Etude Chopin'], [/빗방울/, 'Raindrop Prelude'], [/폴로네이즈/, 'Polonaise Chopin'],
+  [/달빛|드뷔시/, 'Clair de lune Debussy'], [/볼레로/, 'Bolero Ravel'], [/짐노페디/, 'Gymnopedie Satie'], [/트로이메라이|어린이\s*정경/, 'Traumerei Schumann'],
+  [/송어/, 'Trout Quintet Schubert'], [/마왕/, 'Erlkonig Schubert'], [/미완성/, 'Unfinished Symphony Schubert'], [/아베\s*마리아/, 'Ave Maria Schubert'], [/세레나데.*슈베르트/, 'Serenade Schubert'],
+  [/결혼\s*행진곡.*멘델스존|한여름\s*밤/, 'Wedding March Mendelssohn'], [/결혼\s*행진곡|혼례의\s*합창/, 'Bridal Chorus Wagner'], [/발퀴레|발키리/, 'Ride of the Valkyries'],
+  [/페르\s*귄트|아침\s*기분|산\s*속\s*마왕/, 'Peer Gynt Grieg'], [/행성|목성/, 'The Planets Holst'], [/위풍당당/, 'Pomp and Circumstance'], [/사랑의\s*인사/, 'Salut d\'amour'],
+  [/카르멘|하바네라/, 'Carmen Bizet'], [/투우사/, 'Toreador Carmen'], [/윌리엄\s*텔/, 'William Tell Overture'], [/라\s*트라비아타|축배/, 'La Traviata'], [/아이다|개선\s*행진곡/, 'Aida Triumphal March'],
+  [/왕벌/, 'Flight of the Bumblebee'], [/전람회/, 'Pictures at an Exhibition'], [/랩소디\s*인\s*블루/, 'Rhapsody in Blue'], [/사계|비발디/, 'Vivaldi'],
+  [/베토벤/, 'Beethoven'], [/모차르트/, 'Mozart'], [/바흐/, 'Bach'], [/쇼팽/, 'Chopin'], [/차이코프스키/, 'Tchaikovsky'], [/헨델/, 'Handel'], [/하이든/, 'Haydn'], [/슈베르트/, 'Schubert'], [/브람스/, 'Brahms'], [/드보르작|드보르자크/, 'Dvorak'], [/라벨/, 'Ravel'], [/리스트/, 'Liszt'], [/멘델스존/, 'Mendelssohn'], [/슈만/, 'Schumann'], [/그리그/, 'Grieg'], [/생상스/, 'Saint-Saens'],
+];
+const TT_PICKS = ['베토벤 운명', '비발디 사계 봄', '모차르트 아이네 클라이네', 'G선상의 아리아', '쇼팽 녹턴', '드뷔시 달빛', '차이코프스키 호두까기', '파헬벨 캐논', '생상스 백조', '드보르작 신세계'];
+let ttState = null;            // what the teacher is playing (teacher: the source; students: copied from the teacher)
+let ttLid = 0, ttLidAt = -1e9, ttSpin = 0, ttAudio = null, ttLoaded = '', ttVol = 1, ttMuteMe = false, ttResults = [], ttBusy = false;
+const ttNow = () => (typeof mgNow === 'function' ? mgNow() : Date.now());
+function ttPlaying() { return !!(ttState && ttState.u && ttState.p < 0); }
+function ttSearchTerm(q) {
+  q = String(q || '').trim(); if (!q) return '';
+  for (const [re, en] of TT_ALIAS) if (re.test(q)) { const rest = q.replace(re, '').replace(/[가-힣]+/g, ' ').trim(); return (en + ' ' + rest).trim(); }
+  return q.replace(/[가-힣]+/g, ' ').trim() || q;
+}
+async function ttSearch(q) {
+  const term = ttSearchTerm(q);
+  const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30'
+    + '&gsrsearch=' + encodeURIComponent(term + ' filetype:audio') + '&prop=videoinfo&viprop=url|size|mime|derivatives';
+  const res = await fetch(url); if (!res.ok) throw new Error('search ' + res.status);
+  const js = await res.json(), pages = Object.values((js.query || {}).pages || {});
+  const out = [];
+  for (const p of pages) {
+    const vi = (p.videoinfo || [])[0]; if (!vi || !/^audio\//.test(vi.mime || '') && !/\.(ogg|oga|opus|mp3|flac|wav)$/i.test(p.title)) continue;
+    const dur = +vi.duration || 0; if (dur && dur < 45) continue;            // skip tiny samples
+    const d = (vi.derivatives || []).find(x => /mp3/.test(x.type || '') || /\.mp3$/i.test(x.src || ''));
+    const src = d ? d.src : vi.url; if (!src) continue;
+    const title = p.title.replace(/^File:/, '').replace(/\.(ogg|oga|opus|mp3|flac|wav|webm)$/i, '').replace(/_/g, ' ');
+    out.push({ u: src, t: title.slice(0, 90), d: dur, i: p.index || 99 });
+  }
+  out.sort((a, b) => a.i - b.i);
+  return out.slice(0, 15);
+}
+// ---- the teacher's controls
+function ttSet(st) { ttState = st; ttApply(); if (typeof track === 'function') { track(); sendState(); } ttRenderPop(); }
+function ttPlay(item) { ttSet({ u: item.u, t: item.t, d: Math.round(item.d || 0), s: ttNow(), p: -1, v: ((ttState && ttState.v) || 0) + 1 }); toast('🎶 ' + item.t); ttLid = 1; ttLidAt = now; }
+function ttPause() { if (!ttPlaying()) return; ttSet({ ...ttState, p: Math.max(0, (ttNow() - ttState.s)/1000), v: ttState.v + 1 }); }
+function ttResume() { if (!ttState || !ttState.u || ttState.p < 0) return; ttSet({ ...ttState, s: ttNow() - ttState.p*1000, p: -1, v: ttState.v + 1 }); }
+function ttStop() { ttSet(null); }
+// ---- everybody: follow the teacher's record
+function ttFromHost() {
+  if (me.host && mode === 'class') return;
+  let st = null;
+  for (const r of remotes.values()) if (r.host && r.tt) { st = r.tt; break; }
+  const key = st ? st.u + '|' + st.v : '';
+  if (key !== (ttState ? ttState.u + '|' + ttState.v : '')) { ttState = st; ttApply(); if (st && st.p < 0) { ttLid = 1; ttLidAt = now; toast('🎶 택상쌤이 음악을 틀었어요 · ' + st.t); } }
+}
+function ttApply() {
+  const want = entered && mode === 'class' && ttState && ttState.u;
+  if (!want) { if (ttAudio) { ttAudio.pause(); } return; }
+  if (!ttAudio) { ttAudio = new Audio(); ttAudio.preload = 'auto'; ttAudio.crossOrigin = 'anonymous'; ttAudio.addEventListener('error', () => { if (me.host) toast('🙁 이 녹음은 재생할 수 없어요 · 다른 걸 골라 주세요'); }); }
+  if (ttLoaded !== ttState.u) { ttLoaded = ttState.u; ttAudio.src = ttState.u; }
+  ttVolume();
+  const at = ttState.p >= 0 ? ttState.p : (ttNow() - ttState.s)/1000;
+  const seek = () => { try { if (isFinite(ttAudio.duration) && at > ttAudio.duration) { ttAudio.pause(); return; } if (Math.abs(ttAudio.currentTime - at) > .6) ttAudio.currentTime = Math.max(0, at); } catch (e) {} };
+  if (ttAudio.readyState >= 1) seek(); else ttAudio.addEventListener('loadedmetadata', seek, { once: true });
+  if (ttState.p >= 0) ttAudio.pause();
+  else ttAudio.play().catch(() => { if (!ttTapAsked) { ttTapAsked = true; toast('🎶 화면을 한 번 누르면 턴테이블 음악이 들려요'); addEventListener('pointerdown', () => { ttTapAsked = false; ttApply(); }, { once: true, capture: true }); } });
+}
+let ttTapAsked = false;
+function ttVolume() { if (ttAudio) ttAudio.volume = ttMuteMe ? 0 : Math.max(0, Math.min(1, (settings.vol/100)*ttVol*.8)); }
+setInterval(() => {            // keep in step with the teacher (and stop when we leave the classroom)
+  if (!entered || mode !== 'class') { if (ttAudio && !ttAudio.paused) ttAudio.pause(); if (!entered) ttState = null; ttChip(); return; }
+  ttFromHost();
+  if (ttState && ttState.u && ttAudio && ttState.p < 0) {
+    const at = (ttNow() - ttState.s)/1000;
+    if (ttAudio.paused && (!isFinite(ttAudio.duration) || at < ttAudio.duration - .5)) ttAudio.play().catch(() => {});
+    else if (!ttAudio.paused && Math.abs(ttAudio.currentTime - at) > 1.2 && ttAudio.readyState >= 2) { try { ttAudio.currentTime = at; } catch (e) {} }
+    if (isFinite(ttAudio.duration) && at > ttAudio.duration + 1 && me.host) ttStop();          // the record is over
+  }
+  ttChip();
+}, 1000);
+// ---- lid (anybody) and the popup
+function ttTouch() {
+  if (mode !== 'class' && mode !== 'practice') return;
+  if (me.host && mode === 'class') { ttOpenPop(); return; }
+  ttLid = ttLid ? 0 : 1; ttLidAt = now; whooshLid();
+  netSend('act', { id: myId, a: 'lid', o: ttLid });
+  toast(ttLid ? '🎶 턴테이블 뚜껑을 열었어요' : '🎶 턴테이블 뚜껑을 닫았어요' + (me.host ? '' : ' · 음악은 택상쌤만 틀 수 있어요'));
+}
+function whooshLid() { try { if (typeof clapSound === 'function') clapSound(.25); } catch (e) {} }
+function ttOnAct(p) { if (p && p.a === 'lid') { ttLid = p.o ? 1 : 0; ttLidAt = now; } }
+function ttOpenPop() {
+  let el = $('ttPop');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'ttPop'; el.className = 'hide';
+    el.innerHTML = `<div class="ttBox"><div class="ttHead">🎶 턴테이블 <button class="ttX">✕</button></div>
+      <div class="ttNow"></div>
+      <form class="ttForm"><input class="ttQ" placeholder="곡 제목·작곡가 (예: 베토벤 운명, Clair de lune)" maxlength="60"><button>🔍 찾기</button></form>
+      <div class="ttPicks"></div><div class="ttList"></div>
+      <div class="ttSrc">녹음 출처: Wikimedia Commons (자유 이용 녹음)</div></div>`;
+    document.body.appendChild(el);
+    el.addEventListener('pointerdown', (e) => { if (e.target === el) ttClosePop(); });
+    el.querySelector('.ttX').onclick = ttClosePop;
+    el.querySelector('.ttForm').onsubmit = (e) => { e.preventDefault(); ttDoSearch(el.querySelector('.ttQ').value); };
+    el.querySelector('.ttPicks').innerHTML = TT_PICKS.map(q => `<button type="button">${q}</button>`).join('');
+    el.querySelectorAll('.ttPicks button').forEach(b => b.onclick = () => { el.querySelector('.ttQ').value = b.textContent; ttDoSearch(b.textContent); });
+    el.addEventListener('keydown', (e) => e.stopPropagation());
+  }
+  el.classList.remove('hide'); ttRenderPop();
+  setTimeout(() => el.querySelector('.ttQ').focus(), 50);
+}
+function ttClosePop() { const el = $('ttPop'); if (el) el.classList.add('hide'); }
+function ttPopOpen() { const el = $('ttPop'); return !!el && !el.classList.contains('hide'); }
+async function ttDoSearch(q) {
+  if (!q.trim() || ttBusy) return;
+  ttBusy = true; ttResults = []; const list = $('ttPop').querySelector('.ttList'); list.innerHTML = '<div class="ttMsg">찾는 중…</div>';
+  try { ttResults = await ttSearch(q); } catch (e) { ttResults = null; }
+  ttBusy = false;
+  if (ttResults === null) list.innerHTML = '<div class="ttMsg">녹음을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요</div>';
+  else if (!ttResults.length) list.innerHTML = '<div class="ttMsg">찾은 녹음이 없어요 · 작곡가 이름이나 영어 제목으로 찾아 보세요</div>';
+  else ttRenderPop();
+}
+const ttMMSS = (s) => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s/60) + ':' + String(s % 60).padStart(2, '0'); };
+function ttRenderPop() {
+  const el = $('ttPop'); if (!el || el.classList.contains('hide')) return;
+  const n = el.querySelector('.ttNow');
+  if (ttState && ttState.u) {
+    n.innerHTML = `<div class="ttNowT">${ttPlaying() ? '▶ 재생 중' : '⏸ 멈춤'} · ${escapeHTML(ttState.t)}</div><div class="ttBtns"><button class="ttPP">${ttPlaying() ? '⏸ 일시정지' : '▶ 다시 재생'}</button><button class="ttStop">⏹ 끄기</button></div>`;
+    n.querySelector('.ttPP').onclick = () => { ttPlaying() ? ttPause() : ttResume(); };
+    n.querySelector('.ttStop').onclick = () => { ttStop(); toast('⏹ 음악을 껐어요'); };
+  } else n.innerHTML = '<div class="ttNowT idle">지금은 조용해요 · 곡을 찾아 눌러 보세요</div>';
+  const list = el.querySelector('.ttList');
+  if (ttResults && ttResults.length && !ttBusy) {
+    list.innerHTML = ttResults.map((r, i) => `<button class="ttItem" data-i="${i}"><span class="ttIt">${escapeHTML(r.t)}</span><span class="ttD">${r.d ? ttMMSS(r.d) : ''}</span></button>`).join('');
+    list.querySelectorAll('.ttItem').forEach(b => b.onclick = () => { ttPlay(ttResults[+b.dataset.i]); });
+  }
+}
+// small "now playing" chip for everybody, with a personal mute
+function ttChip() {
+  let c = $('ttChip');
+  const show = entered && mode === 'class' && ttState && ttState.u && !(typeof mgOn !== 'undefined' && mgOn);
+  if (!c) { if (!show) return; c = document.createElement('div'); c.id = 'ttChip'; document.body.appendChild(c); c.onclick = () => { ttMuteMe = !ttMuteMe; ttVolume(); ttChip(); toast(ttMuteMe ? '🔇 나만 턴테이블 소리를 껐어요' : '🔊 턴테이블 소리를 다시 들어요'); }; }
+  c.classList.toggle('hide', !show); if (!show) return;
+  const html = `${ttPlaying() ? '🎶' : '⏸'} <b>${escapeHTML(ttState.t)}</b> <span>${ttMuteMe ? '🔇' : '🔊'}</span>`;
+  if (c.innerHTML !== html) c.innerHTML = html;
+}
+// ---- drawing (top view): wooden cabinet, platter, record, tonearm, clear lid
+function ttDraw(g, x, y, T) {
+  const play = ttPlaying() && !(typeof clsGameOn === 'function' && clsGameOn() && false);
+  if (play) ttSpin += .016*3.5;
+  const lidK = Math.max(0, Math.min(1, (now - ttLidAt)/.35)), open = ttLid ? lidK : 1 - lidK;
+  // cabinet
+  g.fillStyle = 'rgba(0,0,0,.12)'; rr(g, x + T*.1, y + T*.86, T*1.84, T*.14, 6); g.fill();
+  g.fillStyle = '#8a5a3c'; rr(g, x + T*.06, y + T*.18, T*1.88, T*.76, 8); g.fill();
+  g.fillStyle = '#a8724c'; rr(g, x + T*.06, y + T*.12, T*1.88, T*.5, 8); g.fill();
+  g.strokeStyle = 'rgba(70,40,20,.35)'; g.lineWidth = 1; line(g, x + T*1, y + T*.66, x + T*1, y + T*.9);
+  // deck
+  g.fillStyle = '#2b2d34'; rr(g, x + T*.18, y + T*.02, T*1.64, T*.56, 6); g.fill();
+  const cx = x + T*.78, cy = y + T*.3, R = T*.25;
+  g.fillStyle = '#4a4d57'; ell(g, cx, cy, R*1.08, R*.62); g.fill();
+  g.fillStyle = '#111'; ell(g, cx, cy, R, R*.56); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1; for (const k of [.82, .64, .48]) { ell(g, cx, cy, R*k, R*.56*k); g.stroke(); }
+  g.fillStyle = play ? '#ff8a5b' : '#e9c46a'; ell(g, cx, cy, R*.32, R*.18); g.fill();
+  const a = ttSpin*6; g.fillStyle = 'rgba(255,255,255,.55)'; ell(g, cx + Math.cos(a)*R*.18, cy + Math.sin(a)*R*.1, R*.05, R*.03); g.fill();
+  // tonearm: on the record while playing
+  const ax = x + T*1.42, ay = y + T*.12, ang = play ? 2.35 : 1.75;
+  g.strokeStyle = '#d7d9de'; g.lineWidth = Math.max(2, T*.05); g.lineCap = 'round';
+  line(g, ax, ay, ax + Math.cos(ang)*T*.46, ay + Math.sin(ang)*T*.3);
+  g.fillStyle = '#9aa0aa'; ell(g, ax, ay, T*.06, T*.05); g.fill();
+  g.fillStyle = play ? '#7fe07f' : '#c84b4b'; ell(g, x + T*1.62, y + T*.45, T*.035, T*.035); g.fill();
+  // clear lid: closed = a glassy cover on the deck, open = tilted up behind
+  if (open > .01) {
+    g.fillStyle = `rgba(200,225,255,${.18 + .1*open})`; g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5;
+    const h = T*.56*(1 - open*.75); rr(g, x + T*.16, y + T*.02 - T*.38*open, T*1.68, h, 6); g.fill(); g.stroke();
+  } else { g.fillStyle = 'rgba(200,225,255,.28)'; g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5; rr(g, x + T*.16, y, T*1.68, T*.6, 6); g.fill(); g.stroke(); }
+  // music notes float up while playing
+  if (play) for (let i = 0; i < 3; i++) { const k = ((now*.45 + i/3) % 1); g.globalAlpha = 1 - k; g.fillStyle = ['#8b6cf0', '#ff8a5b', '#5b8cff'][i]; g.font = `${Math.round(T*.32)}px Jua`; g.textAlign = 'center'; g.fillText('♪♫♪'[i], x + T*(.5 + i*.5) + Math.sin(now*2 + i)*T*.1, y - k*T*.9); g.globalAlpha = 1; }
+}
+
+/* ---------------- 관전 막대: 택상쌤(관리자)과 탈락한 친구들이 다른 사람 시점으로 봐요 ----------------
+   ◀ ▶ (or ← →) step through the players still in the game, 🗺️ shows the whole map. */
+let specIdx = -1;                 // -1 = whole map, otherwise index into specList()
+function specList() {
+  if (!J) return [];
+  const L = [];
+  for (const r of J.remotes.values()) {
+    if (r.h || r.isHost) continue;
+    if (J.kind === 'hole' && (r.out || r.o || r.R == null)) continue;
+    if (J.kind === 'jump' && r.m == null && r.x == null) continue;
+    L.push(r);
+  }
+  return L.sort((a, b) => String(a.n).localeCompare(String(b.n)));
+}
+function specTarget() { const L = specList(); if (!L.length || specIdx < 0) return null; if (specIdx >= L.length) specIdx = L.length - 1; return L[specIdx]; }
+function specStep(d) {
+  const L = specList(), allowAll = !!(J && J.specAll);
+  if (!L.length) { specIdx = -1; specRender(); return; }
+  if (specIdx < 0) specIdx = d > 0 ? 0 : L.length - 1;
+  else { specIdx += d; if (specIdx >= L.length || specIdx < 0) specIdx = allowAll ? -1 : (specIdx + L.length) % L.length; }
+  specRender();
+}
+function specAll() { if (J && J.specAll) { specIdx = -1; specRender(); } }
+function specShow(on) {
+  let b = $('specBar');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'specBar'; b.className = 'hide';
+    b.innerHTML = '<button class="spP">◀</button><div class="spL"></div><button class="spN">▶</button><button class="spA">🗺️ 전체</button>';
+    document.body.appendChild(b);
+    b.querySelector('.spP').onclick = (e) => { e.stopPropagation(); specStep(-1); };
+    b.querySelector('.spN').onclick = (e) => { e.stopPropagation(); specStep(1); };
+    b.querySelector('.spA').onclick = (e) => { e.stopPropagation(); specAll(); };
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());
+  }
+  b.classList.toggle('hide', !on);
+  if (on) specRender();
+}
+function specRender() {
+  const b = $('specBar'); if (!b || b.classList.contains('hide') || !J) return;
+  const t = specTarget();
+  b.querySelector('.spA').classList.toggle('hide', !J.specAll);
+  b.querySelector('.spA').classList.toggle('on', !t);
+  const who = t ? `👀 ${escapeHTML(String(t.n).replace(/^👑 /, ''))} 시점` : (J.specAll ? '🗺️ 맵 전체' : '👀 볼 친구가 없어요');
+  const head = J.specAll && mgHostMode ? '👑 관리자 화면 · ' : '관전 중 · ';
+  b.querySelector('.spL').innerHTML = head + who;
+}
+setInterval(() => { if (J && $('specBar') && !$('specBar').classList.contains('hide')) { if (specIdx >= 0 && !specTarget()) specIdx = J.specAll ? -1 : 0; specRender(); } }, 700);
+addEventListener('keydown', (e) => {
+  if (!mgOn || !J || !J.spec || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowleft' || k === 'a') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) specStep(-1); }
+  else if (k === 'arrowright' || k === 'd') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) specStep(1); }
+  else if ((k === 'arrowup' || k === 'w' || k === ' ' || k === 'm') && J.specAll) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) specAll(); }
+  else if (['arrowdown', 's', 'f', 'q', 'z'].includes(k)) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, { capture: true });
+
+/* =====================================================================
+   MINIGAME #8 — 음표 피하기 : 오선보 위의 뽈뽈이들, 피아노 건반으로 순간이동!
+   계이름이 나오면 그 음 자리로 건반을 눌러 옮겨 가요. 시간이 끝나면 음표 파도가 오선을 쓸고 가는데,
+   그 음 자리에 서 있지 않으면 탈락. 문제마다 시간이 0.1초씩 줄어 (3.0초 → 0.5초), 0.5초 문제까지
+   살아남으면 우승. 모두 탈락하면 등수를 보여 줘요. 택상쌤은 관전·진행만 해요.
+   ===================================================================== */
+const NT_NAMES = ['도', '레', '미', '파', '솔', '라', '시', '도'];      // C4 … C5 (높은 도)
+const NT_LETTERS = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];
+const NT_MIDI = [60, 62, 64, 65, 67, 69, 71, 72];
+const NT_T0 = 3.0, NT_STEP = .1, NT_MIN = .5, NT_LAST = Math.round((NT_T0 - NT_MIN)/NT_STEP);   // k = 0 … 25
+const NT_PH = { intro: 6000, hit: 1500, done: 30000 }, NT_GRACE = 300, NT_HINT = 3;            // key names shown for the first 3 questions
+const NT_BOTS = [['도레미', '#ff8a5b'], ['솔라시', '#5b8cff'], ['피아노', '#8b6cf0'], ['박자', '#2ec4b6'], ['음표', '#ffd23f'], ['쉼표', '#ff6b8a'], ['오선', '#7fd36b'], ['높은도', '#f5a3c7']];
+const ntTime = (k) => Math.max(NT_MIN, Math.round((NT_T0 - NT_STEP*k)*10)/10);
+let ntLast = 0;
+
+function startNote(opt) {
+  closeMgLobby();
+  const st = opt.st || {}, online = !!opt.online, players = {}, myK = nameKey(mgLook.n);
+  if (online) {
+    for (const k of Object.keys(st.players || {})) { const p = st.players[k]; if (!p || p.h) continue; players[k] = { nk: k, n: sanitizeText(String(p.n || k), 8) || k, c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#dddddd' }; }
+  } else players[myK] = { nk: myK, n: mgLook.n, c: mgLook.c };
+  J = {
+    game: 8, kind: 'note', map: { spawn: { x: 0, y: 0, z: 0 }, outside: () => false }, online, round: opt.round || '', startAt: online ? (opt.startAt || 0) : 0,
+    p: { x: 0, y: 0, z: 0 }, remotes: new Map(), chan: null, lastSend: 0, lastSent: null, lastSave: 0, lastBeat: 0, ended: false, winner: null, endAt: 0,
+    players, N: 0, me: !mgHostMode && players[myK] ? myK : null, g: st.g ? bellClean(st.g) : null,
+    pos: {}, hist: {}, flash: {}, bots: [], wave: null, cardKey: '', sfxKey: '', tickAt: -1,
+    joinedAt: online ? mgNow() : Date.now(), lastBeatSeen: 0, authLatch: false
+  };
+  if (!online) {
+    NT_BOTS.forEach(([n, c], i) => { const nk = 'nbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, skill: .25 + Math.random()*.6, plan: null }); });
+  }
+  J.N = Object.keys(players).length;
+  const ks = Object.keys(players).sort();
+  ks.forEach((nk, i) => { J.pos[nk] = 4; J.hist[nk] = [{ p: 4, ts: 0 }]; });      // everybody starts on 솔
+  if (!J.g) { const t0 = bNow(); J.g = { ph: 'intro', k: -1, at: t0, until: t0 + NT_PH.intro, out: {} }; }
+  mgOn = true; document.body.classList.add('mgOn', 'mgFlat');
+  lobby.classList.add('hide');
+  $('mg').classList.remove('hide'); $('mg').classList.add('flat');
+  $('mgWho').classList.toggle('hide', !J.online);
+  $('mgPad').classList.add('hide'); $('mgActs').classList.add('hide'); $('oxCard').classList.add('hide'); $('mgHeight').classList.add('hide');
+  $('mgTitle').textContent = `${MG_GAMES[8].icon} ${MG_GAMES[8].name}`;
+  $('mgDark').style.opacity = '0'; $('mgMsg').innerHTML = '';
+  $('mgHelp').textContent = J.me ? (isTouchDevice ? '아래 건반을 눌러 그 음 자리로 순간이동해요' : '아래 건반을 누르거나 키보드 A S D F G H J K 로 순간이동해요') : '👑 관리자 화면 · 학생들이 건반으로 움직여요';
+  $('mgHelp').style.opacity = '1'; setTimeout(() => { $('mgHelp').style.opacity = '0'; }, 6000);
+  hideMgPop(); ntKeysUI(); ntCardEl().classList.remove('hide');
+  resize2D();
+  if (J.online) joinJumpNet();
+  ntLast = performance.now(); requestAnimationFrame(ntFrame);
+}
+function ntCardEl() { let el = $('ntCard'); if (!el) { el = document.createElement('div'); el.id = 'ntCard'; el.className = 'hide'; $('mg').appendChild(el); } return el; }
+function ntKeysEl() { let el = $('ntKeys'); if (!el) { el = document.createElement('div'); el.id = 'ntKeys'; el.className = 'hide'; $('mg').appendChild(el); } return el; }
+function ntHide() { const a = $('ntCard'), b = $('ntKeys'); if (a) a.classList.add('hide'); if (b) b.classList.add('hide'); }
+
+/* ---------- shared state ---------- */
+function ntOnState(st) {
+  if (!J || J.kind !== 'note') return;
+  if (st.beat) J.lastBeatSeen = st.beat;
+  if (st.g && (!J.g || (st.g.at || 0) >= (J.g.at || 0) || !ntIsAuth())) J.g = bellClean(st.g);
+}
+function ntIsAuth() {
+  if (!J || J.kind !== 'note') return false;
+  if (!J.online || mgHostMode) return true;
+  if ([...J.remotes.values()].some(r => r.h)) { J.authLatch = false; return false; }
+  if (J.authLatch) return true;
+  if (mgNow() - Math.max(J.lastBeatSeen || 0, J.joinedAt) < 10000) return false;
+  const ids = [myId, ...J.remotes.keys()].sort();
+  if (ids[0] === myId) { J.authLatch = true; return true; }
+  return false;
+}
+function ntGo(g) { g = bellClean(g); J.g = g; if (J.online && mgL) mgL.set(mgL.ref(mgL.db, mgStatePath() + '/g'), g).catch(() => {}); }
+const ntAlive = (g) => Object.values(J.players).filter(p => !((g && g.out) || {})[p.nk]);
+// where was this player at time t? (the last key press before it)
+function ntPitchAt(nk, t) { const h = J.hist[nk] || []; let p = J.pos[nk] != null ? J.pos[nk] : 4; for (let i = h.length - 1; i >= 0; i--) if (h[i].ts <= t) return h[i].p; return h.length ? h[0].p : p; }
+function ntRecord(nk, p, ts) { if (!J.players[nk]) return; J.pos[nk] = p; const h = J.hist[nk] || (J.hist[nk] = []); h.push({ p, ts }); if (h.length > 12) h.shift(); J.flash[nk] = performance.now(); }
+function ntAuthTick() {
+  const g = J.g, now = bNow();
+  if (J.online && mgL && performance.now() - J.lastBeat > 5000 && !J.ended) { J.lastBeat = performance.now(); J.lastBeatSeen = mgNow(); mgL.set(mgL.ref(mgL.db, mgStatePath() + '/beat'), mgNow()).catch(() => {}); }
+  if (now < g.until || g.ph === 'done') return;
+  const ng = bellClean(g); ng.out = ng.out || {};
+  const ask = (k) => {
+    let p; do { p = Math.floor(Math.random()*8); } while (p === g.p && Math.random() < .85);
+    Object.assign(ng, { ph: 'q', k, p, at: now, dl: now + Math.round(ntTime(k)*1000), until: now + Math.round(ntTime(k)*1000) + (J.online ? NT_GRACE : 0) });
+    delete ng.newOut;
+  };
+  if (g.ph === 'intro') ask(0);
+  else if (g.ph === 'q') {                     // the wave: whoever isn't on the note is out
+    const alive = ntAlive(g), out = [];
+    for (const p of alive) if (ntPitchAt(p.nk, g.dl + 60) !== g.p) { ng.out[p.nk] = g.k + 1; out.push(p.nk); }
+    Object.assign(ng, { ph: 'hit', newOut: out, at: now, until: now + NT_PH.hit });
+  } else if (g.ph === 'hit') {
+    const alive = ntAlive(ng);
+    if (!alive.length) Object.assign(ng, { ph: 'done', end: 'all', win: [], at: now, until: now + NT_PH.done });
+    else if (g.k >= NT_LAST) Object.assign(ng, { ph: 'done', end: 'win', win: alive.map(p => p.nk), at: now, until: now + NT_PH.done });
+    else ask(g.k + 1);
+  }
+  ntGo(ng);
+}
+/* ---------- me: press a key → teleport ---------- */
+function ntPress(i) {
+  const g = J.g; if (!J.me || (g.out || {})[J.me] || g.ph === 'done') return;
+  i = Math.max(0, Math.min(7, i | 0));
+  const t = bNow(); ntRecord(J.me, i, t);
+  const a = audio(); if (a) rhSynth(a, a.currentTime + .005, 'pf', NT_MIDI[i], .35, .5);
+  if (J.chan) J.chan.send({ type: 'broadcast', event: 'np', payload: { id: myId, p: i, ts: t } });
+  document.querySelectorAll('#ntKeys .wk').forEach((b, j) => b.classList.toggle('on', j === i));
+}
+function ntOnPress(p) {
+  if (!p) return; const r = J.remotes.get(p.id); if (!r) return;
+  const nk = nameKey(rName(r)); if (!J.players[nk]) return;
+  ntRecord(nk, Math.max(0, Math.min(7, p.p | 0)), Number(p.ts) || bNow());
+}
+function ntStepBots() {          // offline friends: react after a moment (sometimes too late)
+  const g = J.g, now = bNow();
+  for (const b of J.bots) {
+    if ((g.out || {})[b.nk] || g.ph !== 'q') { b.plan = null; continue; }
+    if (!b.plan || b.plan.k !== g.k) {
+      const right = Math.random() < .85 + b.skill*.13, react = 350 + (1 - b.skill)*1500 + Math.random()*900;
+      b.plan = { k: g.k, at: g.at + react, p: right ? g.p : Math.floor(Math.random()*8), done: false };
+    }
+    if (!b.plan.done && now >= b.plan.at) { b.plan.done = true; ntRecord(b.nk, b.plan.p, b.plan.at); }
+  }
+}
+/* ---------- frame ---------- */
+function ntFrame(t) {
+  if (!J || J.kind !== 'note') return;
+  ntLast = t;
+  if (ntIsAuth()) { ntStepBots(); ntAuthTick(); }
+  ntSounds(); ntUI(); ntDraw(t/1000);
+  if (J.g.ph === 'done' && !J.ended) { J.ended = true; J.endAt = performance.now() + Math.max(8000, J.g.until - bNow()); }
+  if (J.ended && performance.now() >= J.endAt) { if (J.online && mgL && ntIsAuth() && mgState && mgState.round === J.round) mgL.set(mgStateRef(), { phase: 'lobby', at: mgNow() }).catch(() => {}); exitJump(); return; }
+  requestAnimationFrame(ntFrame);
+}
+function ntSounds() {
+  const g = J.g, key = g.ph + g.k, a = audio();
+  if (key !== J.sfxKey) {
+    J.sfxKey = key;
+    if (g.ph === 'q' && a) { const m = NT_MIDI[g.p]; tone(a, a.currentTime, 1046, 1046, .06, .1, .1, 'sine'); rhSynth(a, a.currentTime + .08, 'vn', m, .5, .45); }
+    if (g.ph === 'hit') {
+      J.wave = { at: performance.now(), p: g.p };
+      if (a) { const s = a.createBufferSource(); s.buffer = noiseBuf; const gn = a.createGain(); gn.gain.setValueAtTime(.0, a.currentTime); gn.gain.linearRampToValueAtTime(.16, a.currentTime + .25); gn.gain.linearRampToValueAtTime(0, a.currentTime + 1); const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; s.connect(bp); bp.connect(gn); gn.connect(master); s.start(); s.stop(a.currentTime + 1.05); }
+      const meOut = J.me && (g.newOut || []).includes(J.me);
+      if (meOut) { hurtFlash(); toast('😵 음표 파도에 휩쓸렸어요! 이제 구경해요'); if (a) tone(a, a.currentTime + .3, 300, 120, .5, .15, .2, 'sawtooth'); }
+      else if (J.me && !(g.out || {})[J.me] && a) [784, 988].forEach((f, i) => tone(a, a.currentTime + .4 + i*.08, f, f, .12, .12, .15, 'triangle'));
+    }
+    if (g.ph === 'done' && a) [523, 659, 784, 1047].forEach((f, i) => tone(a, a.currentTime + i*.12, f, f, .3, .2, .35, 'triangle'));
+  }
+  if (g.ph === 'q') { const left = Math.ceil((g.dl - bNow())/100); if (left !== J.tickAt && left % 5 === 0 && left > 0 && left <= 20 && a) { J.tickAt = left; tone(a, a.currentTime, 1500, 1500, .02, .05, .03, 'square'); } }
+}
+/* ---------- UI: the card on top, the piano at the bottom ---------- */
+function ntKeysUI() {
+  const el = ntKeysEl(), show = !!J.me;
+  el.classList.toggle('hide', !show); if (!show) return;
+  const hint = (J.g.k < NT_HINT);
+  el.innerHTML = NT_NAMES.map((n, i) => `<button class="wk${J.pos[J.me] === i ? ' on' : ''}" data-i="${i}"><span>${hint ? n : ''}</span><kbd>${'ASDFGHJK'[i]}</kbd></button>`).join('')
+    + [0, 1, 3, 4, 5].map(i => `<i class="bk" style="left:${(i + 1)*12.5}%"></i>`).join('');
+  el.querySelectorAll('.wk').forEach(b => b.addEventListener('pointerdown', (e) => { e.preventDefault(); ntPress(+b.dataset.i); }));
+  J.keysHint = hint;
+}
+function ntUI() {
+  const g = J.g, alive = ntAlive(g), me = J.me, myOut = me && (g.out || {})[me];
+  if (J.me && J.keysHint !== (g.k < NT_HINT)) ntKeysUI();
+  $('ntKeys') && $('ntKeys').classList.toggle('dead', !!myOut || g.ph === 'done');
+  const key = [g.ph, g.k, myOut ? 1 : 0, alive.length, g.end || ''].join('|'), el = ntCardEl();
+  if (key !== J.cardKey) {
+    J.cardKey = key; let h = '';
+    const head = `<div class="ntRd">${g.k + 1}번째 음 · ⏱ ${ntTime(Math.max(0, g.k)).toFixed(1)}초 · 🙋 ${alive.length}명</div>`;
+    if (g.ph === 'intro') h = `<div class="ntT">🎹 음표 피하기</div><div class="ntS">계이름이 나오면 <b>건반</b>을 눌러 오선의 그 음 자리로 순간이동!<br>시간이 끝나면 음표 파도가 지나가요 · 그 음 자리에 없으면 탈락<br>문제마다 0.1초씩 빨라져요 (3.0초 → 0.5초) · 끝까지 살아남으면 우승!</div>`;
+    else if (g.ph === 'q') h = head + `<div class="ntName">${NT_NAMES[g.p]}${g.p === 7 ? '<small>(높은 도)</small>' : ''}</div><div class="ntBar"><i id="ntBarI"></i></div>` + (myOut ? '<div class="ntS">😵 관전 중</div>' : !me ? '<div class="ntS">👑 관리자 화면</div>' : '');
+    else if (g.ph === 'hit') { const o = g.newOut || []; h = head + `<div class="ntT">${o.length ? `🌊 ${o.length}명 탈락!` : '🎉 모두 살아남았어요!'}</div><div class="ntS">정답: <b>${NT_NAMES[g.p]}</b> (${NT_LETTERS[g.p]})${o.length ? ' · ' + o.map(nk => escapeHTML((J.players[nk] || {}).n || nk)).join(', ') : ''}</div>`; }
+    else if (g.ph === 'done') {
+      const rank = ntRanking(g);
+      const title = g.end === 'win' ? `<div class="ntT">🏆 0.5초까지 살아남았어요!</div><div class="ntS"><b>${(g.win || []).map(nk => escapeHTML((J.players[nk] || {}).n || nk)).join(', ')}</b> 최종 우승!</div>` : `<div class="ntT">🏁 모두 탈락!</div><div class="ntS">끝까지 버틴 순서로 등수를 매겨요</div>`;
+      h = title + `<div class="ntList">${rank.map(r => `<span class="${r.rank === 1 ? 'w' : ''}"><b>${r.rank}등</b> ${escapeHTML(r.n)} <em>${r.win ? '우승' : `${r.k}번째 음 (${ntTime(r.k - 1).toFixed(1)}초)`}</em></span>`).join('')}</div><div class="ntS2" id="ntDone"></div>`;
+    }
+    if (J.online && mgHostMode && g.ph !== 'done') h += '<button id="ntNext" class="ntNext">⏭ 바로 다음</button>';
+    el.innerHTML = h;
+    const nb = $('ntNext'); if (nb) nb.addEventListener('click', () => { if (!ntIsAuth()) return; const ng = bellClean(J.g); ng.until = bNow(); if (ng.ph === 'q') ng.dl = Math.min(ng.dl, bNow()); ntGo(ng); });
+  }
+  const bar = $('ntBarI'); if (bar && g.ph === 'q') { const tot = Math.max(1, g.dl - g.at), left = Math.max(0, g.dl - bNow()); bar.style.width = (left/tot*100) + '%'; }
+  const dn = $('ntDone'); if (dn && J.endAt) dn.textContent = `${Math.max(0, Math.ceil((J.endAt - performance.now())/1000))}초 뒤에 ${J.fromClass ? '교실로' : '메인 화면으로'} 돌아가요`;
+  if (J.online) $('mgWho').textContent = `🙋 ${alive.length}/${J.N}명`;
+}
+function ntRanking(g) {
+  const out = g.out || {}, L = Object.values(J.players).map(p => ({ nk: p.nk, n: p.n, win: !out[p.nk], k: out[p.nk] || 999 }));
+  L.sort((a, b) => b.k - a.k);
+  let rank = 0, prev = null; L.forEach((r, i) => { if (r.k !== prev) { rank = i + 1; prev = r.k; } r.rank = rank; });
+  return L;
+}
+addEventListener('keydown', (e) => {
+  if (!mgOn || !J || J.kind !== 'note' || e.repeat || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+  let i = 'asdfghjk'.indexOf(e.key.toLowerCase()); if (i < 0) i = '12345678'.indexOf(e.key);
+  if (i >= 0) { e.preventDefault(); e.stopImmediatePropagation(); ntPress(i); }
+}, { capture: true });
+addEventListener('resize', () => { if (J && J.kind === 'note') { resize2D(); J.cardKey = ''; } });
+
+/* ---------- drawing: a big staff, everybody standing on it ---------- */
+function ntDraw(T) {
+  const g = g2, G = J.g, now = performance.now(), W = innerWidth, H = innerHeight;
+  g.setTransform(o2Dpr, 0, 0, o2Dpr, 0, 0);
+  const bgr = g.createLinearGradient(0, 0, 0, H); bgr.addColorStop(0, '#fff8ec'); bgr.addColorStop(1, '#f3e6d2'); g.fillStyle = bgr; g.fillRect(0, 0, W, H);
+  const cr = ntCardEl().getBoundingClientRect(), kr = $('ntKeys') && !$('ntKeys').classList.contains('hide') ? $('ntKeys').getBoundingClientRect() : null;
+  const top = Math.max(60, cr.bottom + 10), bottom = (kr ? kr.top : H) - 14, area = bottom - top;
+  const out = G.out || {}, alive = Object.values(J.players).filter(p => !out[p.nk]), gone = Object.values(J.players).filter(p => out[p.nk]);
+  const seatH = gone.length ? Math.min(70, area*.2) : 0;
+  const gap = Math.max(10, Math.min(46, (area - seatH)/9.4));           // distance between two staff lines
+  const half = gap/2, baseY = top + (area - seatH)/2 + gap*2.4;           // y of 도 (C4); E4 = first line
+  const yOf = (step) => baseY - step*half;
+  const left = Math.max(12, W*.04), right = W - Math.max(12, W*.03), clefW = gap*3.2;
+  // the target row glows while a question is on
+  if (G.ph === 'q' || G.ph === 'hit') { g.fillStyle = G.ph === 'q' ? 'rgba(255,210,63,.28)' : 'rgba(127,224,127,.3)'; g.fillRect(left, yOf(G.p) - half*.9, right - left, half*1.8); }
+  // five lines (E4 G4 B4 D5 F5)
+  g.strokeStyle = '#3b2f2a'; g.lineWidth = Math.max(1.5, gap*.07);
+  for (const st of [2, 4, 6, 8, 10]) { g.beginPath(); g.moveTo(left, yOf(st)); g.lineTo(right, yOf(st)); g.stroke(); }
+  g.beginPath(); g.moveTo(left, yOf(2)); g.lineTo(left, yOf(10)); g.stroke(); g.beginPath(); g.moveTo(right, yOf(2)); g.lineTo(right, yOf(10)); g.stroke();
+  // treble clef + names of the places
+  g.fillStyle = '#3b2f2a'; g.font = `${gap*6.2}px "Noto Music","Segoe UI Symbol","Apple Symbols",serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillText('𝄞', left + clefW*.42, yOf(2) + gap*1.45);
+  // the note to stand on
+  if (G.ph === 'q' || G.ph === 'hit') {
+    const nx = left + clefW + gap*1.2, ny = yOf(G.p), pulse = 1 + .08*Math.sin(T*10);
+    g.save(); g.translate(nx, ny); g.rotate(-.35); g.fillStyle = '#e0245e'; g.beginPath(); g.ellipse(0, 0, half*1.25*pulse, half*.88*pulse, 0, 0, Math.PI*2); g.fill(); g.restore();
+    g.strokeStyle = '#e0245e'; g.lineWidth = Math.max(2, gap*.1); g.beginPath(); g.moveTo(nx + half*1.1, ny); g.lineTo(nx + half*1.1, ny - gap*3.3); g.stroke();
+    if (G.p === 0) { g.strokeStyle = '#3b2f2a'; g.lineWidth = Math.max(1.5, gap*.07); g.beginPath(); g.moveTo(nx - half*2, yOf(0)); g.lineTo(nx + half*2, yOf(0)); g.stroke(); }
+  }
+  // players, one column each
+  const x0 = left + clefW + gap*3.4, n = Math.max(1, alive.length), colW = (right - gap*.6 - x0)/n;     // everybody fits on the staff
+  const R = Math.max(5, Math.min(gap*.95, colW*.46));
+  const wave = J.wave && now - J.wave.at < 1400 ? J.wave : null, waveX = wave ? right - (right - left)*Math.min(1, (now - wave.at)/900) : -1;
+  const ks = alive.map(p => p.nk).sort((a, b) => a === J.me ? -1 : b === J.me ? 1 : a < b ? -1 : 1);
+  ks.forEach((nk, i) => {
+    const p = J.players[nk], st = J.pos[nk] != null ? J.pos[nk] : 4, x = x0 + colW*(i + .5), y = yOf(st);
+    // ledger line for 도 (C4)
+    if (st === 0) { g.strokeStyle = '#3b2f2a'; g.lineWidth = Math.max(1.5, gap*.07); g.beginPath(); g.moveTo(x - R*1.2, yOf(0)); g.lineTo(x + R*1.2, yOf(0)); g.stroke(); }
+    const fl = J.flash[nk] && now - J.flash[nk] < 260 ? 1 - (now - J.flash[nk])/260 : 0;
+    if (fl) { g.fillStyle = `rgba(139,108,240,${fl*.5})`; g.beginPath(); g.arc(x, y, R*(1.4 + (1 - fl)*.8), 0, Math.PI*2); g.fill(); }
+    if (nk === J.me) { g.strokeStyle = 'rgba(255,138,92,.95)'; g.lineWidth = Math.max(2, R*.12); g.beginPath(); g.ellipse(x, y + R*.2, R*1.15, R*.5, 0, 0, Math.PI*2); g.stroke(); }
+    drawChar(g, x, y + R*.35, R, { color: p.c, acc: 'none', t: T, seed: p.n.length + i, fx: 0, fy: 1, moving: false, lift: 0 });
+    if (R > 9 && (alive.length <= 14 || nk === J.me)) bellTag(g, x, y + R*.9, p.n, nk === J.me ? '#ff8a5b' : 'rgba(255,255,255,.92)', nk === J.me ? '#fff' : '#3b2f2a', (u) => u*R*2.4);
+  });
+  // the wave of notes sweeping across (it leaves the right row alone)
+  if (wave) {
+    g.fillStyle = 'rgba(70,40,120,.9)'; g.font = `${gap*1.3}px Jua, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let st2 = -1; st2 <= 11; st2++) { if (st2 === wave.p) continue; for (let j = 0; j < 3; j++) g.fillText('♪♫♩'[(st2 + j) % 3], waveX + j*gap*1.1 + (st2 % 2)*gap*.4, yOf(st2)); }
+  }
+  // the knocked-out sit along the bottom
+  if (gone.length) {
+    const yb = bottom - seatH/2, w2 = (right - left)/Math.max(1, gone.length), r2 = Math.max(6, Math.min(seatH*.32, w2*.38));
+    g.fillStyle = 'rgba(59,47,42,.08)'; rr(g, left, bottom - seatH, right - left, seatH, 12); g.fill();
+    g.fillStyle = '#7a6550'; g.font = `${Math.max(10, r2*.7)}px Jua, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('😵 탈락', left + 6, bottom - seatH + 4);
+    gone.sort((a, b) => out[b.nk] - out[a.nk]).forEach((p, i) => { g.globalAlpha = .7; drawChar(g, left + w2*(i + .5), yb + r2*.3, r2, { color: p.c, acc: 'none', t: T, seed: i, fx: 0, fy: 1 }); g.globalAlpha = 1; });
+  }
 }
 
 function frame(t) {
