@@ -9872,7 +9872,7 @@ function ntDraw(T) {
   }
   // players, one column each
   const n = Math.max(1, alive.length), colW = (right - gap*.4 - x0)/n;     // everybody fits on the staff
-  const R = Math.max(5, Math.min(gap*.95, colW*.46));
+  const R = Math.max(5, Math.min(gap*.72, colW*.46));          // small enough that you can tell which line/space someone is on
   const ks = alive.map(p => p.nk).sort((a, b) => a === J.me ? -1 : b === J.me ? 1 : a < b ? -1 : 1);
   ks.forEach((nk, i) => {
     const p = J.players[nk], st = J.pos[nk] != null ? J.pos[nk] : 4, x = x0 + colW*(i + .5);
