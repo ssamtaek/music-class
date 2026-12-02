@@ -6456,7 +6456,7 @@ function rhCap(s) {
 function songFromSpec(spec) { return rhCap(songFromSpec0(spec)); }
 function songFromSpec0(spec) {
   if (!spec) return null;
-  if (spec.kind === 'cage') return { title: '4분 33초', by: '존 케이지', cage: true, parts: { mel: [], har: [], bas: [], drm: [] }, beats: [], dur: 273.5, mv: [[0, 30, 'I'], [30, 173, 'II'], [173, 273, 'III']] };
+  if (spec.kind === 'cage') return { title: '4분 33초', by: '존 케이지', cage: true, parts: { mel: [], har: [], bas: [], drm: [] }, beats: [], dur: 60, mv: [[0, 7, 'I'], [7, 38, 'II'], [38, 60, 'III']] };   // the real piece is 4′33″; in class we play a 1-minute version (same movement proportions)
   if (spec.kind === 'lib') { const s = RH_LIB.find(x => x.id === spec.id); if (!s) return null; const a = arrange(s); return { title: s.title, by: s.by, ...a }; }
   if (spec.kind === 'gen') { const s = genSong(spec); const a = arrange(s); return { title: spec.title, by: spec.artist || '', gen: true, ...a }; }
   if (spec.kind === 'midi') { const parts = {}; for (const k of ['mel', 'har', 'bas', 'drm']) parts[k] = (spec.p && spec.p[k] || []).map(a => ({ t: a[0]/1000, m: a[1], d: a[2]/1000 })); return { title: spec.title, by: 'MIDI 파일', parts, dur: spec.dur }; }
@@ -6654,7 +6654,7 @@ $('songBack').addEventListener('click', () => { if (rhPickFor === 'off') showScr
 $('songRetry').addEventListener('click', () => { $('songConfirm').classList.add('hide'); $('songSearch').classList.remove('hide'); });
 function confirmSong(it) {
   let spec, title, by, note;
-  if (it.kind === 'cage') { spec = { kind: 'cage' }; title = '4분 33초'; by = '존 케이지 (1952)'; note = '🤫 연주자가 아무 소리도 내지 않는 곡이에요. 4분 33초 동안 막대가 하나도 내려오지 않아요. 아무것도 누르지 않고 오래 참을수록 점수가 올라가고, 누르면 「소음!」으로 감점돼요.'; }
+  if (it.kind === 'cage') { spec = { kind: 'cage' }; title = '4분 33초'; by = '존 케이지 (1952)'; note = '🤫 연주자가 아무 소리도 내지 않는 곡이에요. 수업에서는 1분 동안 연주해요. 막대가 하나도 내려오지 않아요. 아무것도 누르지 않고 오래 참을수록 점수가 올라가고, 누르면 「소음!」으로 감점돼요.'; }
   else if (it.kind === 'lib') { spec = { kind: 'lib', id: it.s.id }; title = it.s.title; by = `${it.s.by}${it.s.work ? ' · ' + it.s.work : ''}`; note = '✅ 악보가 있는 곡이에요. 원곡 멜로디로 합주해요.'; }
   else if (it.kind === 'it') { const r = it.r; spec = { kind: 'gen', title: sanitizeText(r.trackName, 60), artist: sanitizeText(r.artistName || '', 40), genre: sanitizeText(r.primaryGenreName || '', 20) }; title = spec.title; by = spec.artist; note = 'ℹ️ 이 곡은 악보 데이터가 없어서, 곡 분위기(장르·빠르기)에 맞춘 클래식풍 자동 편곡으로 합주해요. 원곡 멜로디와는 달라요. 원곡 그대로 하려면 MIDI 파일을 올려 주세요.'; }
   else { spec = it.spec; title = spec.title; by = 'MIDI 파일'; note = '✅ MIDI 파일의 음표 그대로 합주해요.'; }
@@ -6663,7 +6663,7 @@ function confirmSong(it) {
   rhPending = { spec, song };
   const mm = Math.floor(song.dur/60), ss = Math.round(song.dur % 60);
   $('songCTitle').textContent = title; $('songCBy').textContent = by;
-  $('songCNote').textContent = note; $('songCInfo').textContent = song.cage ? '길이 정확히 4분 33초 · 악기는 시작할 때 무작위로 정해져요' : `길이 약 ${mm}분 ${ss}초 · 악기는 시작할 때 무작위로 정해져요`;
+  $('songCNote').textContent = note; $('songCInfo').textContent = song.cage ? '길이 1분 (원곡 4분 33초를 줄였어요) · 악기는 시작할 때 무작위로 정해져요' : `길이 약 ${mm}분 ${ss}초 · 악기는 시작할 때 무작위로 정해져요`;
   $('songCParts').classList.add('hide');
   $('songSearch').classList.add('hide'); $('songConfirm').classList.remove('hide');
 }
@@ -6962,7 +6962,7 @@ function startRhythm(opt) {
   $('mgHeight').classList.remove('hide'); $('holeRank').classList.remove('hide'); $('rhPodium').classList.add('hide'); $('rhBoard').innerHTML = '';
   $('mgTitle').textContent = `🎼 ${song.title}`; $('mgMsg').innerHTML = '';
   $('mgDark').style.opacity = '0';
-  $('mgHelp').textContent = song.cage ? '🤫 4분 33초 동안 아무것도 누르지 마세요 · 누르면 소음으로 감점' : part === 'cond' ? '지휘자 자리예요 · 오케스트라 전체가 보여요' : isTouchDevice ? '막대가 흰 선에 닿을 때 그 줄을 눌러요' : '막대가 흰 선에 닿을 때 Q W E R (또는 ← ↓ ↑ →)';
+  $('mgHelp').textContent = song.cage ? '🤫 1분 동안 아무것도 누르지 마세요 · 누르면 소음으로 감점' : part === 'cond' ? '지휘자 자리예요 · 오케스트라 전체가 보여요' : isTouchDevice ? '막대가 흰 선에 닿을 때 그 줄을 눌러요' : '막대가 흰 선에 닿을 때 Q W E R (또는 ← ↓ ↑ →)';
   $('mgHelp').style.opacity = '0';
   // 🎲 reveal: today's piece + my instrument
   const rv = $('rhReveal');
