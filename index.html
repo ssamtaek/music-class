@@ -447,6 +447,20 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   #ntCard.hide,#ntKeys.hide{display:none}
 
   #mg.park #mg2d{display:none}
+
+  .pkQ{background:#f3eeff;border:3px solid #8b6cf0;border-radius:14px;padding:6px 10px;margin-top:6px}
+  .pkQh{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#6a3df0} .pkDist{color:#2b2320}
+  .pkQt{font-size:18px;font-weight:700;color:#2b2320;margin:4px 0;line-height:1.3}
+  .pkQl{display:flex;justify-content:space-between;font-size:13px;font-weight:700} .pkQl .o{color:#3a7bff} .pkQl .x{color:#e8463c} .pkQl .m{color:#8a7d72}
+  @media (max-width:640px){.pkQt{font-size:15px}}
+  #pkFx{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:5;text-align:center;pointer-events:none;max-width:90vw}
+  #pkFx b{display:block;font-size:clamp(28px,6vw,52px);text-shadow:0 3px 0 #fff,0 0 12px #fff} #pkFx small{display:block;font-size:15px;background:rgba(255,255,255,.92);border-radius:10px;padding:4px 10px;margin-top:6px;color:#2b2320}
+  #pkFx.hide,#pkMap.hide{display:none}
+  #pkMap{position:absolute;right:10px;top:54px;z-index:4;background:rgba(255,255,255,.55);border-radius:12px;pointer-events:none}
+  @media (max-width:900px){#pkMap{top:auto;bottom:max(200px,calc(min(30vw,140px) + 70px));right:10px}}
+  .pkRes{display:flex;flex-direction:column;gap:4px;max-width:520px;margin:0 auto}
+  .pkRr{display:grid;grid-template-columns:52px 1fr auto auto;gap:8px;align-items:center;background:#fff;border:2px solid #e5ddd2;border-radius:10px;padding:4px 10px;font-size:15px;text-align:left}
+  .pkRr.top{background:#fffbe6;border-color:#f0c94a} .pkRr.me{outline:3px solid #3aa0ff} .pkRr .rk{font-weight:700;font-size:17px} .pkRr .tm{font-weight:700} .pkRr .ok{font-size:12px;color:#6a3df0}
   #pkCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none}
   #pkCanvas.hide,#pkCard.hide,#pkCtl.hide{display:none}
   #pkCard{position:absolute;left:50%;top:54px;transform:translateX(-50%);width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 70px);overflow:auto;background:rgba(255,252,244,.96);border:4px solid #3aa0ff;border-radius:18px;padding:8px 12px 10px;text-align:center;z-index:3;box-shadow:0 6px 0 rgba(20,60,120,.2)}
@@ -4267,7 +4281,7 @@ const MG_GAMES = {
   7: { key: 'chase', name: '술래잡기', icon: '🔑', title: '🔑 술래잡기 · 열쇠로 학교를 탈출하라!', info: '열쇠 2개 이상으로 문을 열고 탈출!<br>도망자는 하트 2개 (두 번 맞으면 탈락)' },
   6: { key: 'mingle', name: '둥글게 둥글게', icon: '🎠', title: '🎠 둥글게 둥글게 · 숫자만큼 모여서 방으로!', info: '음악이 멈추면 숫자만큼<br>모여서 방에 들어가요' },
   5: { key: 'bell', name: '도전 음악벨', icon: '🔔', title: '🔔 도전! 음악벨 · 12문제 골든벨!', info: '5지선다 음악 문제 12개!<br>10번부터는 한 명 남을 때까지' },
-  9: { key: 'park', name: '주차 자리 뽑기', icon: '🅿️', title: '🅿️ 주차 자리 뽑기 · 먼저 주차한 칸이 내 자리!', info: '차를 고르고 레디!<br>빈 칸에 먼저 주차하면 오늘 내 자리' },
+  9: { key: 'park', name: '음악 레이싱', icon: '🏁', title: '🏁 음악 레이싱 · 타원 경기장 2바퀴!', info: '차를 고르고 레디! 2바퀴 레이스<br>OX 발판 정답 = 부스터 · 오답 = 감속' },
   8: { key: 'note', name: '음표 피하기', icon: '🎹', title: '🎹 음표 피하기 · 건반으로 순간이동!', info: '계이름 자리로 건반을 눌러 이동!<br>3초 → 0.5초까지 살아남아요' },
   3: { key: 'hole', name: '뽈뽈 먹방', icon: '😮', title: '😮 뽈뽈 먹방 · 음악실을 통째로 삼켜요!', info: '먹을수록 입이 커져요!<br>1분 안에 음악실을 통째로!' }
 };
@@ -4614,7 +4628,7 @@ function pcStartGame() {
       st.g = { ph: 'intro', k: 0, at: st.startAt, until: st.startAt + BELL_PH.intro };
     }
     if (g === 6) st.g = { ph: 'intro', rd: 0, at: st.startAt, until: st.startAt + MM_PH.intro };
-    if (g === 9) st.g = { ph: 'pick', at: st.startAt, until: st.startAt + PK.PICK, pick: {}, spots: {} };
+    if (g === 9) st.g = { ph: 'pick', at: st.startAt, until: st.startAt + PK.PICK, pick: {}, fin: {} };
     if (g === 8) st.g = { ph: 'intro', k: -1, at: st.startAt, until: st.startAt + NT_PH.intro, out: {} };
     if (g === 7) {          // half taggers, half runners (an odd one out runs)
       const ks = Object.keys(roster).filter(k => !roster[k].h);
@@ -9961,34 +9975,47 @@ function ntDraw(T) {
 }
 
 /* =====================================================================
-   MINIGAME #9 — 주차 자리 뽑기 🅿️ : 3D 주차장에 먼저 주차한 칸이 오늘 내 자리!
+   MINIGAME #9 — 음악 레이싱 🏁 : 타원형 스피드웨이를 2바퀴!
    차종(전기차·하이브리드·휘발유·디젤)을 고르고 레디 → 신호등이 켜지면 출발.
-   왼쪽 아래 핸들, 오른쪽 엑셀·브레이크(멈춘 뒤 브레이크를 계속 누르면 후진).
-   빈 주차칸 안에 반듯하게 멈춰 1초 버티면 그 칸이 내 자리. 주차장은 교실 자리 배치(칠판이 앞) 모양.
-   택상쌤은 관리자 화면(전체 보기·학생 시점, 바로 출발, 자리표 복사).
+   왼쪽 아래 핸들, 오른쪽 엑셀·브레이크. 코스 중간 음악 OX 퀴즈 발판:
+   ⭕ 왼쪽(안쪽) · ❌ 오른쪽(바깥쪽) · 가운데로 지나가면 패스. 정답 = 부스터, 오답 = 감속.
+   택상쌤은 관리자 화면(전체 보기·학생 시점, 바로 출발).
    ===================================================================== */
 const PK_CARS = {
-  ev:  { name: '전기차', icon: '⚡', acc: 9.5, top: 12.5, brk: 15, steer: 1.0, mass: 1.0, desc: '출발이 번개처럼 빨라요 · 최고 속도는 조금 낮아요' },
-  hy:  { name: '하이브리드', icon: '🌿', acc: 7.5, top: 13.5, brk: 14, steer: 1.18, mass: .9, desc: '핸들이 가볍고 잘 돌아요 · 가벼워서 잘 밀려요' },
-  gas: { name: '휘발유차', icon: '⛽', acc: 7, top: 16, brk: 13, steer: 1.0, mass: 1.05, desc: '최고 속도가 가장 빨라요' },
-  di:  { name: '디젤차', icon: '🛢️', acc: 6, top: 14, brk: 12, steer: .9, mass: 1.6, desc: '무거워서 부딪혀도 안 밀려요 · 핸들이 무거워요' },
+  ev:  { name: '전기차', icon: '⚡', acc: 11, top: 24, brk: 18, steer: 1.0, mass: 1.0, desc: '출발이 번개처럼 빨라요 · 최고 속도는 조금 낮아요' },
+  hy:  { name: '하이브리드', icon: '🌿', acc: 9, top: 25, brk: 17, steer: 1.18, mass: .9, desc: '핸들이 가볍고 잘 돌아요 · 가벼워서 잘 밀려요' },
+  gas: { name: '휘발유차', icon: '⛽', acc: 8, top: 28, brk: 16, steer: 1.0, mass: 1.05, desc: '최고 속도가 가장 빨라요' },
+  di:  { name: '디젤차', icon: '🛢️', acc: 7.5, top: 25.5, brk: 15, steer: .9, mass: 1.6, desc: '무거워서 부딪혀도 안 밀려요 · 핸들이 무거워요' },
 };
 const PK_KEYS = ['ev', 'hy', 'gas', 'di'];
-const PK = { SW: 2.8, SD: 5.2, GAP: 3.6, AISLE: 7.6, SIDE: 6, BACK: 18, FRONT: 4, PICK: 60000, COUNT: 4500, RACE: 150000, DONE: 60000, CL: 1.15, CR: .98, HOLD: 900 };
+const PK = { LS: 100, RC: 34, W: 14, LINE: 80, LAPS: 2, PAD: 8, LANE: 2, SHOW: 130, PICK: 60000, COUNT: 4500, RACE: 180000, AFTER: 30000, DONE: 25000, CL: 1.15, CR: .98 };
+PK.L = 2*PK.LS + 2*Math.PI*PK.RC;
+PK.ZONES = [PK.LS + Math.PI*PK.RC/2, PK.LS + Math.PI*PK.RC + 40, 12];               // right curve · back straight · front straight
+PK.ZP = PK.ZONES.map(s => ((s - PK.LINE) % PK.L + PK.L) % PK.L).sort((a, b) => a - b);  // where they sit, measured from the start line
+PK.NQ = PK.ZP.length*PK.LAPS;
 const PK_BOTS = [['씽씽이', '#ff8a5b'], ['부릉이', '#5b8cff'], ['빵빵이', '#8b6cf0'], ['쌩쌩이', '#2ec4b6'], ['붕붕이', '#ffd23f'], ['드르륵', '#ff6b8a'], ['따릉이', '#7fd36b']];
 
-/* ---------- lot layout: seats like the classroom (칠판 at the north/front, gate at the south/back) ---------- */
-function pkLayout(n) {
-  const groups = n <= 8 ? 2 : 3, cols = groups*2, rows = Math.max(1, Math.ceil(n/cols));
-  const width = cols*PK.SW + (groups - 1)*PK.GAP + PK.SIDE*2, per0 = Math.max(3, Math.min(9, Math.floor((width - 4)/3.4))), z0 = -((rows*(PK.SD + PK.AISLE)) + 3.5 + Math.ceil(n/per0)*5.6 + PK.FRONT)/2;
-  const spots = [];
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const g = Math.floor(c/2), x = -width/2 + PK.SIDE + c*PK.SW + g*PK.GAP + PK.SW/2, z = z0 + PK.FRONT + r*(PK.SD + PK.AISLE) + PK.SD/2;
-    const idx = r*cols + c, on = idx < n;
-    spots.push({ id: 'r' + r + 'c' + c, r, c, g, x, z, on, label: `${g + 1}분단 ${c % 2 ? '오른쪽' : '왼쪽'}`, row: r + 1 });
-  }
-  const per = Math.max(3, Math.min(9, Math.floor((width - 4)/3.4))), back = 3.5 + Math.ceil(n/per)*5.6, depth = rows*(PK.SD + PK.AISLE) + back + PK.FRONT;
-  return { per, back, groups, cols, rows, width, depth, x0: -width/2, x1: width/2, z0, z1: z0 + depth, spots, gateZ: z0 + depth };
+/* ---------- the oval: s = distance along the centre line, d = sideways (+ = outside wall, − = infield) ---------- */
+function pkTrackPos(s, d) {
+  const { LS, RC, L } = PK; s = ((s % L) + L) % L; const r = RC + d;
+  if (s < LS) return { x: -LS/2 + s, z: r, a: Math.PI/2 };
+  if (s < LS + Math.PI*RC) { const f = (s - LS)/RC; return { x: LS/2 + r*Math.sin(f), z: r*Math.cos(f), a: Math.PI/2 + f }; }
+  if (s < 2*LS + Math.PI*RC) { const u = s - LS - Math.PI*RC; return { x: LS/2 - u, z: -r, a: Math.PI*1.5 }; }
+  const f = Math.PI + (s - 2*LS - Math.PI*RC)/RC; return { x: -LS/2 + r*Math.sin(f), z: r*Math.cos(f), a: Math.PI/2 + f };
+}
+function pkTrackInfo(x, z) {
+  const { LS, RC } = PK;
+  if (Math.abs(x) <= LS/2) return z >= 0 ? { s: x + LS/2, d: z - RC, nx: 0, nz: 1 } : { s: LS + Math.PI*RC + (LS/2 - x), d: -z - RC, nx: 0, nz: -1 };
+  const dx = x > 0 ? x - LS/2 : x + LS/2, r = Math.hypot(dx, z) || 1e-6; let f = Math.atan2(dx, z);
+  if (x > 0) return { s: LS + f*RC, d: r - RC, nx: dx/r, nz: z/r };
+  if (f < 0) f += 2*Math.PI; return { s: 2*LS + Math.PI*RC + (f - Math.PI)*RC, d: r - RC, nx: dx/r, nz: z/r };
+}
+const pkWrap = (v) => { const L = PK.L; return ((v + L/2) % L + L) % L - L/2; };
+const pkFwd = (a) => ({ x: Math.sin(a), z: Math.cos(a) });      // heading a: forward = (sin a, cos a)
+function pkGridPos(nk) {
+  const order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), row = Math.floor(i/4), col = i % 4;
+  const s = PK.LINE - 5 - row*6 - (col % 2)*2, p = pkTrackPos(s, [-4.8, -1.6, 1.6, 4.8][col]);
+  return { x: p.x, z: p.z, a: p.a, s };
 }
 
 function startPark(opt) {
@@ -10000,20 +10027,20 @@ function startPark(opt) {
     game: 9, kind: 'park', map: { spawn: { x: 0, y: 0, z: 0 }, outside: () => false }, online, round: opt.round || '', startAt: online ? (opt.startAt || 0) : 0,
     p: { x: 0, y: 0, z: 0 }, remotes: new Map(), chan: null, lastSend: 0, lastSent: null, lastSave: 0, lastBeat: 0, ended: false, winner: null, endAt: 0,
     players, N: 0, me: !mgHostMode && players[myK] ? myK : null, g: st.g ? bellClean(st.g) : null,
-    car: null, bots: [], cardKey: '', parkHold: 0, spec: false, specAll: !!(online && mgHostMode), joinedAt: online ? mgNow() : Date.now(), lastBeatSeen: 0, authLatch: false,
-    meshes: new Map(), ctl: { steer: 0, gas: 0, brake: 0 }, keys: new Set(), sfxKey: '', lastSendP: 0, cam: null
+    car: null, bots: [], cardKey: '', spec: false, specAll: !!(online && mgHostMode), joinedAt: online ? mgNow() : Date.now(), lastBeatSeen: 0, authLatch: false,
+    meshes: new Map(), ctl: { steer: 0, gas: 0, brake: 0 }, keys: new Set(), sfxKey: '', lastSendP: 0, cam: null, ans: {}, fxText: null
   };
   if (J.specAll) { J.spec = true; specIdx = -1; }
-  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, wp: null, stuck: 0, rev: 0 }); });
-  J.N = Object.keys(players).length; J.L = pkLayout(J.N);
-  if (!J.g) { const t0 = bNow(); J.g = { ph: 'pick', at: t0, until: t0 + PK.PICK, pick: {}, spots: {} }; }
+  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, ans: {}, dec: {}, lane: (Math.random() - .5)*6, skill: .86 + Math.random()*.14 }); });
+  J.N = Object.keys(players).length;
+  if (!J.g) { const t0 = bNow(); J.g = { ph: 'pick', at: t0, until: t0 + PK.PICK, pick: {}, fin: {} }; }
   if (!online) { const g = J.g; g.pick = g.pick || {}; for (const b of J.bots) g.pick[b.nk] = { c: PK_KEYS[Math.floor(Math.random()*4)], r: 1 }; }
   mgOn = true; document.body.classList.add('mgOn', 'mgFlat');
   lobby.classList.add('hide'); $('mg').classList.remove('hide'); $('mg').classList.add('flat', 'park');
   $('mgWho').classList.toggle('hide', !J.online);
   for (const id of ['mgPad', 'mgActs', 'oxCard', 'mgHeight', 'mgCross']) $(id).classList.add('hide');
   $('mgTitle').textContent = `${MG_GAMES[9].icon} ${MG_GAMES[9].name}`; $('mgDark').style.opacity = '0'; $('mgMsg').innerHTML = '';
-  $('mgHelp').textContent = J.me ? (isTouchDevice ? '왼쪽 아래 핸들을 돌리고, 오른쪽 엑셀·브레이크로 운전해요' : 'W·↑ 엑셀 · S·↓ 브레이크(멈추면 후진) · A D·← → 핸들 · 화면 버튼도 돼요') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
+  $('mgHelp').textContent = J.me ? (isTouchDevice ? '왼쪽 아래 핸들 · 오른쪽 엑셀·브레이크 · 정답 발판을 밟으면 부스터!' : 'W·↑ 엑셀 · S·↓ 브레이크 · A D·← → 핸들 · 정답 발판을 밟으면 부스터!') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
   $('mgHelp').style.opacity = '1'; setTimeout(() => { $('mgHelp').style.opacity = '0'; }, 7000);
   hideMgPop(); pkEls(); if (J.spec) specShow(true);
   import(THREE_URL).then((THREE) => {
@@ -10034,61 +10061,75 @@ function pkEls() {
     <div class="pkSpd" id="pkSpd"><b>0</b><small>km/h</small></div>`;
   pkBindCtl();
 }
-function pkHide() { $('mg').classList.remove('park'); for (const id of ['pkCanvas', 'pkCard', 'pkCtl']) { const el = $(id); if (el) el.classList.add('hide'); } const p = $('pkPick'); if (p) p.classList.add('hide'); }
+function pkHide() { $('mg').classList.remove('park'); pkStopEngine(); for (const id of ['pkCanvas', 'pkCard', 'pkCtl', 'pkFx', 'pkMap']) { const el = $(id); if (el) el.classList.add('hide'); } }
 
-/* ---------- 3D scene ---------- */
+/* ---------- 3D scene: an oval speedway ---------- */
 function pkBuild(THREE) {
-  const L = J.L, cv = $('pkCanvas');
+  const cv = $('pkCanvas'), { W, LS, RC, L } = PK;
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: innerWidth < 1400 });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.shadowMap.enabled = false;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe3ff'); scene.fog = new THREE.Fog('#bfe3ff', 60, 160);
-  const cam = new THREE.PerspectiveCamera(60, 1, .1, 400);
-  scene.add(new THREE.HemisphereLight('#ffffff', '#8fb36a', 1.1)); const sun = new THREE.DirectionalLight('#ffffff', 1.4); sun.position.set(20, 40, 15); scene.add(sun);
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe3ff'); scene.fog = new THREE.Fog('#bfe3ff', 120, 330);
+  const cam = new THREE.PerspectiveCamera(62, 1, .1, 700);
+  scene.add(new THREE.HemisphereLight('#ffffff', '#8fb36a', 1.1)); const sun = new THREE.DirectionalLight('#ffffff', 1.4); sun.position.set(30, 60, 20); scene.add(sun);
   const M = (c, r = .8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
-  const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); scene.add(o); return o; };
-  // grass, asphalt, walls/curbs
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), M('#9fd27a')); grass.rotation.x = -Math.PI/2; grass.position.y = -.02; scene.add(grass);
-  const lotW = L.width, lotD = L.depth, cx = 0, cz = (L.z0 + L.z1)/2;
-  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(lotW, lotD), M('#6f747c', .95)); asphalt.rotation.x = -Math.PI/2; asphalt.position.set(cx, 0, cz); scene.add(asphalt);
-  const curbM = M('#e9e4da', .7);
-  box(lotW + 1, .35, .5, curbM, cx, .17, L.z0 - .25); box(.5, .35, lotD, curbM, L.x0 - .25, .17, cz); box(.5, .35, lotD, curbM, L.x1 + .25, .17, cz);
-  const gw = 9; box((lotW - gw)/2, .35, .5, curbM, L.x0 + (lotW - gw)/4, .17, L.z1 + .25); box((lotW - gw)/2, .35, .5, curbM, L.x1 - (lotW - gw)/4, .17, L.z1 + .25);
-  // the road behind the gate
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(gw, 30), M('#5c6067', .95)); road.rotation.x = -Math.PI/2; road.position.set(0, -.01, L.z1 + 15); scene.add(road);
-  // 칠판 sign at the front
-  const board = box(Math.min(lotW*.7, 26), 4, .4, M('#2f5d46', .6), 0, 3.4, L.z0 - 2.2); const frame = box(Math.min(lotW*.7, 26) + .6, 4.6, .3, M('#c8a46a'), 0, 3.4, L.z0 - 2.4);
-  { const bw = Math.min(lotW*.7, 26), c2 = document.createElement('canvas'); c2.width = 1024; c2.height = 160; const g2c = c2.getContext('2d'); g2c.fillStyle = '#ffffff'; g2c.font = '84px Jua, sans-serif'; g2c.textAlign = 'center'; g2c.textBaseline = 'middle'; g2c.fillText('오늘도 안전 주차!', 512, 84);
-    const tx2 = new THREE.CanvasTexture(c2); tx2.colorSpace = THREE.SRGBColorSpace; const bt = new THREE.Mesh(new THREE.PlaneGeometry(bw*.9, bw*.9*160/1024), new THREE.MeshBasicMaterial({ map: tx2, transparent: true })); bt.position.set(0, 3.4, L.z0 - 1.98); scene.add(bt); }
-  box(4, 1.1, 1.4, M('#b98a5a'), 0, .55, L.z0 + 1.2).name = 'desk';      // 교탁
-  const dt2 = pkText(THREE, '교탁', '#3b2f2a', 'rgba(255,255,255,.9)', 256, 64, 34); dt2.position.set(0, 1.6, L.z0 + 1.2); scene.add(dt2);
-  // spots: white lines, labels painted on the ground
-  const lineM = new THREE.MeshBasicMaterial({ color: '#f4f4f0' });
-  J.spotMesh = new Map();
-  for (const s of L.spots) {
-    for (const dx of [-PK.SW/2, PK.SW/2]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(.12, PK.SD), lineM); l.rotation.x = -Math.PI/2; l.position.set(s.x + dx, .015, s.z); scene.add(l); }
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(PK.SW, .12), lineM); back.rotation.x = -Math.PI/2; back.position.set(s.x, .015, s.z - PK.SD/2); scene.add(back);
-    const fill = new THREE.Mesh(new THREE.PlaneGeometry(PK.SW - .25, PK.SD - .2), new THREE.MeshBasicMaterial({ color: s.on ? '#7fe07f' : '#444', transparent: true, opacity: s.on ? .28 : .5 }));
-    fill.rotation.x = -Math.PI/2; fill.position.set(s.x, .012, s.z); scene.add(fill);
-    const tc = document.createElement('canvas'); tc.width = 256; tc.height = 128; const g = tc.getContext('2d');
-    g.fillStyle = 'rgba(255,255,255,.92)'; g.font = '40px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    if (s.on) { g.fillText(`${s.row}줄`, 128, 34); g.font = '30px Jua, sans-serif'; g.fillText(s.label, 128, 88); } else { g.font = '56px Jua'; g.fillText('✕', 128, 64); }
-    const tx = new THREE.CanvasTexture(tc); tx.colorSpace = THREE.SRGBColorSpace;
-    const lab = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), new THREE.MeshBasicMaterial({ map: tx, transparent: true }));
-    lab.rotation.x = -Math.PI/2; lab.position.set(s.x, .02, s.z + PK.SD/2 - .8); scene.add(lab);
-    J.spotMesh.set(s.id, fill);
+  const box = (w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; scene.add(o); return o; };
+  // a ribbon that follows the track between two sideways offsets / heights
+  const strip = (s0, s1, d0, d1, y0, y1, mat, n) => {
+    n = n || Math.max(2, Math.ceil((s1 - s0)/3)); const pos = [], idx = [];
+    for (let i = 0; i <= n; i++) { const s = s0 + (s1 - s0)*i/n, A = pkTrackPos(s, d0), B = pkTrackPos(s, d1); pos.push(A.x, y0, A.z, B.x, y1, B.z); if (i < n) { const k = i*2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat); scene.add(m); return m;
+  };
+  const DS = (c) => { const m = M(c); m.side = THREE.DoubleSide; return m; };
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), M('#9fd27a')); grass.rotation.x = -Math.PI/2; grass.position.y = -.03; scene.add(grass);
+  const infield = new THREE.Mesh(new THREE.PlaneGeometry(LS, 2*(RC - W/2 - .6)), M('#8cc866')); infield.rotation.x = -Math.PI/2; infield.position.y = -.02; scene.add(infield);
+  strip(0, L, -W/2 - .6, W/2 + .6, 0, 0, DS('#62666e'), 280);                                    // asphalt
+  strip(0, L, -W/2 - .6, -W/2 - .2, .01, .01, DS('#f4f4f0'), 280); strip(0, L, W/2 + .2, W/2 + .6, .01, .01, DS('#f4f4f0'), 280);
+  for (let s = 0; s < L; s += 9) strip(s, s + 4.5, -.12, .12, .012, .012, DS('#f6e27a'), 2);       // dashed centre line
+  strip(0, L, W/2 + .7, W/2 + .7, 0, 1.3, DS('#e9e4da'), 280); strip(0, L, W/2 + .7, W/2 + .7, 1.3, 1.7, DS('#e8463c'), 280);   // outer wall
+  strip(0, L, -W/2 - .7, -W/2 - .7, 0, .6, DS('#e9e4da'), 280);                                  // infield kerb
+  for (let s = 0; s < L; s += 4) strip(s, s + 2, -W/2 - .7, -W/2 - .7, .6, .62, DS('#e8463c'), 1);
+  // start / finish line: a chequered band and a gantry
+  { const c = document.createElement('canvas'); c.width = 256; c.height = 32; const g = c.getContext('2d'); for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#111' : '#fff'; g.fillRect(i*16, j*16, 16, 16); }
+    const t = new THREE.CanvasTexture(c); const m = new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide }); const pl = new THREE.Mesh(new THREE.PlaneGeometry(W + 1.2, 1.6), m);
+    const p = pkTrackPos(PK.LINE, 0); pl.rotation.x = -Math.PI/2; pl.rotation.z = Math.PI/2 - p.a + Math.PI/2; pl.position.set(p.x, .02, p.z); scene.add(pl);
+    pkGantry(THREE, scene, PK.LINE, '🏁 FINISH', '#111111', M); }
+  // quiz pads: O on the infield side (left), X on the outside (right); the middle lane passes
+  J.padMesh = [];
+  for (const s of PK.ZONES) {
+    strip(s, s + PK.PAD, -W/2 + .2, -PK.LANE, .02, .02, new THREE.MeshBasicMaterial({ color: '#3a7bff', side: THREE.DoubleSide, transparent: true, opacity: .85 }), 3);
+    strip(s, s + PK.PAD, PK.LANE, W/2 - .2, .02, .02, new THREE.MeshBasicMaterial({ color: '#ff4d4d', side: THREE.DoubleSide, transparent: true, opacity: .85 }), 3);
+    for (const [d, ch] of [[-(W/2 + PK.LANE)/2, 'O'], [(W/2 + PK.LANE)/2, 'X']]) {
+      const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = '#fff'; g.lineWidth = 16; g.lineCap = 'round';
+      if (ch === 'O') { g.beginPath(); g.arc(64, 64, 42, 0, Math.PI*2); g.stroke(); } else { g.beginPath(); g.moveTo(26, 26); g.lineTo(102, 102); g.moveTo(102, 26); g.lineTo(26, 102); g.stroke(); }
+      const t = new THREE.CanvasTexture(c), pl = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ map: t, transparent: true }));
+      const p = pkTrackPos(s + PK.PAD/2, d); pl.rotation.x = -Math.PI/2; pl.position.set(p.x, .03, p.z); scene.add(pl);
+    }
+    pkGantry(THREE, scene, s - .5, '❓ 음악 퀴즈', '#6a3df0', M);
   }
-  // arrows in the aisles
-  // trees around
+  // grandstands along the front straight, full of tiny fans
+  const standM = M('#c9ced6'), sz = RC + W/2 + 4;
+  for (let i = 0; i < 6; i++) box(LS*.9, .9, 2.2, standM, 0, .45 + i*.9, sz + 1.1 + i*2.2);
+  { const n = 600, geo = new THREE.BoxGeometry(.6, .8, .6), mat = new THREE.MeshStandardMaterial({ roughness: .8 }), im = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(), col = new THREE.Color();
+    const cols = ['#ff8a5b', '#5b8cff', '#8b6cf0', '#2ec4b6', '#ffd23f', '#ff6b8a', '#7fd36b', '#ffffff'];
+    for (let i = 0; i < n; i++) { const row = i % 6; o.position.set((Math.random() - .5)*LS*.86, 1.3 + row*.9, sz + 1.1 + row*2.2 + (Math.random() - .5)*.8); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(cols[i % cols.length])); }
+    scene.add(im); J.fans = im; }
+  { const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#2b2d34'; g.fillRect(0, 0, 1024, 128); g.fillStyle = '#ffd23f'; g.font = '76px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏁 뽈뽈 음악 레이싱 🏁', 512, 68);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const pl = new THREE.Mesh(new THREE.PlaneGeometry(40, 5), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); pl.position.set(0, 8.6, sz + 14.5); pl.rotation.y = Math.PI; scene.add(pl); }
+  // trees around the outside
   const trunkM = M('#8a5a3c'), leafM = M('#5fb24a', .9);
-  for (let i = 0; i < 40; i++) {
-    const side = i % 4, k = Math.floor(i/4)/9;
-    let x, z; if (side === 0) { x = L.x0 - 4; z = L.z0 + k*lotD; } else if (side === 1) { x = L.x1 + 4; z = L.z0 + k*lotD; } else if (side === 2) { x = L.x0 + k*lotW; z = L.z0 - 6; } else { x = (k < .5 ? L.x0 + k*lotW*.8 : L.x1 - (1 - k)*lotW*.8); z = L.z1 + 4; if (Math.abs(x) < 7) continue; }
-    box(.4, 1.6, .4, trunkM, x, .8, z); const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 0), leafM); leaf.position.set(x, 2.6, z); scene.add(leaf);
-  }
-  // school building far behind the board
-  box(lotW + 30, 14, 6, M('#e8edf2'), 0, 7, L.z0 - 14);
-  for (let i = -8; i <= 8; i++) for (let j = 0; j < 3; j++) box(2, 1.6, .1, M('#9cc7e8', .3), i*3.2, 3 + j*3.6, L.z0 - 10.9);
+  for (let i = 0; i < 70; i++) { const s = i/70*L; if (s > 8 && s < LS - 8) continue; const p = pkTrackPos(s, W/2 + 9 + (i % 3)*4); box(.5, 2, .5, trunkM, p.x, 1, p.z); const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2, 0), leafM); lf.position.set(p.x, 3.2, p.z); scene.add(lf); }
+  for (let i = 0; i < 10; i++) { const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 0), leafM); lf.position.set(-LS/2 + 8 + i*(LS - 16)/9, 2.2, (i % 2 ? 1 : -1)*8); scene.add(lf); box(.5, 1.4, .5, trunkM, lf.position.x, .7, lf.position.z); }
   J.T3 = { THREE, renderer, scene, cam, M };
+}
+function pkGantry(THREE, scene, s, text, bg, M) {
+  const { W } = PK, poleM = M('#3b3e47');
+  for (const d of [-W/2 - 1.1, W/2 + 1.1]) { const p = pkTrackPos(s, d), o = new THREE.Mesh(new THREE.BoxGeometry(.4, 9, .4), poleM); o.position.set(p.x, 4.5, p.z); scene.add(o); }
+  const p = pkTrackPos(s, 0), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 1024, 128); g.fillStyle = '#fff'; g.font = '80px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 512, 70);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const bar = new THREE.Mesh(new THREE.PlaneGeometry(W + 2.6, (W + 2.6)/8), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide }));
+  bar.position.set(p.x, 8.2, p.z); bar.rotation.y = p.a + Math.PI; scene.add(bar);
 }
 function pkText(THREE, text, color, bg, w = 256, h = 64, font = 34) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
@@ -10126,6 +10167,7 @@ function pkCarMesh(type, color, name) {
   return g;
 }
 
+
 /* ---------- shared state (authority: 택상쌤, or offline) ---------- */
 function pkOnState(st) { if (!J || J.kind !== 'park') return; if (st.beat) J.lastBeatSeen = st.beat; if (st.g && (!J.g || (st.g.v || 0) >= (J.g.v || 0))) J.g = bellClean(st.g); }
 function pkIsAuth() {
@@ -10142,52 +10184,55 @@ function pkAsk(a, extra) { const q = { a, ...(extra || {}) }; if (pkIsAuth()) pk
 function pkOnReq(p) { if (!pkIsAuth() || !p) return; const r = J.remotes.get(p.id); if (!r) return; const nk = nameKey(rName(r)); if (J.players[nk]) pkReq(nk, p); }
 function pkReq(nk, q) {
   const g0 = J.g; if (!g0 || !J.players[nk]) return;
-  const g = bellClean(g0); g.pick = g.pick || {}; g.spots = g.spots || {};
+  const g = bellClean(g0); g.pick = g.pick || {}; g.fin = g.fin || {};
   if (q.a === 'pick' && g0.ph === 'pick' && PK_CARS[q.c]) g.pick[nk] = { c: q.c, r: (g.pick[nk] || {}).r ? 1 : 0 };
   else if (q.a === 'ready' && g0.ph === 'pick') g.pick[nk] = { c: (g.pick[nk] || {}).c || 'gas', r: q.on ? 1 : 0 };
   else if (q.a === 'go' && g0.ph === 'pick' && nk === '#host') g.until = bNow();
-  else if (q.a === 'claim' && g0.ph === 'race') {
-    const s = J.L.spots.find(s => s.id === q.s); if (!s || !s.on || g.spots[s.id]) return;
-    if (Object.values(g.spots).some(v => v.nk === nk)) return;
-    g.spots[s.id] = { nk, q: ['P', 'G', 'O'].includes(q.q) ? q.q : 'O', t: Math.round((bNow() - g.at)/100)/10 };
+  else if (q.a === 'fin' && g0.ph === 'race' && !g.fin[nk]) {
+    g.fin[nk] = { t: Math.round((bNow() - g.at)/10)/100, k: Math.max(0, Math.min(PK.NQ, q.k | 0)), p: 1 };
+    if (Object.keys(g.fin).length === 1) g.until = Math.min(g.until, bNow() + PK.AFTER);          // 1등이 들어오면 30초 안에 끝나요
   } else return;
   pkGo(g);
 }
-const pkParkedSpot = (nk) => { const sp = (J.g && J.g.spots) || {}; for (const id of Object.keys(sp)) if (sp[id].nk === nk) return id; return null; };
+function pkProg(nk) {          // how far each car has gone (authority's best knowledge), 0-1 of the race
+  if (nk === J.me && J.car) return { p: J.car.prog, k: J.car.ok || 0 };
+  const b = J.bots.find(b => b.nk === nk); if (b && b.car) return { p: b.car.prog, k: b.car.ok || 0 };
+  for (const r of J.remotes.values()) if (!r.h && nameKey(rName(r)) === nk) return { p: r.prog || 0, k: r.ok || 0 };
+  return { p: -999, k: 0 };
+}
+function pkPickQs() {
+  const idx = OX_Q.map((_, i) => i).sort(() => Math.random() - .5);
+  const o = idx.filter(i => OX_Q[i][1] === 'O'), x = idx.filter(i => OX_Q[i][1] === 'X'), qs = [];
+  for (let i = 0; i < PK.NQ; i++) qs.push((i % 2 ? x : o).shift() ?? idx[i]);
+  return qs.sort(() => Math.random() - .5);
+}
 function pkAuthTick() {
   const g = J.g, now = bNow();
   if (J.online && mgL && performance.now() - J.lastBeat > 5000 && !J.ended) { J.lastBeat = performance.now(); J.lastBeatSeen = mgNow(); mgL.set(mgL.ref(mgL.db, mgStatePath() + '/beat'), mgNow()).catch(() => {}); }
   const ks = Object.keys(J.players);
   if (g.ph === 'pick') {
     const allReady = ks.length && ks.every(k => (g.pick || {})[k] && g.pick[k].r);
-    if (allReady && now < g.until - 3000) { const ng = bellClean(g); ng.until = now + 2500; pkGo(ng); return; }      // everybody ready → go in a moment
+    if (allReady && now < g.until - 3000) { const ng = bellClean(g); ng.until = now + 2500; pkGo(ng); return; }
     if (now >= g.until) {
-      const ng = bellClean(g), order = ks.slice().sort(() => Math.random() - .5);
-      ng.pick = ng.pick || {}; for (const k of ks) if (!ng.pick[k]) ng.pick[k] = { c: 'gas', r: 1 };
-      Object.assign(ng, { ph: 'count', at: now, until: now + PK.COUNT, grid: order }); pkGo(ng);
+      const ng = bellClean(g); ng.pick = ng.pick || {}; for (const k of ks) if (!ng.pick[k]) ng.pick[k] = { c: 'gas', r: 1 };
+      Object.assign(ng, { ph: 'count', at: now, until: now + PK.COUNT, grid: ks.slice().sort(() => Math.random() - .5), qs: pkPickQs(), fin: {} }); pkGo(ng);
     }
   } else if (g.ph === 'count' && now >= g.until) { const ng = bellClean(g); Object.assign(ng, { ph: 'race', at: now, until: now + PK.RACE }); pkGo(ng); }
-  else if (g.ph === 'race') {
-    const parked = Object.keys(g.spots || {}).length;
-    if (parked >= ks.length || now >= g.until) {          // time is up: the rest get the empty seats at random
-      const ng = bellClean(g); ng.spots = ng.spots || {};
-      const free = J.L.spots.filter(s => s.on && !ng.spots[s.id]).sort(() => Math.random() - .5);
-      for (const k of ks) if (!Object.values(ng.spots).some(v => v.nk === k)) { const s = free.shift(); if (s) ng.spots[s.id] = { nk: k, q: '-', t: -1 }; }
-      Object.assign(ng, { ph: 'done', at: now, until: now + PK.DONE }); pkGo(ng);
-    }
+  else if (g.ph === 'race' && (Object.keys(g.fin || {}).length >= ks.length || now >= g.until)) {
+    const ng = bellClean(g); ng.fin = ng.fin || {};
+    for (const k of ks) if (!ng.fin[k]) { const pr = pkProg(k); ng.fin[k] = { t: -1, k: Math.max(0, Math.min(PK.NQ, pr.k | 0)), p: Math.max(0, Math.min(.999, Math.round(pr.p/(PK.L*PK.LAPS)*1000)/1000)) }; }
+    Object.assign(ng, { ph: 'done', at: now, until: now + PK.DONE }); pkGo(ng);
   }
 }
-
-/* ---------- my car ---------- */
-function pkGridPos(nk) {
-  const L = J.L, order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), per = L.per;
-  const row = Math.floor(i/per), col = i % per, x = (col - (per - 1)/2)*3.4, z = L.z1 - 3.0 - row*5.6;
-  return { x, z, a: Math.PI };                     // facing north (−z): heading a, forward = (sin a, −cos a)… see pkFwd
+function pkRanking() {
+  const f = (J.g && J.g.fin) || {}, ks = Object.keys(J.players);
+  return ks.map(k => ({ nk: k, ...(f[k] || { t: -1, p: 0, k: 0 }) })).sort((a, b) => (a.t >= 0) !== (b.t >= 0) ? (a.t >= 0 ? -1 : 1) : a.t >= 0 ? a.t - b.t : b.p - a.p);
 }
-const pkFwd = (a) => ({ x: Math.sin(a), z: Math.cos(a) });      // heading a = 0 faces +z (south); a = π faces −z (north, toward the board)
+
+/* ---------- driving ---------- */
 function pkMyCar() {
   if (!J.me) return null;
-  if (!J.car) { const p = pkGridPos(J.me); J.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: ((J.g.pick || {})[J.me] || {}).c || 'gas', parked: false, rev: false }; }
+  if (!J.car) { const p = pkGridPos(J.me); J.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: ((J.g.pick || {})[J.me] || {}).c || 'gas', rev: false, s: p.s, prog: p.s - PK.LINE, ok: 0 }; }
   return J.car;
 }
 function pkInput() {
@@ -10196,135 +10241,137 @@ function pkInput() {
 }
 // two circles per car (front and back) against walls, parked cars and other cars
 function pkCircles(x, z, a) { const f = pkFwd(a); return [{ x: x + f.x*PK.CL, z: z + f.z*PK.CL }, { x: x - f.x*PK.CL, z: z - f.z*PK.CL }]; }
+// walls: keep both circles inside the track; cars push each other by weight
 function pkCollide(c, others, mass) {
-  const L = J.L; let hit = 0;
-  for (let it = 0; it < 2; it++) {
-    for (const q of pkCircles(c.x, c.z, c.a)) {
-      // walls (the gate is open, but there is nowhere to go behind it: a soft wall at the end of the road)
-      const R = PK.CR;
-      if (q.x < L.x0 + R) { c.x += L.x0 + R - q.x; hit = 1; }
-      if (q.x > L.x1 - R) { c.x -= q.x - (L.x1 - R); hit = 1; }
-      if (q.z < L.z0 + R) { c.z += L.z0 + R - q.z; hit = 1; }
-      if (q.z > L.z1 + 6 - R) { c.z -= q.z - (L.z1 + 6 - R); hit = 1; }
-      if (q.z > L.z1 - R && Math.abs(q.x) > 4.5 - R) { c.z -= Math.min(q.z - (L.z1 - R), .5); hit = 1; }
-      if (Math.abs(q.x) < 2.3 && q.z < L.z0 + 2.2 + R) { c.z += L.z0 + 2.2 + R - q.z; hit = 1; }        // 교탁
-      for (const o of others) for (const p of pkCircles(o.x, o.z, o.a)) {
-        const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), min = R*2;
-        if (d < min && d > 1e-4) { const push = (min - d)*(o.fixed ? 1 : (o.mass || 1)/((o.mass || 1) + mass)); c.x += dx/d*push; c.z += dz/d*push; hit = Math.max(hit, o.fixed ? 1 : .6); }
-      }
+  let wall = 0, car = 0; const lim = PK.W/2 + .5 - PK.CR;
+  for (let it = 0; it < 2; it++) for (const q of pkCircles(c.x, c.z, c.a)) {
+    const ti = pkTrackInfo(q.x, q.z);
+    if (ti.d > lim) { c.x -= ti.nx*(ti.d - lim); c.z -= ti.nz*(ti.d - lim); wall = Math.max(wall, Math.abs(pkFwd(c.a).x*ti.nx + pkFwd(c.a).z*ti.nz)) || .01; c.wn = ti; c.ws = 1; }
+    else if (ti.d < -lim) { c.x += ti.nx*(-lim - ti.d); c.z += ti.nz*(-lim - ti.d); wall = Math.max(wall, Math.abs(pkFwd(c.a).x*ti.nx + pkFwd(c.a).z*ti.nz)) || .01; c.wn = ti; c.ws = -1; }
+    for (const o of others) for (const p of pkCircles(o.x, o.z, o.a)) {
+      const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), min = PK.CR*2;
+      if (d < min && d > 1e-4) { const push = (min - d)*(o.mass || 1)/((o.mass || 1) + mass); c.x += dx/d*push; c.z += dz/d*push; car = 1; }
     }
   }
-  return hit;
-}
-function pkObstacles(exceptNk) {
-  const L = [], sp = (J.g && J.g.spots) || {};
-  for (const id of Object.keys(sp)) { const s = J.L.spots.find(s => s.id === id); if (s && sp[id].nk !== exceptNk) L.push({ x: s.x, z: s.z, a: Math.PI, fixed: true }); }
-  for (const s of J.L.spots) if (!s.on) L.push({ x: s.x, z: s.z, a: Math.PI, fixed: true });       // closed spots: a cone barrier
-  return L;
+  return { wall, car };
 }
 function pkStep(c, inp, dt, others, nk) {
-  const C = PK_CARS[c.type] || PK_CARS.gas;
-  // steering eases in; at speed it turns less
-  const want = inp.steer; c.steer += (want - c.steer)*Math.min(1, dt*8);
+  const C0 = PK_CARS[c.type] || PK_CARS.gas, fx = c.fx && c.fx.until > performance.now() ? c.fx.k : '';
+  const C = { ...C0, acc: C0.acc*(fx === 'b' ? 2.2 : fx === 's' ? .6 : 1), top: C0.top*(fx === 'b' ? 1.38 : fx === 's' ? .55 : 1) };
+  c.steer += (inp.steer - c.steer)*Math.min(1, dt*7);
   if (inp.gas) { if (c.v < -.2) c.v += C.brk*dt; else { c.v += C.acc*(1 - Math.max(0, c.v)/C.top)*dt*1.6; c.rev = false; } }
-  if (inp.brake) { if (c.v > .2) c.v -= C.brk*dt; else { c.v = Math.max(-4.5, c.v - 4*dt); c.rev = true; } }       // stopped + brake = reverse
-  if (!inp.gas && !inp.brake) c.v *= Math.pow(.55, dt);
+  if (inp.brake) { if (c.v > .2) c.v -= C.brk*dt; else { c.v = Math.max(-5, c.v - 4*dt); c.rev = true; } }
+  if (!inp.gas && !inp.brake) c.v *= Math.pow(.7, dt);
+  if (c.v > C.top) c.v += (C.top - c.v)*Math.min(1, dt*1.5);          // after a boost ends, ease back down
   if (Math.abs(c.v) < .03 && !inp.gas && !inp.brake) c.v = 0;
-  if (inp.head != null) { const df = Math.atan2(Math.sin(inp.head - c.a), Math.cos(inp.head - c.a)), rate = 2.4*Math.min(1, .35 + Math.abs(c.v)/2); c.a += Math.max(-rate*dt, Math.min(rate*dt, df)); if (inp.brake && c.v <= .2) c.v = Math.max(-2.5, c.v); }
-  else { const turn = c.steer*.62*C.steer/(1 + Math.abs(c.v)*.05); c.a += c.v*Math.tan(turn)/2.6*dt; }
+  if (inp.head != null) { const df = Math.atan2(Math.sin(inp.head - c.a), Math.cos(inp.head - c.a)), rate = 2.4*Math.min(1, .35 + Math.abs(c.v)/3); c.a += Math.max(-rate*dt, Math.min(rate*dt, df)); }
+  else { const turn = c.steer*.6*C.steer/(1 + Math.abs(c.v)*.09); c.a += c.v*Math.tan(turn)/2.6*dt; }
   const f = pkFwd(c.a); c.x += f.x*c.v*dt; c.z += f.z*c.v*dt;
   const hit = pkCollide(c, others, C.mass);
-  if (hit) { c.v *= hit >= 1 ? .55 : .8; if (hit >= 1 && Math.abs(c.v) > 5) pkBump(nk); }
+  if (hit.wall) {          // scraping the wall: lose speed by how square you hit it, and slide along it
+    c.v *= 1 - .75*Math.min(1, hit.wall)*Math.min(1, dt*12);
+    const t = pkTrackPos(pkTrackInfo(c.x, c.z).s, 0).a, df = Math.atan2(Math.sin(t - c.a), Math.cos(t - c.a));
+    if (Math.abs(df) < 1.2) c.a += df*Math.min(1, dt*4); else if (Math.abs(df) > Math.PI - 1.2) c.a += Math.atan2(Math.sin(t + Math.PI - c.a), Math.cos(t + Math.PI - c.a))*Math.min(1, dt*4);
+    if (hit.wall > .5 && Math.abs(c.v) > 8) pkBump(nk);
+  }
+  if (hit.car) c.v *= 1 - .15*Math.min(1, dt*10);
+  // how far along the race this car is
+  const s = pkTrackInfo(c.x, c.z).s; c.prog += pkWrap(s - c.s); c.s = s;
 }
 function pkBump(nk) { if (nk !== J.me) return; const now = performance.now(); if (now - (J.bumpAt || 0) < 500) return; J.bumpAt = now; const a = audio(); if (a) tone(a, a.currentTime, 140, 70, .18, .25, .2, 'sawtooth'); }
-// is the car sitting nicely in a free spot?
-function pkSpotUnder(c) {
-  const sp = (J.g && J.g.spots) || {};
-  for (const s of J.L.spots) {
-    if (!s.on || sp[s.id]) continue;
-    const dx = c.x - s.x, dz = c.z - s.z; if (Math.abs(dx) > .9 || Math.abs(dz) > 1.4) continue;
-    let ang = Math.abs(((c.a % Math.PI) + Math.PI) % Math.PI); ang = Math.min(ang, Math.PI - ang);     // nose in or tail in, both fine
-    if (ang > .38) continue;
-    const off = Math.hypot(dx, dz*.5), q = off < .3 && ang < .1 ? 'P' : off < .6 && ang < .22 ? 'G' : 'O';
-    return { s, q };
+// quiz pads: called after each move; answers the next question of this car when it drives over a pad
+function pkQuiz(c, ans, isMe, nk) {
+  const qs = (J.g && J.g.qs) || []; if (!qs.length) return;
+  const lap = Math.floor(c.prog/PK.L);
+  for (let k = 0; k < PK.NQ; k++) {
+    if (ans[k] != null) continue;
+    const zp = Math.floor(k/PK.ZP.length)*PK.L + PK.ZP[k % PK.ZP.length];
+    if (c.prog > zp + PK.PAD) { ans[k] = '-'; continue; }                       // drove past without stepping on a pad
+    if (c.prog < zp) break;
+    const d = pkTrackInfo(c.x, c.z).d; if (Math.abs(d) < PK.LANE) break;        // still in the middle lane
+    const pick = d < 0 ? 'O' : 'X', q = OX_Q[qs[k]], right = q && q[1] === pick; ans[k] = pick;
+    if (right) { c.ok = (c.ok || 0) + 1; c.fx = { k: 'b', until: performance.now() + 2600 }; c.v = Math.max(c.v, 0) + 7; }
+    else { c.fx = { k: 's', until: performance.now() + 1800 }; c.v *= .45; }
+    if (isMe) pkFlash(right, q);
+    break;
   }
+  void lap; void nk;
+}
+function pkNextQ(c, ans) {      // the question this car meets next, and how far away its pads are
+  const qs = (J.g && J.g.qs) || [];
+  for (let k = 0; k < PK.NQ; k++) { if (ans[k] != null) continue; const zp = Math.floor(k/PK.ZP.length)*PK.L + PK.ZP[k % PK.ZP.length]; return { k, q: OX_Q[qs[k]], dist: zp - c.prog }; }
   return null;
 }
+function pkFlash(right, q) {
+  const a = audio();
+  if (right) { J.fxText = { t: '⚡ 정답! 부스터!', c: '#2b9a3a', at: performance.now() }; if (a) [660, 880, 1175].forEach((f, i) => tone(a, a.currentTime + i*.07, f, f*1.02, .18, .22, .2, 'square')); }
+  else { J.fxText = { t: `🐢 땡! 감속… (정답 ${q ? q[1] : ''})`, c: '#d94848', at: performance.now(), sub: q ? q[2] : '' }; if (a) tone(a, a.currentTime, 300, 120, .45, .25, .3, 'sawtooth'); }
+}
 
-/* ---------- offline friends: drive up the aisle, then into a free spot ---------- */
-// offline friends drive "kindly": they aim the nose straight at the next point (no turning circle), then stop in a free spot
+/* ---------- offline friends: follow the track, sometimes take the right pad ---------- */
 function pkBotDrive(b, c, dt) {
-  const sp = J.g.spots || {}, L = J.L;
-  if (!b.target || sp[b.target.id]) {
-    const free = L.spots.filter(s => s.on && !sp[s.id]); if (!free.length) return { gas: 0, brake: 1, steer: 0 };
-    free.sort((p, q) => Math.hypot(p.x - c.x, p.z - c.z) - Math.hypot(q.x - c.x, q.z - c.z));
-    b.target = free[Math.floor(Math.random()*Math.min(3, free.length))]; b.stage = 0;
-  }
-  const s = b.target, entZ = s.z + PK.SD/2 + 2.2;
-  const wp = b.stage === 0 ? { x: s.x, z: entZ } : { x: s.x, z: s.z - .05 };
-  const dx = wp.x - c.x, dz = wp.z - c.z, d = Math.hypot(dx, dz);
-  if (b.stage === 0 && d < 1.3) b.stage = 1;
-  if (b.stage === 1 && Math.abs(c.x - s.x) > 1.4) b.stage = 0;
+  const ti = pkTrackInfo(c.x, c.z), nq = pkNextQ(c, b.ans);
+  let lane = b.lane;
+  if (nq && nq.dist < 70 && nq.q) {
+    if (b.dec[nq.k] == null) { const r = Math.random(); b.dec[nq.k] = r < .6 ? nq.q[1] : r < .8 ? (nq.q[1] === 'O' ? 'X' : 'O') : '-'; }
+    lane = b.dec[nq.k] === 'O' ? -4.6 : b.dec[nq.k] === 'X' ? 4.6 : 0;
+  } else if (Math.random() < dt*.3) b.lane = Math.max(-5, Math.min(5, b.lane + (Math.random() - .5)*4));
+  const look = 8 + Math.abs(c.v)*.45, tp = pkTrackPos(ti.s + look, lane), C = PK_CARS[c.type] || PK_CARS.gas;
   b.pt = (b.pt || 0) + dt;
-  if (b.pt > .8) { const mv = b.px == null ? 9 : Math.hypot(c.x - b.px, c.z - b.pz); b.px = c.x; b.pz = c.z; b.pt = 0; if (mv < .3 && d > .4 && !(b.rev > 0)) b.rev = .7 + Math.random()*.6; }
-  let want = Math.atan2(dx, dz);
-  if (b.rev > 0) { b.rev -= dt; return { gas: 0, brake: 1, steer: 0, head: c.a + (Math.random() < .5 ? .6 : -.6)*dt, top: 3 }; }
-  const diff = Math.atan2(Math.sin(want - c.a), Math.cos(want - c.a));
-  const top = (b.stage === 0 ? (d > 6 ? 9 : 4) : Math.max(.6, Math.min(2, d*1.6)))*(b.skill || 1)*(Math.abs(diff) > 1 ? .4 : 1);
-  if (b.stage === 1 && d < .3) return { gas: 0, brake: 1, steer: 0, head: c.a };
-  return { gas: c.v < top ? 1 : 0, brake: c.v > top + 1 ? 1 : 0, steer: 0, head: want, top };
+  if (b.pt > 1) { const mv = b.px == null ? 9 : Math.hypot(c.x - b.px, c.z - b.pz); b.px = c.x; b.pz = c.z; b.pt = 0; if (mv < .5 && !(b.rev > 0)) b.rev = .8; }
+  if (b.rev > 0) { b.rev -= dt; return { gas: 0, brake: 1, steer: 0, head: c.a }; }
+  const top = C.top*b.skill;
+  return { gas: c.v < top ? 1 : 0, brake: 0, steer: 0, head: Math.atan2(tp.x - c.x, tp.z - c.z) };
 }
 
 /* ---------- frame ---------- */
 function pkFrame(t) {
   if (!J || J.kind !== 'park') return;
   const dt = Math.min(.1, (t - J.last)/1000); J.last = t; const nSub = Math.max(1, Math.ceil(dt/.02)), sdt = dt/nSub;
-  const g = J.g, now = bNow();
+  const g = J.g, now = bNow(), racing = g.ph === 'race', fin = g.fin || {};
   if (pkIsAuth()) pkAuthTick();
-  // my car
-  const c = pkMyCar(), mineSpot = J.me && pkParkedSpot(J.me);
+  const carsOf = (skip) => {        // other cars to bump into (finished cars are ghosts)
+    const L = [];
+    if (J.car && skip !== J.me && !fin[J.me]) L.push({ x: J.car.x, z: J.car.z, a: J.car.a, mass: (PK_CARS[J.car.type] || PK_CARS.gas).mass });
+    for (const b of J.bots) if (b.car && b.nk !== skip && !fin[b.nk]) L.push({ x: b.car.x, z: b.car.z, a: b.car.a, mass: (PK_CARS[b.car.type] || PK_CARS.gas).mass });
+    for (const r of J.remotes.values()) if (r.pk && !r.h && !fin[nameKey(rName(r))]) L.push({ x: r.pk.x, z: r.pk.z, a: r.pk.a, mass: (PK_CARS[r.pk.t] || PK_CARS.gas).mass });
+    return L;
+  };
+  const c = pkMyCar();
   if (c) {
     c.type = ((g.pick || {})[J.me] || {}).c || c.type;
-    if (g.ph !== 'race' && g.ph !== 'done') { const p = pkGridPos(J.me); Object.assign(c, { x: p.x, z: p.z, a: p.a, v: 0 }); }
-    else if (mineSpot) { const s = J.L.spots.find(s => s.id === mineSpot); if (s) { c.x += (s.x - c.x)*Math.min(1, dt*4); c.z += (s.z - c.z)*Math.min(1, dt*4); const ta = Math.round(c.a/Math.PI)*Math.PI; c.a += (ta - c.a)*Math.min(1, dt*4); } c.v = 0; }
-    else if (g.ph === 'race') {
-      const others = pkObstacles(J.me);
-      for (const r of J.remotes.values()) if (r.pk && !r.h) others.push({ x: r.pk.x, z: r.pk.z, a: r.pk.a, mass: (PK_CARS[r.pk.t] || PK_CARS.gas).mass });
-      for (const b of J.bots) if (b.car) others.push({ x: b.car.x, z: b.car.z, a: b.car.a, mass: (PK_CARS[b.car.type] || PK_CARS.gas).mass });
-      for (let i = 0; i < nSub; i++) pkStep(c, pkInput(), sdt, others, J.me);
-      const under = pkSpotUnder(c);
-      if (under && Math.abs(c.v) < .5) { if (!J.holdAt) J.holdAt = performance.now(); J.parkHold = performance.now() - J.holdAt + 1; if (J.parkHold >= PK.HOLD && !J.claimed) { J.claimed = under.s.id; J.claimQ = under.q; pkAsk('claim', { s: under.s.id, q: under.q }); setTimeout(() => { if (J && J.claimed === under.s.id && !pkParkedSpot(J.me)) J.claimed = null; }, 1500); } }
-      else { J.parkHold = 0; J.holdAt = 0; }
+    if (g.ph === 'pick' || g.ph === 'count') { const p = pkGridPos(J.me); Object.assign(c, { x: p.x, z: p.z, a: p.a, v: 0, s: p.s, prog: p.s - PK.LINE, ok: 0, fx: null }); J.ans = {}; }
+    else if (racing || g.ph === 'done') {
+      const done = !!fin[J.me] || g.ph === 'done', others = done ? [] : carsOf(J.me), inp = done ? { gas: 0, brake: c.v > 0 ? 0 : 0, steer: 0 } : pkInput();
+      for (let i = 0; i < nSub; i++) { pkStep(c, inp, sdt, others, J.me); if (!done) pkQuiz(c, J.ans, true, J.me); }
+      if (!done && c.prog >= PK.L*PK.LAPS && !J.finSent) { J.finSent = true; pkAsk('fin', { k: c.ok || 0 }); setTimeout(() => { if (J && !((J.g.fin || {})[J.me])) J.finSent = false; }, 2000); }
     }
-    if (J.chan && performance.now() - J.lastSendP > 140) { J.lastSendP = performance.now(); J.chan.send({ type: 'broadcast', event: 'pk', payload: { id: myId, x: Math.round(c.x*100)/100, z: Math.round(c.z*100)/100, a: Math.round(c.a*100)/100, v: Math.round(c.v*10)/10, t: c.type, ts: Math.round(mgNow()) } }); }
+    if (J.chan && performance.now() - J.lastSendP > 120) { J.lastSendP = performance.now(); J.chan.send({ type: 'broadcast', event: 'pk', payload: { id: myId, x: Math.round(c.x*100)/100, z: Math.round(c.z*100)/100, a: Math.round(c.a*100)/100, v: Math.round(c.v*10)/10, t: c.type, p: Math.round(c.prog*10)/10, k: c.ok || 0, ts: Math.round(mgNow()) } }); }
   }
-  // offline friends
   for (const b of J.bots) {
-    if (!b.car) { const p = pkGridPos(b.nk); b.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: ((g.pick || {})[b.nk] || {}).c || 'gas' }; }
+    if (!b.car) { const p = pkGridPos(b.nk); b.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: 'gas', s: p.s, prog: p.s - PK.LINE, ok: 0 }; }
     const bc = b.car; bc.type = ((g.pick || {})[b.nk] || {}).c || bc.type;
-    if (g.ph !== 'race') { const sp2 = pkParkedSpot(b.nk), s2 = sp2 && J.L.spots.find(s => s.id === sp2); if (g.ph === 'done' && s2) { bc.x += (s2.x - bc.x)*Math.min(1, dt*4); bc.z += (s2.z - bc.z)*Math.min(1, dt*4); bc.v = 0; } if (g.ph !== 'done') { const p = pkGridPos(b.nk); Object.assign(bc, { x: p.x, z: p.z, a: p.a, v: 0 }); } continue; }
-    const spot = pkParkedSpot(b.nk); if (spot) { const s = J.L.spots.find(s => s.id === spot); bc.v = 0; if (s) { bc.x += (s.x - bc.x)*Math.min(1, dt*4); bc.z += (s.z - bc.z)*Math.min(1, dt*4); const ta = Math.round(bc.a/Math.PI)*Math.PI; bc.a += (ta - bc.a)*Math.min(1, dt*4); } continue; }
-    if (now - g.at < 400 + (b.delay || (b.delay = Math.random()*1500))) continue; if (!b.skill) b.skill = .75 + Math.random()*.4;
-    const others = pkObstacles(b.nk); if (c) others.push({ x: c.x, z: c.z, a: c.a, mass: (PK_CARS[c.type] || PK_CARS.gas).mass });
-    for (const o of J.bots) if (o !== b && o.car) others.push({ x: o.car.x, z: o.car.z, a: o.car.a, mass: 1 });
-    for (let i = 0; i < nSub; i++) pkStep(bc, pkBotDrive(b, bc, sdt), sdt, others, b.nk);
-    const under = pkSpotUnder(bc); if (under && Math.abs(bc.v) < .5) { b.hold = (b.hold || 0) + dt*1000; if (b.hold > PK.HOLD) { b.hold = 0; pkReq(b.nk, { a: 'claim', s: under.s.id, q: under.q }); } } else b.hold = 0;
+    if (g.ph === 'pick' || g.ph === 'count') { const p = pkGridPos(b.nk); Object.assign(bc, { x: p.x, z: p.z, a: p.a, v: 0, s: p.s, prog: p.s - PK.LINE, ok: 0, fx: null }); b.ans = {}; b.dec = {}; continue; }
+    if (now - g.at < 300 + (b.delay ?? (b.delay = Math.random()*700))) continue;
+    const done = !!fin[b.nk] || g.ph === 'done', others = done ? [] : carsOf(b.nk);
+    for (let i = 0; i < nSub; i++) { pkStep(bc, done ? { gas: 0, brake: 0, steer: 0, head: bc.a } : pkBotDrive(b, bc, sdt), sdt, others, b.nk); if (!done) pkQuiz(bc, b.ans, false, b.nk); }
+    if (!done && bc.prog >= PK.L*PK.LAPS && pkIsAuth()) pkReq(b.nk, { a: 'fin', k: bc.ok || 0 });
   }
-  pkSounds(); pkUI(); pkRender(dt);
-  if (g.ph === 'done' && !J.ended) { J.ended = true; J.endAt = performance.now() + Math.max(15000, g.until - bNow()); }
+  pkSounds(); pkUI(); pkRender(dt); pkMap();
+  if (g.ph === 'done' && !J.ended) { J.ended = true; J.endAt = performance.now() + Math.max(12000, g.until - bNow()); }
   if (J.ended && performance.now() >= J.endAt) { if (J.online && mgL && pkIsAuth() && mgState && mgState.round === J.round) mgL.set(mgStateRef(), { phase: 'lobby', at: mgNow() }).catch(() => {}); exitJump(); return; }
   requestAnimationFrame(pkFrame);
 }
 function pkOnPos(p) {
   if (!p) return; const r = J.remotes.get(p.id); if (!r) return;
-  const s = { x: jnum(p.x, -200, 200, 0), z: jnum(p.z, -200, 200, 0), a: Number(p.a) || 0, v: Number(p.v) || 0, t: PK_CARS[p.t] ? p.t : 'gas', ts: Number(p.ts) || mgNow() };
+  const s = { x: jnum(p.x, -300, 300, 0), z: jnum(p.z, -300, 300, 0), a: Number(p.a) || 0, v: Number(p.v) || 0, t: PK_CARS[p.t] ? p.t : 'gas', ts: Number(p.ts) || mgNow() };
   (r.pkBuf = r.pkBuf || []).push(s); if (r.pkBuf.length > 8) r.pkBuf.shift();
-  r.x = s.x; r.z = s.z;
+  r.x = s.x; r.z = s.z; r.prog = Number(p.p) || 0; r.ok = Math.max(0, Math.min(PK.NQ, p.k | 0));
   if (!r.pk) r.pk = { ...s };
 }
-function pkSmooth(r) {        // play other cars 200 ms in the past, between two packets
+function pkSmooth(r) {        // play other cars 150 ms in the past, between two packets
   const B = r.pkBuf; if (!B || !B.length) return;
-  const tt = mgNow() - 200; let a = B[0], b = B[B.length - 1];
+  const tt = mgNow() - 150; let a = B[0], b = B[B.length - 1];
   for (let i = 0; i < B.length - 1; i++) if (B[i].ts <= tt && B[i + 1].ts >= tt) { a = B[i]; b = B[i + 1]; break; }
   let k = b.ts > a.ts ? (tt - a.ts)/(b.ts - a.ts) : 1; k = Math.max(0, Math.min(1.3, k));
   let da = b.a - a.a; da = Math.atan2(Math.sin(da), Math.cos(da));
@@ -10333,42 +10380,42 @@ function pkSmooth(r) {        // play other cars 200 ms in the past, between two
 function pkRender(dt) {
   const T3 = J.T3; if (!T3) return;
   const { scene, cam, renderer } = T3, g = J.g, seen = new Set();
-  const place = (key, type, color, name, x, z, a, v) => {
+  const place = (key, type, color, name, x, z, a, v, fx) => {
     let m = J.meshes.get(key);
     if (!m || m.userData.type !== type) { if (m) scene.remove(m); m = pkCarMesh(type, color, name); scene.add(m); J.meshes.set(key, m); }
     m.position.set(x, 0, z); m.rotation.y = a + Math.PI;
     for (const w of m.userData.wheels) w.rotation.x += v*dt/.38;
+    if (m.userData.fl !== fx) { m.userData.fl = fx; if (!m.userData.glow) { const gl = new T3.THREE.Mesh(new T3.THREE.BoxGeometry(2.3, .1, 5), new T3.THREE.MeshBasicMaterial({ color: '#7fe7ff', transparent: true, opacity: .55 })); gl.position.y = .08; m.add(gl); m.userData.glow = gl; } m.userData.glow.visible = !!fx; m.userData.glow.material.color.set(fx === 's' ? '#ff6b6b' : '#7fe7ff'); }
     seen.add(key);
   };
-  const c = J.car; if (c) { place('me', c.type, J.players[J.me].c, J.players[J.me].n, c.x, c.z, c.a, c.v); const mm = J.meshes.get('me'); if (mm && mm.userData.tag) mm.userData.tag.visible = g.ph !== 'race' || !!pkParkedSpot(J.me); }
-  for (const b of J.bots) if (b.car) place(b.nk, b.car.type, J.players[b.nk].c, J.players[b.nk].n, b.car.x, b.car.z, b.car.a, b.car.v);
+  const fxOf = (c) => c && c.fx && c.fx.until > performance.now() ? c.fx.k : '';
+  const c = J.car;
+  if (c) { place('me', c.type, J.players[J.me].c, J.players[J.me].n, c.x, c.z, c.a, c.v, fxOf(c)); const mm = J.meshes.get('me'); if (mm && mm.userData.tag) mm.userData.tag.visible = g.ph !== 'race'; }
+  for (const b of J.bots) if (b.car) place(b.nk, b.car.type, J.players[b.nk].c, J.players[b.nk].n, b.car.x, b.car.z, b.car.a, b.car.v, fxOf(b.car));
   for (const [id, r] of J.remotes) {
-    if (r.h) continue; pkSmooth(r);
-    const nk = nameKey(rName(r)); if (!J.players[nk] || !r.pk) continue;
-    const ps = pkParkedSpot(nk), s = ps && J.L.spots.find(s => s.id === ps);
-    if (g.ph !== 'race' && g.ph !== 'done') { const p = pkGridPos(nk); place(id, ((g.pick || {})[nk] || {}).c || 'gas', r.c, rName(r), p.x, p.z, p.a, 0); }
-    else place(id, r.pk.t, r.c, rName(r), s && g.ph === 'done' ? s.x : r.pk.x, s && g.ph === 'done' ? s.z : r.pk.z, r.pk.a, r.pk.v);
+    if (r.h) continue; const nk = nameKey(rName(r)); if (!J.players[nk]) continue;
+    if (g.ph === 'pick' || g.ph === 'count') { const p = pkGridPos(nk); place(id, ((g.pick || {})[nk] || {}).c || 'gas', r.c, rName(r), p.x, p.z, p.a, 0, ''); continue; }
+    pkSmooth(r); if (r.pk) place(id, r.pk.t, r.c, rName(r), r.pk.x, r.pk.z, r.pk.a, r.pk.v, '');
   }
-  // players who never sent a position (or left) still own their spot at the end
-  if (g.ph === 'done') for (const id of Object.keys(g.spots || {})) { const v = g.spots[id], s = J.L.spots.find(s => s.id === id), p = J.players[v.nk]; if (!s || !p) continue; const key = 'park_' + v.nk; if (![...seen].some(k => k === 'me' && v.nk === J.me) && !seen.has(v.nk) && ![...J.remotes.values()].some(r => nameKey(rName(r)) === v.nk && r.pk)) place(key, ((g.pick || {})[v.nk] || {}).c || 'gas', p.c, p.n, s.x, s.z, Math.PI, 0); }
   for (const [k, m] of J.meshes) if (!seen.has(k)) { scene.remove(m); J.meshes.delete(k); }
-  // spot colours: green = free, my colour once taken
-  for (const s of J.L.spots) { const f = J.spotMesh.get(s.id), v = (g.spots || {})[s.id]; if (!f || !s.on) continue; const want = v ? (J.players[v.nk] || {}).c || '#cccccc' : '#7fe07f'; if (f.userData.c !== want) { f.userData.c = want; f.material.color.set(want); f.material.opacity = v ? .55 : .28; } }
-  // camera: behind my car, or 관전 (whole lot / a friend)
-  let tx, tz, ta, far = false;
-  const tg = J.spec || !c || pkParkedSpot(J.me) && g.ph === 'race' ? specTarget() : null;
-  if (c && !(J.spec || pkParkedSpot(J.me) && g.ph === 'race')) { tx = c.x; tz = c.z; ta = c.a; }
-  else if (tg && tg.pk) { tx = tg.pk.x; tz = tg.pk.z; ta = tg.pk.a; }
+  if (J.fans) J.fans.position.y = g.ph === 'race' || g.ph === 'done' ? Math.abs(Math.sin(performance.now()/180))*.25 : 0;
+  // camera: behind my car, or 관전 (whole track / a friend)
+  let tx, tz, ta, tv = 0, far = false;
+  const tg = J.spec || !c ? specTarget() : null;
+  if (c && !J.spec) { tx = c.x; tz = c.z; ta = c.a; tv = c.v; }
+  else if (tg && tg.pk) { tx = tg.pk.x; tz = tg.pk.z; ta = tg.pk.a; tv = tg.pk.v; }
   else far = true;
   if (g.ph === 'done') far = true;
-  if (!J.cam) J.cam = { x: 0, y: 30, z: 0, lx: 0, ly: 0, lz: 0 };
-  const C = J.cam, L = J.L;
-  let px, py, pz, lx, ly, lz;
-  if (far) { const asp = innerWidth/Math.max(1, innerHeight), span = Math.max(L.depth, L.width/Math.max(.6, asp)*1.1); px = 0; py = span*.95; pz = L.z1 + span*.12; lx = 0; ly = 0; lz = (L.z0 + L.z1)/2 - span*.05; }
-  else { const f = pkFwd(ta), back = 8.5; px = tx - f.x*back; pz = tz - f.z*back; py = 5.2; lx = tx + f.x*4; ly = .8; lz = tz + f.z*4; }
-  const k = Math.min(1, dt*(far ? 2.5 : 5));
+  if (!J.cam) J.cam = { x: 0, y: 80, z: 60, lx: 0, ly: 0, lz: 0, fov: 62 };
+  const C = J.cam; let px, py, pz, lx, ly, lz;
+  if (far) { const asp = innerWidth/Math.max(1, innerHeight), span = Math.max(2*(PK.RC + PK.W), (PK.LS + 2*(PK.RC + PK.W))/Math.max(.6, asp)); px = 0; py = span*1.05; pz = span*.55; lx = 0; ly = 0; lz = 4; }
+  else { const f = pkFwd(ta), back = 8 + Math.min(4, Math.abs(tv)*.12); px = tx - f.x*back; pz = tz - f.z*back; py = 3.8 + Math.min(1.5, Math.abs(tv)*.04); lx = tx + f.x*6; ly = 1; lz = tz + f.z*6; }
+  const k = Math.min(1, dt*(far ? 2.5 : 6));
   C.x += (px - C.x)*k; C.y += (py - C.y)*k; C.z += (pz - C.z)*k; C.lx += (lx - C.lx)*k; C.ly += (ly - C.ly)*k; C.lz += (lz - C.lz)*k;
+  const asp = innerWidth/Math.max(1, innerHeight), fov = (far ? 55 : 62 + Math.min(14, Math.max(0, tv - 18)*.9)) + Math.max(0, 1 - asp)*28; C.fov += (fov - C.fov)*Math.min(1, dt*3);
+  if (Math.abs(cam.fov - C.fov) > .05) { cam.fov = C.fov; cam.updateProjectionMatrix(); }
   cam.position.set(C.x, C.y, C.z); cam.lookAt(C.lx, C.ly, C.lz);
+  for (const [key, m] of J.meshes) if (m.userData.tag && key !== 'me') m.userData.tag.visible = far || Math.hypot(m.position.x - C.x, m.position.z - C.z) > 10;
   renderer.render(scene, cam);
 }
 function pkResize() { const T3 = J && J.T3; if (!T3) return; T3.renderer.setSize(innerWidth, innerHeight, false); T3.cam.aspect = innerWidth/innerHeight; T3.cam.updateProjectionMatrix(); }
@@ -10378,60 +10425,86 @@ function pkSounds() {
   const key = g.ph + (g.ph === 'count' ? Math.ceil((g.until - bNow())/1000) : '');
   if (key !== J.sfxKey) {
     J.sfxKey = key;
-    if (g.ph === 'count') { const n = Math.ceil((g.until - bNow())/1000); if (n >= 1 && n <= 4) tone(a, a.currentTime, n === 1 ? 660 : 440, n === 1 ? 660 : 440, .2, .2, .2, 'square'); }
-    if (g.ph === 'race') tone(a, a.currentTime, 880, 880, .45, .25, .3, 'square');
+    if (g.ph === 'count') { const n = Math.ceil((g.until - bNow())/1000); if (n >= 1 && n <= 4) tone(a, a.currentTime, 440, 440, .2, .2, .2, 'square'); }
+    if (g.ph === 'race') tone(a, a.currentTime, 880, 880, .5, .25, .3, 'square');
     if (g.ph === 'done') [523, 659, 784, 1047].forEach((f, i) => tone(a, a.currentTime + i*.12, f, f, .3, .2, .35, 'triangle'));
   }
-  const mine = J.me && pkParkedSpot(J.me);
-  if (mine && J.toldPark !== mine) { J.toldPark = mine; const v = g.spots[mine], s = J.L.spots.find(s => s.id === mine); const qn = { P: 'PERFECT!', G: 'GREAT!', O: 'GOOD' }[v.q] || ''; if (qn) toast(`🅿️ ${s.row}줄 ${s.label} · ${qn} 오늘 내 자리예요!`); [784, 988, 1175].forEach((f, i) => tone(a, a.currentTime + i*.09, f, f, .2, .2, .2, 'triangle')); }
+  const mine = J.me && (g.fin || {})[J.me];
+  if (mine && !J.toldFin && mine.t >= 0) { J.toldFin = true; const rk = pkRanking().findIndex(r => r.nk === J.me) + 1; toast(`🏁 완주! ${rk}등 · ${mine.t.toFixed(2)}초 · 정답 ${mine.k}/${PK.NQ}`); [784, 988, 1175, 1568].forEach((f, i) => tone(a, a.currentTime + i*.1, f, f, .25, .2, .25, 'triangle')); }
+  // engine hum: pitch follows speed
+  if (J.car && g.ph === 'race' && !(g.fin || {})[J.me]) {
+    if (!J.eng) { try { const o = a.createOscillator(), gn = a.createGain(); o.type = 'sawtooth'; gn.gain.value = 0; o.connect(gn); gn.connect(master || a.destination); o.start(); J.eng = { o, gn }; } catch (e) { J.eng = { off: 1 }; } }
+    if (J.eng.o) { const v = Math.abs(J.car.v); J.eng.o.frequency.setTargetAtTime(48 + v*4.2, a.currentTime, .08); J.eng.gn.gain.setTargetAtTime(.025 + Math.min(.03, v*.0012), a.currentTime, .1); }
+  } else if (J.eng && J.eng.gn) J.eng.gn.gain.setTargetAtTime(0, a.currentTime, .1);
 }
+function pkStopEngine() { if (J && J.eng && J.eng.o) { try { J.eng.o.stop(); } catch (e) {} J.eng = null; } }
 
-/* ---------- UI: pick card, race card, results ---------- */
+/* ---------- UI ---------- */
 const pkMMSS = (ms) => { const s = Math.max(0, Math.ceil(ms/1000)); return Math.floor(s/60) + ':' + String(s % 60).padStart(2, '0'); };
+function pkLiveRank() {
+  const fin = (J.g && J.g.fin) || {}, rows = Object.keys(J.players).map(nk => ({ nk, f: fin[nk], p: pkProg(nk).p }));
+  rows.sort((a, b) => (!!a.f) !== (!!b.f) ? (a.f ? -1 : 1) : a.f ? a.f.t - b.f.t : b.p - a.p);
+  return rows;
+}
 function pkUI() {
-  const g = J.g, now = bNow(), el = $('pkCard'), me = J.me, pick = (g.pick || {})[me] || {}, ks = Object.keys(J.players);
-  const ready = ks.filter(k => (g.pick || {})[k] && g.pick[k].r).length, parked = Object.keys(g.spots || {}).length;
-  const mineSpot = me && pkParkedSpot(me);
-  $('pkCtl').classList.toggle('hide', !me || g.ph !== 'race' || !!mineSpot);
+  const g = J.g, now = bNow(), el = $('pkCard'), me = J.me, pick = (g.pick || {})[me] || {}, ks = Object.keys(J.players), fin = g.fin || {};
+  const ready = ks.filter(k => (g.pick || {})[k] && g.pick[k].r).length, nFin = Object.keys(fin).length;
+  $('pkCtl').classList.toggle('hide', !me || g.ph !== 'race' || !!fin[me]);
   const spd = $('pkSpd'); if (spd && J.car) { spd.querySelector('b').textContent = Math.round(Math.abs(J.car.v)*3.6); $('pkGear').textContent = J.car.rev ? 'R' : 'D'; $('pkGear').classList.toggle('rev', !!J.car.rev); }
-  const key = [g.ph, g.ph === 'count' ? Math.ceil((g.until - now)/1000) : '', ready, parked, pick.c || '', pick.r || 0, mineSpot || '', J.parkHold > 0 ? 1 : 0].join('|');
+  const c = J.car, nq = c && g.ph === 'race' && !fin[me] ? pkNextQ(c, J.ans) : null;
+  const lap = c ? Math.max(1, Math.min(PK.LAPS, Math.floor(c.prog/PK.L) + 1)) : 0;
+  const rank = me ? pkLiveRank().findIndex(r => r.nk === me) + 1 : 0;
+  const key = [g.ph, g.ph === 'count' ? Math.ceil((g.until - now)/1000) : '', ready, nFin, pick.c || '', pick.r || 0, nq ? nq.k : -1, lap, rank, Math.ceil((g.until - now)/1000), J.flip ? 1 : 0].join('|');
   if (key !== J.cardKey) {
     J.cardKey = key; let h = '';
     if (g.ph === 'pick') {
-      if (me) h = `<div class="pkT">🅿️ 차를 골라요!</div><div class="pkCars">${PK_KEYS.map(k => { const C = PK_CARS[k]; return `<button class="pkCar${pick.c === k ? ' on' : ''}" data-c="${k}"><span class="pkIc">${C.icon}</span><b>${C.name}</b><small>${C.desc}</small><i class="pkSt"><em style="width:${C.acc/10*100}%"></em><u>가속</u></i><i class="pkSt"><em style="width:${C.top/16*100}%"></em><u>최고속도</u></i><i class="pkSt"><em style="width:${C.steer/1.2*100}%"></em><u>핸들</u></i><i class="pkSt"><em style="width:${C.mass/1.6*100}%"></em><u>무게</u></i></button>`; }).join('')}</div>
-        <button class="pkReady${pick.r ? ' on' : ''}" id="pkReady">${pick.r ? '✅ 레디 완료! (누르면 취소)' : '🚦 레디!'}</button><div class="pkS">${ready}/${ks.length}명 레디 · 모두 레디하면 출발해요 · ${pkMMSS(g.until - now)} 뒤 자동 출발</div>`;
-      else h = `<div class="pkT">🅿️ 주차 자리 뽑기 · 차 고르는 중</div><div class="pkS">${ready}/${ks.length}명 레디</div><div class="pkWho">${ks.map(k => `<span class="${(g.pick || {})[k] && g.pick[k].r ? 'r' : ''}">${(PK_CARS[((g.pick || {})[k] || {}).c] || { icon: '❔' }).icon} ${escapeHTML(J.players[k].n)}</span>`).join('')}</div>${J.online && mgHostMode ? '<button class="pkReady" id="pkGo">🚦 바로 출발</button>' : ''}`;
+      if (me) h = `<div class="pkT">🏁 차를 골라요!</div><div class="pkCars">${PK_KEYS.map(k => { const C = PK_CARS[k]; return `<button class="pkCar${pick.c === k ? ' on' : ''}" data-c="${k}"><span class="pkIc">${C.icon}</span><b>${C.name}</b><small>${C.desc}</small><i class="pkSt"><em style="width:${C.acc/12*100}%"></em><u>가속</u></i><i class="pkSt"><em style="width:${C.top/30*100}%"></em><u>최고속도</u></i><i class="pkSt"><em style="width:${C.steer/1.2*100}%"></em><u>핸들</u></i><i class="pkSt"><em style="width:${C.mass/1.6*100}%"></em><u>무게</u></i></button>`; }).join('')}</div>
+        <button class="pkReady${pick.r ? ' on' : ''}" id="pkReady">${pick.r ? '✅ 레디 완료! (누르면 취소)' : '🚦 레디!'}</button><div class="pkS">${ready}/${ks.length}명 레디 · 모두 레디하면 출발 · ${pkMMSS(g.until - now)} 뒤 자동 출발</div>`;
+      else h = `<div class="pkT">🏁 음악 레이싱 · 차 고르는 중</div><div class="pkS">${ready}/${ks.length}명 레디</div><div class="pkWho">${ks.map(k => `<span class="${(g.pick || {})[k] && g.pick[k].r ? 'r' : ''}">${(PK_CARS[((g.pick || {})[k] || {}).c] || { icon: '❔' }).icon} ${escapeHTML(J.players[k].n)}</span>`).join('')}</div>${J.online && mgHostMode ? '<button class="pkReady" id="pkGo">🚦 바로 출발</button>' : ''}`;
     } else if (g.ph === 'count') {
       const n = Math.ceil((g.until - now)/1000), on = Math.max(0, 5 - n);
-      h = `<div class="pkLights">${[0, 1, 2, 3, 4].map(i => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div><div class="pkT">${n <= 1 ? '곧 출발!' : '준비…'}</div><div class="pkS">빈 주차칸에 반듯하게 멈춰 1초 버티면 그 칸이 오늘 내 자리!</div>`;
+      h = `<div class="pkLights">${[0, 1, 2, 3, 4].map(i => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div><div class="pkT">${n <= 1 ? '곧 출발!' : `${PK.LAPS}바퀴 레이스 · 준비…`}</div><div class="pkS">⭕ 정답은 왼쪽(안쪽) 파란 발판 · ❌ 정답은 오른쪽(바깥쪽) 빨간 발판<br>맞히면 부스터 ⚡ · 틀리면 감속 🐢 · 가운데로 지나가면 그대로</div>`;
     } else if (g.ph === 'race') {
-      h = `<div class="pkRow"><span>⏱ ${pkMMSS(g.until - now)}</span><span>🅿️ ${parked}/${ks.length}</span></div>` + (mineSpot ? `<div class="pkT">🎉 주차 성공! 친구들을 구경해요</div>` : J.parkHold > 0 ? `<div class="pkT">🅿️ 주차 중… 그대로!</div>` : me ? `<div class="pkS">초록 칸 = 빈자리 · 앞으로 넣어도, 후진으로 넣어도 돼요</div>` : '');
+      h = `<div class="pkRow">${me ? `<span>🏁 ${lap}/${PK.LAPS}바퀴</span><span>🏆 ${rank}위/${ks.length}</span>` : `<span>🏁 완주 ${nFin}/${ks.length}</span>`}<span>⏱ ${pkMMSS(g.until - now)}</span></div>`;
+      if (me && fin[me]) h += `<div class="pkT">🏁 완주! 친구들을 응원해요</div>`;
+      else if (nq && nq.q) h += `<div class="pkQ"><div class="pkQh">❓ 문제 ${nq.k + 1}/${PK.NQ}<span class="pkDist">${nq.dist > 0 ? `발판까지 ${Math.round(nq.dist)}m` : '지금!'}</span></div><div class="pkQt">${escapeHTML(nq.q[0])}</div><div class="pkQl"><span class="o">⭕ 왼쪽</span><span class="m">가운데 = 패스</span><span class="x">오른쪽 ❌</span></div></div>`;
+      else if (me) h += `<div class="pkS">문제를 다 풀었어요 · 결승선까지 달려요!</div>`;
+      else h += `<div class="pkWho">${pkLiveRank().slice(0, 8).map((r, i) => `<span class="${r.f ? 'r' : ''}">${i + 1}. ${escapeHTML(J.players[r.nk].n)}</span>`).join('')}</div>`;
     } else if (g.ph === 'done') h = pkResultHTML();
     el.innerHTML = h;
     el.querySelectorAll('.pkCar').forEach(b => b.addEventListener('click', () => pkAsk('pick', { c: b.dataset.c })));
-    const rb = $('pkReady'); if (rb) rb.addEventListener('click', () => { if (!pick.c) pkAsk('pick', { c: 'gas' }); pkAsk('ready', { on: !pick.r }); });
+    const rb = $('pkReady'); if (rb) rb.addEventListener('click', () => { const cur = ((J.g && J.g.pick) || {})[J.me] || {}; pkAsk('ready', { on: !cur.r }); });
     const gb = $('pkGo'); if (gb) gb.addEventListener('click', () => { if (pkIsAuth()) pkReq('#host', { a: 'go' }); });
-    const cp = $('pkCopy'); if (cp) cp.addEventListener('click', pkCopy);
-    const sw = $('pkFlip'); if (sw) sw.addEventListener('click', () => { J.flip = !J.flip; J.cardKey = ''; });
   }
-  if (g.ph === 'race' || g.ph === 'count') { const tm = el.querySelector('.pkRow span'); if (tm && g.ph === 'race') tm.textContent = `⏱ ${pkMMSS(g.until - now)}`; }
-  if (J.online) $('mgWho').textContent = `🚗 ${ks.length}명`;
+  const dist = el.querySelector('.pkDist'); if (dist && nq) dist.textContent = nq.dist > 0 ? `발판까지 ${Math.round(nq.dist)}m` : '지금!';
+  // the big "boost / slow" flash
+  let fxEl = $('pkFx'); if (!fxEl) { fxEl = document.createElement('div'); fxEl.id = 'pkFx'; $('mg').appendChild(fxEl); }
+  const F = J.fxText, age = F ? performance.now() - F.at : 9e9;
+  if (F && age < 2200) { if (fxEl.dataset.at !== String(F.at)) { fxEl.dataset.at = String(F.at); fxEl.innerHTML = `<b style="color:${F.c}">${F.t}</b>${F.sub ? `<small>${escapeHTML(F.sub)}</small>` : ''}`; } fxEl.style.opacity = String(Math.min(1, (2200 - age)/400)); fxEl.classList.remove('hide'); }
+  else fxEl.classList.add('hide');
+  if (J.online) $('mgWho').textContent = `🏎️ ${ks.length}명`;
 }
 function pkResultHTML() {
-  const g = J.g, L = J.L, sp = g.spots || {}, flip = !!J.flip;
-  const rows = []; for (let r = 0; r < L.rows; r++) rows.push(r);
-  const order = flip ? rows.slice().reverse() : rows;
-  const cell = (s) => { if (!s.on) return '<td class="x"></td>'; const v = sp[s.id], p = v && J.players[v.nk]; return `<td${p && v.nk === J.me ? ' class="me"' : ''}>${p ? `${escapeHTML(p.n)}<small>${v.q === '-' ? '자동 배정' : ({ P: 'PERFECT', G: 'GREAT', O: 'GOOD' }[v.q] || '') + (v.t >= 0 ? ` · ${v.t}초` : '')}</small>` : ''}</td>`; };
-  const table = order.map(r => { let cols = L.spots.filter(s => s.r === r).sort((a, b) => a.c - b.c); if (flip) cols = cols.reverse(); return '<tr>' + cols.map((s, i) => (i && i % 2 === 0 ? '<td class="gap"></td>' : '') + cell(s)).join('') + '</tr>'; }).join('');
-  const board = `<div class="pkBoard">칠 판</div><div class="pkDesk">교 탁</div>`;
-  return `<div class="pkT">🎉 오늘의 주차 결과</div><div class="pkSeat">${flip ? '' : board}<table>${table}</table>${flip ? `<div class="pkDesk">교 탁</div><div class="pkBoard">칠 판</div>` : ''}</div>
-    <div class="pkBtns"><button id="pkFlip">${flip ? '🧑‍🎓 학생 시점 (칠판이 위)' : '🧑‍🏫 교사 시점 (칠판이 아래)'}</button>${mgHostMode || !J.online ? '<button id="pkCopy">📋 엑셀에 붙여넣기용 복사</button>' : ''}</div><div class="pkS">${Math.max(0, Math.ceil((J.endAt - performance.now())/1000)) || ''}${J.endAt ? '초 뒤에 돌아가요' : ''}</div>`;
+  const rows = pkRanking(), med = ['🥇', '🥈', '🥉'];
+  return `<div class="pkT">🏆 레이스 결과</div><div class="pkRes">${rows.map((r, i) => { const p = J.players[r.nk]; if (!p) return ''; const car = PK_CARS[((J.g.pick || {})[r.nk] || {}).c] || PK_CARS.gas;
+    return `<div class="pkRr${r.nk === J.me ? ' me' : ''}${i < 3 ? ' top' : ''}"><span class="rk">${med[i] || (i + 1) + '등'}</span><span class="nm">${car.icon} ${escapeHTML(p.n)}</span><span class="tm">${r.t >= 0 ? r.t.toFixed(2) + '초' : `완주 못함 · ${Math.round((r.p || 0)*100)}%`}</span><span class="ok">정답 ${r.k || 0}/${PK.NQ}</span></div>`; }).join('')}</div>
+    <div class="pkS">${J.endAt ? Math.max(0, Math.ceil((J.endAt - performance.now())/1000)) + '초 뒤에 돌아가요' : ''}</div>`;
 }
-function pkCopy() {
-  const g = J.g, L = J.L, sp = g.spots || {}, lines = ['칠판'];
-  for (let r = 0; r < L.rows; r++) { const cols = L.spots.filter(s => s.r === r).sort((a, b) => a.c - b.c); lines.push(cols.map((s, i) => (i && i % 2 === 0 ? '\t' : '') + (s.on && sp[s.id] && J.players[sp[s.id].nk] ? J.players[sp[s.id].nk].n : '')).join('\t')); }
-  const txt2 = lines.join('\n');
-  (navigator.clipboard ? navigator.clipboard.writeText(txt2) : Promise.reject()).then(() => toast('📋 자리표를 복사했어요 · 엑셀에 붙여넣기 하세요')).catch(() => { const ta = document.createElement('textarea'); ta.value = txt2; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('📋 자리표를 복사했어요'); } catch (e) {} ta.remove(); });
+// a small map of the oval with every car on it
+function pkMap() {
+  let cv = $('pkMap'); if (!cv) { cv = document.createElement('canvas'); cv.id = 'pkMap'; $('mg').appendChild(cv); }
+  const show = J.g.ph === 'race'; cv.classList.toggle('hide', !show); if (!show) return;
+  const W = 150, H = 92, dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== W*dpr) { cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const ext = PK.LS/2 + PK.RC + PK.W/2, sc = Math.min((W - 12)/(2*ext), (H - 12)/(2*(PK.RC + PK.W/2))), X = (x) => W/2 + x*sc, Z = (z) => H/2 + z*sc;
+  g.lineWidth = PK.W*sc; g.strokeStyle = 'rgba(70,74,82,.9)'; g.beginPath();
+  for (let i = 0; i <= 80; i++) { const p = pkTrackPos(i/80*PK.L, 0); i ? g.lineTo(X(p.x), Z(p.z)) : g.moveTo(X(p.x), Z(p.z)); } g.closePath(); g.stroke();
+  for (const s of PK.ZONES) { const p = pkTrackPos(s + PK.PAD/2, 0); g.fillStyle = '#a98bff'; g.fillRect(X(p.x) - 2, Z(p.z) - 2, 4, 4); }
+  { const a = pkTrackPos(PK.LINE, -PK.W/2), b = pkTrackPos(PK.LINE, PK.W/2); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(a.x), Z(a.z)); g.lineTo(X(b.x), Z(b.z)); g.stroke(); }
+  const dot = (x, z, col, big) => { g.fillStyle = col; g.strokeStyle = '#fff'; g.lineWidth = big ? 2 : 1; g.beginPath(); g.arc(X(x), Z(z), big ? 4.5 : 3, 0, Math.PI*2); g.fill(); g.stroke(); };
+  for (const b of J.bots) if (b.car) dot(b.car.x, b.car.z, J.players[b.nk].c);
+  for (const r of J.remotes.values()) if (r.pk && !r.h) dot(r.pk.x, r.pk.z, r.c || '#ccc');
+  if (J.car) dot(J.car.x, J.car.z, J.players[J.me].c, true);
 }
 /* ---------- controls: steering wheel (drag to turn), pedals (hold) ---------- */
 function pkBindCtl() {
