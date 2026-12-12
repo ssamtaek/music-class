@@ -489,6 +489,9 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   .pkBoard{background:#2f5d46;color:#fff;border:4px solid #c8a46a;border-radius:6px;width:min(320px,70%);margin:2px auto 4px;font-size:16px;padding:3px}
   .pkDesk{background:#b98a5a;color:#fff;border-radius:6px;width:80px;margin:0 auto 4px;font-size:12px;padding:2px}
   #pkCtl{position:absolute;inset:auto 0 0 0;height:0;z-index:4;pointer-events:none}
+  .pkSteer{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;display:flex;gap:10px;pointer-events:auto}
+  .pkSteer button{width:min(22vw,96px);height:min(22vw,96px);border:0;border-radius:18px;background:#3b3e47;color:#fff;font-size:min(9vw,40px);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 rgba(0,0,0,.35);cursor:pointer}
+  .pkSteer button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);background:#5b8cff}
   .pkWheel{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;width:min(34vw,170px);height:min(34vw,170px);pointer-events:auto;touch-action:none;cursor:grab}
   .pkWh{width:100%;height:100%;border-radius:50%;border:clamp(12px,3.4vw,18px) solid #2b2d34;box-sizing:border-box;position:relative;background:radial-gradient(circle,rgba(0,0,0,0) 54%,rgba(255,255,255,.08) 55%);box-shadow:0 4px 0 rgba(0,0,0,.35)}
   .pkWh i{position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);background:#3b3e47;border-radius:50%;border:3px solid #555}
@@ -501,6 +504,7 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   .pkPedals button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
   .pkGear{position:absolute;right:0;bottom:calc(min(30vw,140px) + 12px);width:40px;height:40px;border-radius:50%;background:#2b2d34;color:#7fe07f;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center} .pkGear.rev{color:#ff6b6b}
   .pkSpd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(43,45,52,.85);color:#fff;border-radius:14px;padding:3px 14px;text-align:center;pointer-events:none} .pkSpd b{font-size:26px;display:block;line-height:1.05} .pkSpd small{font-size:10px}
+  @media (max-width:640px){.pkSpd{left:max(14px,env(safe-area-inset-left));transform:none;bottom:calc(min(22vw,96px) + 26px)}}
   #ntCard .ntRd{display:inline-block;background:#2b1f3c;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px}
   #ntCard .ntT{font-size:24px;margin-top:2px} #ntCard .ntS{font-size:15px;margin-top:2px;word-break:keep-all;line-height:1.45} #ntCard .ntS2{font-size:13px;color:#7a6a8a;margin-top:4px}
   #ntCard .ntName{font-size:54px;line-height:1.1;color:#e0245e;animation:bellPop .35s cubic-bezier(.2,1.6,.4,1)} #ntCard .ntName small{font-size:18px;color:#a05070;margin-left:6px}
@@ -9977,7 +9981,7 @@ function ntDraw(T) {
 /* =====================================================================
    MINIGAME #9 — 음악 레이싱 🏁 : 타원형 스피드웨이를 2바퀴!
    차종(전기차·하이브리드·휘발유·디젤)을 고르고 레디 → 신호등이 켜지면 출발.
-   왼쪽 아래 핸들, 오른쪽 엑셀·브레이크. 코스 중간 음악 OX 퀴즈 발판:
+   왼쪽 아래 ◀ ▶ 방향 버튼, 오른쪽 엑셀·브레이크. 코스 중간 음악 OX 퀴즈 발판:
    ⭕ 왼쪽(안쪽) · ❌ 오른쪽(바깥쪽) · 가운데로 지나가면 패스. 정답 = 부스터, 오답 = 감속.
    택상쌤은 관리자 화면(전체 보기·학생 시점, 바로 출발).
    ===================================================================== */
@@ -10040,7 +10044,7 @@ function startPark(opt) {
   $('mgWho').classList.toggle('hide', !J.online);
   for (const id of ['mgPad', 'mgActs', 'oxCard', 'mgHeight', 'mgCross']) $(id).classList.add('hide');
   $('mgTitle').textContent = `${MG_GAMES[9].icon} ${MG_GAMES[9].name}`; $('mgDark').style.opacity = '0'; $('mgMsg').innerHTML = '';
-  $('mgHelp').textContent = J.me ? (isTouchDevice ? '왼쪽 아래 핸들 · 오른쪽 엑셀·브레이크 · 정답 발판을 밟으면 부스터!' : 'W·↑ 엑셀 · S·↓ 브레이크 · A D·← → 핸들 · 정답 발판을 밟으면 부스터!') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
+  $('mgHelp').textContent = J.me ? (isTouchDevice ? '왼쪽 아래 ◀ ▶ 로 방향 · 오른쪽 엑셀·브레이크 · 정답 발판을 밟으면 부스터!' : 'W·↑ 엑셀 · S·↓ 브레이크 · A D·← → 핸들 · 정답 발판을 밟으면 부스터!') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
   $('mgHelp').style.opacity = '1'; setTimeout(() => { $('mgHelp').style.opacity = '0'; }, 7000);
   hideMgPop(); pkEls(); if (J.spec) specShow(true);
   import(THREE_URL).then((THREE) => {
@@ -10056,7 +10060,7 @@ function pkEls() {
     if (!el) { el = document.createElement(id === 'pkCanvas' ? 'canvas' : 'div'); el.id = id; $('mg').appendChild(el); }
     el.classList.remove('hide');
   }
-  $('pkCtl').innerHTML = `<div class="pkWheel" id="pkWheel"><div class="pkWh" id="pkWh"><i></i><b></b></div></div>
+  $('pkCtl').innerHTML = `<div class="pkSteer"><button class="pkL" id="pkLeft">◀</button><button class="pkR" id="pkRight">▶</button></div>
     <div class="pkPedals"><div class="pkGear" id="pkGear">D</div><button class="pkBrake" id="pkBrake">브레이크<small>멈추면 후진</small></button><button class="pkGas" id="pkGas">엑셀</button></div>
     <div class="pkSpd" id="pkSpd"><b>0</b><small>km/h</small></div>`;
   pkBindCtl();
@@ -10508,20 +10512,17 @@ function pkMap() {
 }
 /* ---------- controls: steering wheel (drag to turn), pedals (hold) ---------- */
 function pkBindCtl() {
-  const wheel = $('pkWheel'), wh = $('pkWh');
-  let wid = null, start = 0, base = 0;
-  const angOf = (e) => { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientX - (r.left + r.width/2), -(e.clientY - (r.top + r.height/2))); };
-  wheel.addEventListener('pointerdown', (e) => { e.preventDefault(); wid = e.pointerId; wheel.setPointerCapture(wid); start = angOf(e); base = J ? -J.ctl.steer*2.2 : 0; });
-  wheel.addEventListener('pointermove', (e) => {
-    if (e.pointerId !== wid || !J) return;
-    let d = angOf(e) - start; d = Math.atan2(Math.sin(d), Math.cos(d));
-    const a = Math.max(-2.2, Math.min(2.2, base + d)); J.ctl.steer = -a/2.2; wh.style.transform = `rotate(${a}rad)`;
-  });
-  const up = (e) => { if (e.pointerId !== wid) return; wid = null; if (J) J.ctl.steer = 0; wh.style.transition = 'transform .25s'; wh.style.transform = 'rotate(0rad)'; setTimeout(() => { wh.style.transition = ''; }, 260); };
-  wheel.addEventListener('pointerup', up); wheel.addEventListener('pointercancel', up);
+  const held = { l: 0, r: 0 }, apply = () => { if (J) J.ctl.steer = held.l - held.r; };
+  for (const [id, k] of [['pkLeft', 'l'], ['pkRight', 'r']]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (er) {} held[k] = 1; apply(); b.classList.add('on'); });
+    const off = () => { held[k] = 0; apply(); b.classList.remove('on'); };
+    b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
   for (const [id, k] of [['pkGas', 'gas'], ['pkBrake', 'brake']]) {
     const b = $(id);
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (J) J.ctl[k] = 1; b.classList.add('on'); });
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (er) {} if (J) J.ctl[k] = 1; b.classList.add('on'); });
     const off = () => { if (J) J.ctl[k] = 0; b.classList.remove('on'); };
     b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
   }
