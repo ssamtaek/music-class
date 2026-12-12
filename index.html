@@ -9986,17 +9986,56 @@ function ntDraw(T) {
    택상쌤은 관리자 화면(전체 보기·학생 시점, 바로 출발).
    ===================================================================== */
 const PK_CARS = {
-  ev:  { name: '전기차', icon: '⚡', acc: 11, top: 24, brk: 18, steer: 1.0, mass: 1.0, desc: '출발이 번개처럼 빨라요 · 최고 속도는 조금 낮아요' },
-  hy:  { name: '하이브리드', icon: '🌿', acc: 9, top: 25, brk: 17, steer: 1.18, mass: .9, desc: '핸들이 가볍고 잘 돌아요 · 가벼워서 잘 밀려요' },
+  ev:  { name: '전기차', icon: '⚡', acc: 11, top: 26, brk: 18, steer: 1.0, mass: 1.0, desc: '출발이 번개처럼 빨라요 · 최고 속도는 조금 낮아요' },
+  hy:  { name: '하이브리드', icon: '🌿', acc: 9, top: 26.5, brk: 17, steer: 1.18, mass: .9, desc: '핸들이 가볍고 잘 돌아요 · 가벼워서 잘 밀려요' },
   gas: { name: '휘발유차', icon: '⛽', acc: 8, top: 28, brk: 16, steer: 1.0, mass: 1.05, desc: '최고 속도가 가장 빨라요' },
-  di:  { name: '디젤차', icon: '🛢️', acc: 7.5, top: 25.5, brk: 15, steer: .9, mass: 1.6, desc: '무거워서 부딪혀도 안 밀려요 · 핸들이 무거워요' },
+  di:  { name: '디젤차', icon: '🛢️', acc: 7.5, top: 27, brk: 15, steer: .9, mass: 1.6, desc: '무거워서 부딪혀도 안 밀려요 · 핸들이 무거워요' },
 };
 const PK_KEYS = ['ev', 'hy', 'gas', 'di'];
-const PK = { LS: 100, RC: 34, W: 14, LINE: 80, LAPS: 2, PAD: 8, LANE: 2, SHOW: 130, PICK: 60000, COUNT: 4500, RACE: 180000, AFTER: 30000, DONE: 25000, CL: 1.15, CR: .98 };
+const PK = { LS: 370, RC: 80, W: 21, LINE: 280, LAPS: 2, PAD: 9, LANE: 2, PICK: 60000, COUNT: 4500, RACE: 300000, AFTER: 40000, DONE: 25000, CL: 1.15, CR: .98 };
 PK.L = 2*PK.LS + 2*Math.PI*PK.RC;
-PK.ZONES = [PK.LS + Math.PI*PK.RC/2, PK.LS + Math.PI*PK.RC + 40, 12];               // right curve · back straight · front straight
+PK.ZONES = [PK.LS + Math.PI*PK.RC/2, PK.LS + Math.PI*PK.RC + PK.LS/2, 2*PK.LS + Math.PI*PK.RC*1.5, 60];   // right curve · back straight · left curve · front straight
 PK.ZP = PK.ZONES.map(s => ((s - PK.LINE) % PK.L + PK.L) % PK.L).sort((a, b) => a - b);  // where they sit, measured from the start line
 PK.NQ = PK.ZP.length*PK.LAPS;
+// 초등학생 수준의 짧은 음악 OX (운전하면서도 바로 읽히도록)
+const PK_Q = [
+  ['피아노는 건반을 눌러 소리를 낸다.', 'O', '건반을 누르면 소리가 나요.'],
+  ['리코더는 입으로 불어서 소리를 낸다.', 'O', '구멍을 막고 입으로 불어요.'],
+  ['북은 두드려서 소리를 내는 악기이다.', 'O', '채나 손으로 두드려요.'],
+  ['바이올린은 줄이 있는 악기이다.', 'O', '줄을 활로 그어서 연주해요.'],
+  ['트라이앵글은 세모 모양이다.', 'O', '트라이앵글 = 세모!'],
+  ['쉼표는 소리를 쉬라는 표시이다.', 'O', '쉼표만큼 소리를 내지 않아요.'],
+  ['장구는 우리나라 전통 악기이다.', 'O', '장구는 국악기예요.'],
+  ['가야금은 줄을 뜯어서 소리를 낸다.', 'O', '손가락으로 줄을 뜯어요.'],
+  ['실로폰은 채로 두드려 연주한다.', 'O', '나무 건반을 채로 두드려요.'],
+  ['오케스트라를 이끄는 사람은 지휘자이다.', 'O', '지휘자가 박자와 셈여림을 알려 줘요.'],
+  ['큰북은 작은북보다 낮은 소리가 난다.', 'O', '클수록 소리가 낮아요.'],
+  ['캐스터네츠는 손으로 쳐서 소리를 낸다.', 'O', '손바닥으로 딱딱 쳐요.'],
+  ['애국가는 우리나라의 국가이다.', 'O', '애국가 = 우리나라 국가.'],
+  ['악보 맨 앞에 높은음자리표를 그린다.', 'O', '높은음자리표는 악보 맨 앞에 있어요.'],
+  ['4분음표는 보통 한 박이다.', 'O', '4분음표 = 1박.'],
+  ['도 다음 음은 레이다.', 'O', '도-레-미-파-솔-라-시-도.'],
+  ['탬버린은 흔들거나 두드려 연주한다.', 'O', '흔들어도, 두드려도 돼요.'],
+  ['하모니카는 입으로 불어서 연주한다.', 'O', '불고 들이마시며 소리를 내요.'],
+  ['기타는 입으로 불어서 연주한다.', 'X', '기타는 줄을 튕겨서 연주해요.'],
+  ['리코더는 줄을 튕겨서 소리를 낸다.', 'X', '리코더는 입으로 불어요.'],
+  ['피아노 건반은 빨간색과 파란색이다.', 'X', '흰 건반과 검은 건반이에요.'],
+  ['트럼펫은 줄이 있는 악기이다.', 'X', '트럼펫은 입으로 부는 악기예요.'],
+  ['도 다음 음은 미이다.', 'X', '도 다음은 레예요.'],
+  ['탬버린은 우리나라 전통 악기이다.', 'X', '탬버린은 서양 악기예요.'],
+  ['꽹과리는 서양 악기이다.', 'X', '꽹과리는 우리나라 전통 악기예요.'],
+  ['쉼표가 나오면 더 크게 노래한다.', 'X', '쉼표에서는 쉬어요.'],
+  ['f(포르테)는 작게 부르라는 뜻이다.', 'X', 'f는 세게, p(피아노)가 여리게예요.'],
+  ['실로폰은 입으로 부는 악기이다.', 'X', '실로폰은 채로 두드려요.'],
+  ['하모니카는 두드려서 연주한다.', 'X', '하모니카는 입으로 불어요.'],
+  ['바이올린은 건반 악기이다.', 'X', '바이올린은 줄(현) 악기예요.'],
+  ['트라이앵글은 동그라미 모양이다.', 'X', '트라이앵글은 세모 모양이에요.'],
+  ['큰북은 작은북보다 높은 소리가 난다.', 'X', '큰북이 더 낮은 소리가 나요.'],
+  ['장구에는 피아노처럼 건반이 있다.', 'X', '장구는 채와 손으로 쳐요.'],
+  ['한 박자보다 4분음표가 훨씬 길다.', 'X', '4분음표는 보통 한 박이에요.'],
+  ['악보는 오른쪽에서 왼쪽으로 읽는다.', 'X', '악보는 왼쪽에서 오른쪽으로 읽어요.'],
+  ['지휘자는 노래만 부르는 사람이다.', 'X', '지휘자는 연주 전체를 이끌어요.'],
+];
 const PK_BOTS = [['씽씽이', '#ff8a5b'], ['부릉이', '#5b8cff'], ['빵빵이', '#8b6cf0'], ['쌩쌩이', '#2ec4b6'], ['붕붕이', '#ffd23f'], ['드르륵', '#ff6b8a'], ['따릉이', '#7fd36b']];
 
 /* ---------- the oval: s = distance along the centre line, d = sideways (+ = outside wall, − = infield) ---------- */
@@ -10017,8 +10056,8 @@ function pkTrackInfo(x, z) {
 const pkWrap = (v) => { const L = PK.L; return ((v + L/2) % L + L) % L - L/2; };
 const pkFwd = (a) => ({ x: Math.sin(a), z: Math.cos(a) });      // heading a: forward = (sin a, cos a)
 function pkGridPos(nk) {
-  const order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), row = Math.floor(i/4), col = i % 4;
-  const s = PK.LINE - 5 - row*6 - (col % 2)*2, p = pkTrackPos(s, [-4.8, -1.6, 1.6, 4.8][col]);
+  const order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), row = Math.floor(i/6), col = i % 6;
+  const s = PK.LINE - 5 - row*6.5 - (col % 2)*2, p = pkTrackPos(s, (col - 2.5)*3.4);
   return { x: p.x, z: p.z, a: p.a, s };
 }
 
@@ -10035,7 +10074,7 @@ function startPark(opt) {
     meshes: new Map(), ctl: { steer: 0, gas: 0, brake: 0 }, keys: new Set(), sfxKey: '', lastSendP: 0, cam: null, ans: {}, fxText: null
   };
   if (J.specAll) { J.spec = true; specIdx = -1; }
-  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, ans: {}, dec: {}, lane: (Math.random() - .5)*6, skill: .86 + Math.random()*.14 }); });
+  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, ans: {}, dec: {}, lane: (Math.random() - .5)*10, skill: .86 + Math.random()*.14 }); });
   J.N = Object.keys(players).length;
   if (!J.g) { const t0 = bNow(); J.g = { ph: 'pick', at: t0, until: t0 + PK.PICK, pick: {}, fin: {} }; }
   if (!online) { const g = J.g; g.pick = g.pick || {}; for (const b of J.bots) g.pick[b.nk] = { c: PK_KEYS[Math.floor(Math.random()*4)], r: 1 }; }
@@ -10072,8 +10111,8 @@ function pkBuild(THREE) {
   const cv = $('pkCanvas'), { W, LS, RC, L } = PK;
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: innerWidth < 1400 });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe3ff'); scene.fog = new THREE.Fog('#bfe3ff', 120, 330);
-  const cam = new THREE.PerspectiveCamera(62, 1, .1, 700);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe3ff'); scene.fog = new THREE.Fog('#bfe3ff', 160, 420);
+  const cam = new THREE.PerspectiveCamera(62, 1, .1, 2600);
   scene.add(new THREE.HemisphereLight('#ffffff', '#8fb36a', 1.1)); const sun = new THREE.DirectionalLight('#ffffff', 1.4); sun.position.set(30, 60, 20); scene.add(sun);
   const M = (c, r = .8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
   const box = (w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; scene.add(o); return o; };
@@ -10087,12 +10126,15 @@ function pkBuild(THREE) {
   const DS = (c) => { const m = M(c); m.side = THREE.DoubleSide; return m; };
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), M('#9fd27a')); grass.rotation.x = -Math.PI/2; grass.position.y = -.03; scene.add(grass);
   const infield = new THREE.Mesh(new THREE.PlaneGeometry(LS, 2*(RC - W/2 - .6)), M('#8cc866')); infield.rotation.x = -Math.PI/2; infield.position.y = -.02; scene.add(infield);
-  strip(0, L, -W/2 - .6, W/2 + .6, 0, 0, DS('#62666e'), 280);                                    // asphalt
-  strip(0, L, -W/2 - .6, -W/2 - .2, .01, .01, DS('#f4f4f0'), 280); strip(0, L, W/2 + .2, W/2 + .6, .01, .01, DS('#f4f4f0'), 280);
-  for (let s = 0; s < L; s += 9) strip(s, s + 4.5, -.12, .12, .012, .012, DS('#f6e27a'), 2);       // dashed centre line
-  strip(0, L, W/2 + .7, W/2 + .7, 0, 1.3, DS('#e9e4da'), 280); strip(0, L, W/2 + .7, W/2 + .7, 1.3, 1.7, DS('#e8463c'), 280);   // outer wall
-  strip(0, L, -W/2 - .7, -W/2 - .7, 0, .6, DS('#e9e4da'), 280);                                  // infield kerb
-  for (let s = 0; s < L; s += 4) strip(s, s + 2, -W/2 - .7, -W/2 - .7, .6, .62, DS('#e8463c'), 1);
+  strip(0, L, -W/2 - .6, W/2 + .6, 0, 0, DS('#62666e'), 700);                                    // asphalt
+  strip(0, L, -W/2 - .6, -W/2 - .2, .01, .01, DS('#f4f4f0'), 700); strip(0, L, W/2 + .2, W/2 + .6, .01, .01, DS('#f4f4f0'), 700);
+  const dashes = (period, on, d0, d1, y, mat) => { const pos = [], idx = []; for (let s = 0, k = 0; s < L; s += period, k += 4) { for (const [ss, dd] of [[s, d0], [s, d1], [s + on, d0], [s + on, d1]]) { const p = pkTrackPos(ss, dd); pos.push(p.x, y, p.z); } idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat); scene.add(m); return m; };
+  dashes(9, 4.5, -.12, .12, .012, DS('#f6e27a'));                                                     // dashed centre line
+  for (const d of [-W/4 - 1, W/4 + 1]) dashes(12, 5, d - .1, d + .1, .012, DS('#f4f4f0'));              // lane lines
+  strip(0, L, W/2 + .7, W/2 + .7, 0, 1.3, DS('#e9e4da'), 700); strip(0, L, W/2 + .7, W/2 + .7, 1.3, 1.7, DS('#e8463c'), 700);   // outer wall
+  strip(0, L, -W/2 - .7, -W/2 - .7, 0, .6, DS('#e9e4da'), 700);                                  // infield kerb
+  { const pos = [], idx = []; for (let s = 0, k = 0; s < L; s += 4, k += 4) { for (const ss of [s, s + 2]) { const p = pkTrackPos(ss, -W/2 - .7); pos.push(p.x, .6, p.z, p.x, .66, p.z); } idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); scene.add(new THREE.Mesh(geo, DS('#e8463c'))); }
   // start / finish line: a chequered band and a gantry
   { const c = document.createElement('canvas'); c.width = 256; c.height = 32; const g = c.getContext('2d'); for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#111' : '#fff'; g.fillRect(i*16, j*16, 16, 16); }
     const t = new THREE.CanvasTexture(c); const m = new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide }); const pl = new THREE.Mesh(new THREE.PlaneGeometry(W + 1.2, 1.6), m);
@@ -10113,17 +10155,17 @@ function pkBuild(THREE) {
   }
   // grandstands along the front straight, full of tiny fans
   const standM = M('#c9ced6'), sz = RC + W/2 + 4;
-  for (let i = 0; i < 6; i++) box(LS*.9, .9, 2.2, standM, 0, .45 + i*.9, sz + 1.1 + i*2.2);
-  { const n = 600, geo = new THREE.BoxGeometry(.6, .8, .6), mat = new THREE.MeshStandardMaterial({ roughness: .8 }), im = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(), col = new THREE.Color();
+  for (let i = 0; i < 6; i++) box(200, .9, 2.2, standM, 0, .45 + i*.9, sz + 1.1 + i*2.2);
+  { const n = 1500, geo = new THREE.BoxGeometry(.6, .8, .6), mat = new THREE.MeshStandardMaterial({ roughness: .8 }), im = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(), col = new THREE.Color();
     const cols = ['#ff8a5b', '#5b8cff', '#8b6cf0', '#2ec4b6', '#ffd23f', '#ff6b8a', '#7fd36b', '#ffffff'];
-    for (let i = 0; i < n; i++) { const row = i % 6; o.position.set((Math.random() - .5)*LS*.86, 1.3 + row*.9, sz + 1.1 + row*2.2 + (Math.random() - .5)*.8); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(cols[i % cols.length])); }
+    for (let i = 0; i < n; i++) { const row = i % 6; o.position.set((Math.random() - .5)*194, 1.3 + row*.9, sz + 1.1 + row*2.2 + (Math.random() - .5)*.8); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(cols[i % cols.length])); }
     scene.add(im); J.fans = im; }
   { const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#2b2d34'; g.fillRect(0, 0, 1024, 128); g.fillStyle = '#ffd23f'; g.font = '76px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏁 뽈뽈 음악 레이싱 🏁', 512, 68);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const pl = new THREE.Mesh(new THREE.PlaneGeometry(40, 5), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); pl.position.set(0, 8.6, sz + 14.5); pl.rotation.y = Math.PI; scene.add(pl); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const pl = new THREE.Mesh(new THREE.PlaneGeometry(56, 7), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); pl.position.set(0, 9.6, sz + 14.5); pl.rotation.y = Math.PI; scene.add(pl); }
   // trees around the outside
   const trunkM = M('#8a5a3c'), leafM = M('#5fb24a', .9);
-  for (let i = 0; i < 70; i++) { const s = i/70*L; if (s > 8 && s < LS - 8) continue; const p = pkTrackPos(s, W/2 + 9 + (i % 3)*4); box(.5, 2, .5, trunkM, p.x, 1, p.z); const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2, 0), leafM); lf.position.set(p.x, 3.2, p.z); scene.add(lf); }
-  for (let i = 0; i < 10; i++) { const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 0), leafM); lf.position.set(-LS/2 + 8 + i*(LS - 16)/9, 2.2, (i % 2 ? 1 : -1)*8); scene.add(lf); box(.5, 1.4, .5, trunkM, lf.position.x, .7, lf.position.z); }
+  for (let i = 0; i < 220; i++) { const s = i/220*L; if (s > LS/2 - 105 && s < LS/2 + 105) continue; const p = pkTrackPos(s, W/2 + 9 + (i % 3)*4); box(.5, 2, .5, trunkM, p.x, 1, p.z); const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2, 0), leafM); lf.position.set(p.x, 3.2, p.z); scene.add(lf); }
+  for (let i = 0; i < 40; i++) { const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 0), leafM); lf.position.set(-LS/2 + 10 + (i % 20)*(LS - 20)/19, 2.4, (i < 20 ? 1 : -1)*(12 + (i % 3)*14)); scene.add(lf); box(.5, 1.4, .5, trunkM, lf.position.x, .7, lf.position.z); }
   J.T3 = { THREE, renderer, scene, cam, M };
 }
 function pkGantry(THREE, scene, s, text, bg, M) {
@@ -10167,7 +10209,7 @@ function pkCarMesh(type, color, name) {
   const wz = type === 'hy' ? 1.25 : 1.4;
   for (const [x, z] of [[-.95, -wz], [.95, -wz], [-.95, wz], [.95, wz]]) wheels.push(add(wheelGeo, dark, x, .38, z));
   const tag = pkText(THREE, (PK_CARS[type] || PK_CARS.gas).icon + ' ' + name, '#2b2320', 'rgba(255,255,255,.92)', 320, 64, 34); tag.position.y = 2.7; tag.scale.set(2.5, .5, 1); g.userData.tag = tag; g.add(tag);
-  g.userData = { wheels, type };
+  g.userData = { wheels, type, tag: g.userData.tag };
   return g;
 }
 
@@ -10205,8 +10247,8 @@ function pkProg(nk) {          // how far each car has gone (authority's best kn
   return { p: -999, k: 0 };
 }
 function pkPickQs() {
-  const idx = OX_Q.map((_, i) => i).sort(() => Math.random() - .5);
-  const o = idx.filter(i => OX_Q[i][1] === 'O'), x = idx.filter(i => OX_Q[i][1] === 'X'), qs = [];
+  const idx = PK_Q.map((_, i) => i).sort(() => Math.random() - .5);
+  const o = idx.filter(i => PK_Q[i][1] === 'O'), x = idx.filter(i => PK_Q[i][1] === 'X'), qs = [];
   for (let i = 0; i < PK.NQ; i++) qs.push((i % 2 ? x : o).shift() ?? idx[i]);
   return qs.sort(() => Math.random() - .5);
 }
@@ -10293,7 +10335,7 @@ function pkQuiz(c, ans, isMe, nk) {
     if (c.prog > zp + PK.PAD) { ans[k] = '-'; continue; }                       // drove past without stepping on a pad
     if (c.prog < zp) break;
     const d = pkTrackInfo(c.x, c.z).d; if (Math.abs(d) < PK.LANE) break;        // still in the middle lane
-    const pick = d < 0 ? 'O' : 'X', q = OX_Q[qs[k]], right = q && q[1] === pick; ans[k] = pick;
+    const pick = d < 0 ? 'O' : 'X', q = PK_Q[qs[k]], right = q && q[1] === pick; ans[k] = pick;
     if (right) { c.ok = (c.ok || 0) + 1; c.fx = { k: 'b', until: performance.now() + 2600 }; c.v = Math.max(c.v, 0) + 7; }
     else { c.fx = { k: 's', until: performance.now() + 1800 }; c.v *= .45; }
     if (isMe) pkFlash(right, q);
@@ -10303,7 +10345,7 @@ function pkQuiz(c, ans, isMe, nk) {
 }
 function pkNextQ(c, ans) {      // the question this car meets next, and how far away its pads are
   const qs = (J.g && J.g.qs) || [];
-  for (let k = 0; k < PK.NQ; k++) { if (ans[k] != null) continue; const zp = Math.floor(k/PK.ZP.length)*PK.L + PK.ZP[k % PK.ZP.length]; return { k, q: OX_Q[qs[k]], dist: zp - c.prog }; }
+  for (let k = 0; k < PK.NQ; k++) { if (ans[k] != null) continue; const zp = Math.floor(k/PK.ZP.length)*PK.L + PK.ZP[k % PK.ZP.length]; return { k, q: PK_Q[qs[k]], dist: zp - c.prog }; }
   return null;
 }
 function pkFlash(right, q) {
@@ -10318,8 +10360,8 @@ function pkBotDrive(b, c, dt) {
   let lane = b.lane;
   if (nq && nq.dist < 70 && nq.q) {
     if (b.dec[nq.k] == null) { const r = Math.random(); b.dec[nq.k] = r < .6 ? nq.q[1] : r < .8 ? (nq.q[1] === 'O' ? 'X' : 'O') : '-'; }
-    lane = b.dec[nq.k] === 'O' ? -4.6 : b.dec[nq.k] === 'X' ? 4.6 : 0;
-  } else if (Math.random() < dt*.3) b.lane = Math.max(-5, Math.min(5, b.lane + (Math.random() - .5)*4));
+    lane = b.dec[nq.k] === 'O' ? -6 : b.dec[nq.k] === 'X' ? 6 : 0;
+  } else if (Math.random() < dt*.3) b.lane = Math.max(-8, Math.min(8, b.lane + (Math.random() - .5)*5));
   const look = 8 + Math.abs(c.v)*.45, tp = pkTrackPos(ti.s + look, lane), C = PK_CARS[c.type] || PK_CARS.gas;
   b.pt = (b.pt || 0) + dt;
   if (b.pt > 1) { const mv = b.px == null ? 9 : Math.hypot(c.x - b.px, c.z - b.pz); b.px = c.x; b.pz = c.z; b.pt = 0; if (mv < .5 && !(b.rev > 0)) b.rev = .8; }
@@ -10395,7 +10437,7 @@ function pkRender(dt) {
   const fxOf = (c) => c && c.fx && c.fx.until > performance.now() ? c.fx.k : '';
   const c = J.car;
   if (c) { place('me', c.type, J.players[J.me].c, J.players[J.me].n, c.x, c.z, c.a, c.v, fxOf(c)); const mm = J.meshes.get('me'); if (mm && mm.userData.tag) mm.userData.tag.visible = g.ph !== 'race'; }
-  for (const b of J.bots) if (b.car) place(b.nk, b.car.type, J.players[b.nk].c, J.players[b.nk].n, b.car.x, b.car.z, b.car.a, b.car.v, fxOf(b.car));
+  for (const b of J.bots) if (b.car) place(b.nk, b.car.type, J.players[b.nk].c, J.players[b.nk].n, b.car.x, b.car.z, b.car.a, b.car.v, '');      // only you see your own boost glow
   for (const [id, r] of J.remotes) {
     if (r.h) continue; const nk = nameKey(rName(r)); if (!J.players[nk]) continue;
     if (g.ph === 'pick' || g.ph === 'count') { const p = pkGridPos(nk); place(id, ((g.pick || {})[nk] || {}).c || 'gas', r.c, rName(r), p.x, p.z, p.a, 0, ''); continue; }
@@ -10412,13 +10454,13 @@ function pkRender(dt) {
   if (g.ph === 'done') far = true;
   if (!J.cam) J.cam = { x: 0, y: 80, z: 60, lx: 0, ly: 0, lz: 0, fov: 62 };
   const C = J.cam; let px, py, pz, lx, ly, lz;
-  if (far) { const asp = innerWidth/Math.max(1, innerHeight), span = Math.max(2*(PK.RC + PK.W), (PK.LS + 2*(PK.RC + PK.W))/Math.max(.6, asp)); px = 0; py = span*1.05; pz = span*.55; lx = 0; ly = 0; lz = 4; }
+  if (far) { const asp = innerWidth/Math.max(1, innerHeight), span = Math.max(2*(PK.RC + PK.W), (PK.LS + 2*(PK.RC + PK.W))/Math.max(.6, asp)); px = 0; py = span*1.05; pz = span*.55; lx = 0; ly = 0; lz = span*.06; }
   else { const f = pkFwd(ta), back = 8 + Math.min(4, Math.abs(tv)*.12); px = tx - f.x*back; pz = tz - f.z*back; py = 3.8 + Math.min(1.5, Math.abs(tv)*.04); lx = tx + f.x*6; ly = 1; lz = tz + f.z*6; }
   const k = Math.min(1, dt*(far ? 2.5 : 6));
   C.x += (px - C.x)*k; C.y += (py - C.y)*k; C.z += (pz - C.z)*k; C.lx += (lx - C.lx)*k; C.ly += (ly - C.ly)*k; C.lz += (lz - C.lz)*k;
   const asp = innerWidth/Math.max(1, innerHeight), fov = (far ? 55 : 62 + Math.min(14, Math.max(0, tv - 18)*.9)) + Math.max(0, 1 - asp)*28; C.fov += (fov - C.fov)*Math.min(1, dt*3);
   if (Math.abs(cam.fov - C.fov) > .05) { cam.fov = C.fov; cam.updateProjectionMatrix(); }
-  cam.position.set(C.x, C.y, C.z); cam.lookAt(C.lx, C.ly, C.lz);
+  cam.position.set(C.x, C.y, C.z); cam.lookAt(C.lx, C.ly, C.lz); T3.scene.fog.far = far ? 3000 : 420; T3.scene.fog.near = far ? 2000 : 160;
   for (const [key, m] of J.meshes) if (m.userData.tag && key !== 'me') m.userData.tag.visible = far || Math.hypot(m.position.x - C.x, m.position.z - C.z) > 10;
   renderer.render(scene, cam);
 }
@@ -10438,7 +10480,9 @@ function pkSounds() {
   // engine hum: pitch follows speed
   if (J.car && g.ph === 'race' && !(g.fin || {})[J.me]) {
     if (!J.eng) { try { const o = a.createOscillator(), gn = a.createGain(); o.type = 'sawtooth'; gn.gain.value = 0; o.connect(gn); gn.connect(master || a.destination); o.start(); J.eng = { o, gn }; } catch (e) { J.eng = { off: 1 }; } }
-    if (J.eng.o) { const v = Math.abs(J.car.v); J.eng.o.frequency.setTargetAtTime(48 + v*4.2, a.currentTime, .08); J.eng.gn.gain.setTargetAtTime(.025 + Math.min(.03, v*.0012), a.currentTime, .1); }
+    if (J.eng.o) { const v = Math.abs(J.car.v), ev = J.car.type === 'ev', hy = J.car.type === 'hy' && v < 9;          // 전기차·저속 하이브리드: 엔진 대신 조용한 모터 소리
+      const ty = ev || hy ? 'sine' : 'sawtooth'; if (J.eng.o.type !== ty) J.eng.o.type = ty;
+      J.eng.o.frequency.setTargetAtTime(ev || hy ? 180 + v*22 : 48 + v*4.2, a.currentTime, .08); J.eng.gn.gain.setTargetAtTime(ev || hy ? (v > .5 ? .008 + Math.min(.01, v*.0004) : 0) : .025 + Math.min(.03, v*.0012), a.currentTime, .1); }
   } else if (J.eng && J.eng.gn) J.eng.gn.gain.setTargetAtTime(0, a.currentTime, .1);
 }
 function pkStopEngine() { if (J && J.eng && J.eng.o) { try { J.eng.o.stop(); } catch (e) {} J.eng = null; } }
