@@ -441,6 +441,48 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   #nameErr{color:#e05555;font-size:13px;min-height:16px;margin-top:4px}
   #ntCard{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:min(640px,calc(100vw - 16px));background:rgba(255,252,244,.97);border:4px solid #8b6cf0;border-radius:18px;padding:6px 14px 8px;text-align:center;z-index:3;box-shadow:0 6px 0 rgba(60,30,120,.2)}
   #ntCard.hide,#ntKeys.hide{display:none}
+
+  #mg.park #mg2d{display:none}
+  #pkCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none}
+  #pkCanvas.hide,#pkCard.hide,#pkCtl.hide{display:none}
+  #pkCard{position:absolute;left:50%;top:54px;transform:translateX(-50%);width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 70px);overflow:auto;background:rgba(255,252,244,.96);border:4px solid #3aa0ff;border-radius:18px;padding:8px 12px 10px;text-align:center;z-index:3;box-shadow:0 6px 0 rgba(20,60,120,.2)}
+  #pkCard:empty{display:none}
+  .pkT{font-size:20px;font-weight:700;color:#2b2320;margin:2px 0 6px}
+  .pkS{font-size:13px;color:#6b5e55;margin-top:6px}
+  .pkRow{display:flex;justify-content:center;gap:18px;font-size:18px;font-weight:700}
+  .pkCars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:640px){.pkCars{grid-template-columns:repeat(2,1fr)}}
+  .pkCar{background:#fff;border:3px solid #e5ddd2;border-radius:14px;padding:6px 6px 8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#2b2320}
+  .pkCar.on{border-color:#3aa0ff;background:#eaf5ff;box-shadow:0 0 0 3px rgba(58,160,255,.25)}
+  .pkCar .pkIc{font-size:30px;line-height:1.1} .pkCar b{font-size:16px} .pkCar small{font-size:11px;color:#7a6d63;min-height:28px;line-height:1.25}
+  .pkSt{display:block;position:relative;width:100%;height:13px;background:#eee6dc;border-radius:7px;margin-top:3px;overflow:hidden;font-style:normal}
+  .pkSt em{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7fd36b,#3aa0ff);border-radius:7px}
+  .pkSt u{position:absolute;left:6px;top:0;text-decoration:none;font-size:10px;line-height:13px;color:#2b2320;text-shadow:0 0 3px #fff,0 0 2px #fff}
+  .pkReady,.pkBtns button{margin-top:8px;font:inherit;font-size:19px;font-weight:700;padding:8px 26px;border-radius:999px;border:3px solid #2b7a2b;background:#7fd36b;color:#fff;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .pkReady.on{background:#fff;color:#2b7a2b;text-shadow:none}
+  .pkBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap} .pkBtns button{font-size:14px;padding:6px 14px;border-color:#3a6fd8;background:#5b8cff}
+  .pkWho{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px} .pkWho span{background:#f1ebe2;border-radius:999px;padding:2px 9px;font-size:13px} .pkWho span.r{background:#d7f5cf}
+  .pkLights{display:flex;gap:10px;justify-content:center;background:#2b2d34;border-radius:14px;padding:8px 14px;width:max-content;margin:0 auto 6px}
+  .pkLights i{width:30px;height:30px;border-radius:50%;background:#4a1d1d} .pkLights i.on{background:#ff3b3b;box-shadow:0 0 14px #ff3b3b}
+  .pkSeat{margin:4px auto;overflow-x:auto} .pkSeat table{border-collapse:separate;border-spacing:4px;margin:0 auto}
+  .pkSeat td{min-width:62px;height:40px;background:#fff;border:2px solid #d9cfc3;border-radius:8px;font-size:14px;font-weight:700;padding:2px 4px;line-height:1.1}
+  .pkSeat td small{display:block;font-size:10px;font-weight:400;color:#8a7d72} .pkSeat td.me{background:#fff3c4;border-color:#f0b400}
+  .pkSeat td.gap{min-width:12px;background:none;border:0} .pkSeat td.x{background:#eee;border-style:dashed}
+  .pkBoard{background:#2f5d46;color:#fff;border:4px solid #c8a46a;border-radius:6px;width:min(320px,70%);margin:2px auto 4px;font-size:16px;padding:3px}
+  .pkDesk{background:#b98a5a;color:#fff;border-radius:6px;width:80px;margin:0 auto 4px;font-size:12px;padding:2px}
+  #pkCtl{position:absolute;inset:auto 0 0 0;height:0;z-index:4;pointer-events:none}
+  .pkWheel{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;width:min(34vw,170px);height:min(34vw,170px);pointer-events:auto;touch-action:none;cursor:grab}
+  .pkWh{width:100%;height:100%;border-radius:50%;border:clamp(12px,3.4vw,18px) solid #2b2d34;box-sizing:border-box;position:relative;background:radial-gradient(circle,rgba(0,0,0,0) 54%,rgba(255,255,255,.08) 55%);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .pkWh i{position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);background:#3b3e47;border-radius:50%;border:3px solid #555}
+  .pkWh i::before{content:'';position:absolute;left:-120%;right:-120%;top:40%;height:20%;background:#2b2d34;z-index:-1}
+  .pkWh b{position:absolute;left:50%;top:-6%;width:10%;height:12%;transform:translateX(-50%);background:#ff5b5b;border-radius:3px}
+  .pkPedals{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:14px;display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
+  .pkPedals button{font:inherit;font-weight:700;color:#fff;border:0;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 rgba(0,0,0,.35);cursor:pointer}
+  .pkBrake{width:min(20vw,96px);height:min(18vw,86px);background:#d94848;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center} .pkBrake small{font-size:10px;opacity:.9}
+  .pkGas{width:min(16vw,76px);height:min(30vw,140px);background:#3a9a4a;font-size:17px}
+  .pkPedals button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
+  .pkGear{position:absolute;right:0;bottom:calc(min(30vw,140px) + 12px);width:40px;height:40px;border-radius:50%;background:#2b2d34;color:#7fe07f;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center} .pkGear.rev{color:#ff6b6b}
+  .pkSpd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(43,45,52,.85);color:#fff;border-radius:14px;padding:3px 14px;text-align:center;pointer-events:none} .pkSpd b{font-size:26px;display:block;line-height:1.05} .pkSpd small{font-size:10px}
   #ntCard .ntRd{display:inline-block;background:#2b1f3c;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px}
   #ntCard .ntT{font-size:24px;margin-top:2px} #ntCard .ntS{font-size:15px;margin-top:2px;word-break:keep-all;line-height:1.45} #ntCard .ntS2{font-size:13px;color:#7a6a8a;margin-top:4px}
   #ntCard .ntName{font-size:54px;line-height:1.1;color:#e0245e;animation:bellPop .35s cubic-bezier(.2,1.6,.4,1)} #ntCard .ntName small{font-size:18px;color:#a05070;margin-left:6px}
@@ -4221,6 +4263,7 @@ const MG_GAMES = {
   7: { key: 'chase', name: '술래잡기', icon: '🔑', title: '🔑 술래잡기 · 열쇠로 학교를 탈출하라!', info: '열쇠 2개 이상으로 문을 열고 탈출!<br>도망자는 하트 2개 (두 번 맞으면 탈락)' },
   6: { key: 'mingle', name: '둥글게 둥글게', icon: '🎠', title: '🎠 둥글게 둥글게 · 숫자만큼 모여서 방으로!', info: '음악이 멈추면 숫자만큼<br>모여서 방에 들어가요' },
   5: { key: 'bell', name: '도전 음악벨', icon: '🔔', title: '🔔 도전! 음악벨 · 12문제 골든벨!', info: '5지선다 음악 문제 12개!<br>10번부터는 한 명 남을 때까지' },
+  9: { key: 'park', name: '주차 자리 뽑기', icon: '🅿️', title: '🅿️ 주차 자리 뽑기 · 먼저 주차한 칸이 내 자리!', info: '차를 고르고 레디!<br>빈 칸에 먼저 주차하면 오늘 내 자리' },
   8: { key: 'note', name: '음표 피하기', icon: '🎹', title: '🎹 음표 피하기 · 건반으로 순간이동!', info: '계이름 자리로 건반을 눌러 이동!<br>3초 → 0.5초까지 살아남아요' },
   3: { key: 'hole', name: '뽈뽈 먹방', icon: '😮', title: '😮 뽈뽈 먹방 · 음악실을 통째로 삼켜요!', info: '먹을수록 입이 커져요!<br>1분 안에 음악실을 통째로!' }
 };
@@ -4567,6 +4610,7 @@ function pcStartGame() {
       st.g = { ph: 'intro', k: 0, at: st.startAt, until: st.startAt + BELL_PH.intro };
     }
     if (g === 6) st.g = { ph: 'intro', rd: 0, at: st.startAt, until: st.startAt + MM_PH.intro };
+    if (g === 9) st.g = { ph: 'pick', at: st.startAt, until: st.startAt + PK.PICK, pick: {}, spots: {} };
     if (g === 8) st.g = { ph: 'intro', k: -1, at: st.startAt, until: st.startAt + NT_PH.intro, out: {} };
     if (g === 7) {          // half taggers, half runners (an odd one out runs)
       const ks = Object.keys(roster).filter(k => !roster[k].h);
@@ -4692,7 +4736,7 @@ const JR = .3, JH = 1.0, JEYE = .82, JG = 22, JV = 8.6, JSPD = 4.6;
 const KICK_CD = 5, KICK_FREEZE = .7, KICK_R = 1.9;
 let J = null;                        // current game
 let JT = null;                       // three.js stuff (built once)
-function startGame(opt) { if (mgGame === 8) startNote(opt); else if (mgGame === 7) startChase(opt); else if (mgGame === 6) startMingle(opt); else if (mgGame === 5) startBell(opt); else if (mgGame === 2) startOX(opt); else if (mgGame === 3) startHole(opt); else if (mgGame === 4) startRhythm(opt); else startJump(opt); }
+function startGame(opt) { if (mgGame === 9) startPark(opt); else if (mgGame === 8) startNote(opt); else if (mgGame === 7) startChase(opt); else if (mgGame === 6) startMingle(opt); else if (mgGame === 5) startBell(opt); else if (mgGame === 2) startOX(opt); else if (mgGame === 3) startHole(opt); else if (mgGame === 4) startRhythm(opt); else startJump(opt); }
 function joinNext() { audio(); if (mgMode === 'off') { if (mgGame === 4) rhOfflineStart(); else startGame({ online: false }); } else openMgLobby(); }
 // 점프맵 view: 광각 (default) · 기본 · 3인칭 — button 🔭 or the V key, remembered on this device
 const J_VIEWS = [{ id: 'wide', name: '광각', fov: 100 }, { id: 'fp', name: '기본', fov: 72 }, { id: 'tp', name: '3인칭', fov: 80 }];
@@ -4752,7 +4796,7 @@ function exitJump(toMain = true) { if (typeof rhRecStop === 'function') rhRecSto
   const j = J; J = null; mgOn = false; document.body.classList.remove('mgOn');
   if (j.chan && sb) sb.removeChannel(j.chan);
   if (j.T) { for (const r of j.remotes.values()) j.T.scene.remove(r.m); if (j.T.me) { j.T.scene.remove(j.T.me); j.T.me = null; } }
-  $('mgViewBtn').classList.add('hide'); specShow(false); ntHide(); if (typeof chMission === 'function') chMission(false); if ($('rhX2')) $('rhX2').classList.add('hide');
+  $('mgViewBtn').classList.add('hide'); specShow(false); ntHide(); if (typeof pkHide === 'function') pkHide(); if (typeof chMission === 'function') chMission(false); if ($('rhX2')) $('rhX2').classList.add('hide');
   if (document.pointerLockElement) document.exitPointerLock();
   jHeld.clear(); padDir = null; renderPad();
   $('mg').classList.add('hide'); $('mg').classList.remove('flat'); document.body.classList.remove('mgFlat'); $('holeRank').classList.add('hide'); $('rhBoard').classList.add('hide'); $('bellCard').classList.add('hide'); $('bellIn').classList.add('hide'); $('mmCard').classList.add('hide'); $('mmActs').classList.add('hide'); $('chCard').classList.add('hide'); $('chActs').classList.add('hide'); $('rhPodium').classList.add('hide'); $('mgCross').classList.remove('hide'); hideMgPop();
@@ -4874,11 +4918,12 @@ function reachGoal() {
 function onGameState(st) {
   if (!J) return;
   if (st && st.stopped && st.stopped === J.round) { if (!J.stopping) { toast('🛑 선생님이 게임을 중단했어요 · 교실로 돌아가요'); exitJump(); } return; }
-  if (st.round !== J.round) { if (!J.winner || J.kind === 'bell' || J.kind === 'mingle' || J.kind === 'chase' || J.kind === 'note') { toast('게임이 끝났어요'); exitJump(); } return; }
+  if (st.round !== J.round) { if (!J.winner || J.kind === 'bell' || J.kind === 'mingle' || J.kind === 'chase' || J.kind === 'note' || J.kind === 'park') { toast('게임이 끝났어요'); exitJump(); } return; }
   if (J.kind === 'bell') { bellOnState(st); return; }
   if (J.kind === 'mingle') { mmOnState(st); return; }
   if (J.kind === 'chase') { chOnState(st); return; }
   if (J.kind === 'note') { ntOnState(st); return; }
+  if (J.kind === 'park') { pkOnState(st); return; }
   if (st.phase === 'ended' && st.winner && !J.winner) showWinner(st.winner.n, performance.now() + Math.max(0, (st.endAt || mgNow()) - mgNow()));
   if (st.startAt) J.startAt = st.startAt;
 }
@@ -4904,6 +4949,8 @@ function joinJumpNet() {
    .on('broadcast', { event: 'th' }, ({ payload }) => { if (J === j && J.kind === 'chase') chOnThrow(payload); })
    .on('broadcast', { event: 'sw' }, ({ payload }) => { if (J === j && J.kind === 'chase') chOnSwing(payload); })
    .on('broadcast', { event: 'stn' }, ({ payload }) => { if (J === j && J.kind === 'chase') chOnStun(payload); })
+   .on('broadcast', { event: 'pk' }, ({ payload }) => { if (J === j && J.kind === 'park') pkOnPos(payload); })
+   .on('broadcast', { event: 'pr' }, ({ payload }) => { if (J === j && J.kind === 'park') pkOnReq(payload); })
    .on('broadcast', { event: 'np' }, ({ payload }) => { if (J === j && J.kind === 'note') ntOnPress(payload); })
    .on('broadcast', { event: 'hc' }, ({ payload }) => { if (J === j && J.kind === 'bell') bellOnHelpMsg(payload); })
    .on('broadcast', { event: 'hp' }, ({ payload }) => { if (J === j && J.kind === 'bell') bellOnHelpReq(payload); })
@@ -9598,6 +9645,7 @@ function specList() {
     if (r.h || r.isHost) continue;
     if (J.kind === 'hole' && (r.out || r.o || r.R == null)) continue;
     if (J.kind === 'jump' && r.m == null && r.x == null) continue;
+    if (J.kind === 'park' && !r.pk) continue;
     L.push(r);
   }
   return L.sort((a, b) => String(a.n).localeCompare(String(b.n)));
@@ -9907,6 +9955,506 @@ function ntDraw(T) {
     gone.sort((a, b) => out[b.nk] - out[a.nk]).forEach((p, i) => { g.globalAlpha = .7; drawChar(g, left + w2*(i + .5), yb + r2*.3, r2, { color: p.c, acc: 'none', t: T, seed: i, fx: 0, fy: 1 }); g.globalAlpha = 1; });
   }
 }
+
+/* =====================================================================
+   MINIGAME #9 — 주차 자리 뽑기 🅿️ : 3D 주차장에 먼저 주차한 칸이 오늘 내 자리!
+   차종(전기차·하이브리드·휘발유·디젤)을 고르고 레디 → 신호등이 켜지면 출발.
+   왼쪽 아래 핸들, 오른쪽 엑셀·브레이크(멈춘 뒤 브레이크를 계속 누르면 후진).
+   빈 주차칸 안에 반듯하게 멈춰 1초 버티면 그 칸이 내 자리. 주차장은 교실 자리 배치(칠판이 앞) 모양.
+   택상쌤은 관리자 화면(전체 보기·학생 시점, 바로 출발, 자리표 복사).
+   ===================================================================== */
+const PK_CARS = {
+  ev:  { name: '전기차', icon: '⚡', acc: 9.5, top: 12.5, brk: 15, steer: 1.0, mass: 1.0, desc: '출발이 번개처럼 빨라요 · 최고 속도는 조금 낮아요' },
+  hy:  { name: '하이브리드', icon: '🌿', acc: 7.5, top: 13.5, brk: 14, steer: 1.18, mass: .9, desc: '핸들이 가볍고 잘 돌아요 · 가벼워서 잘 밀려요' },
+  gas: { name: '휘발유차', icon: '⛽', acc: 7, top: 16, brk: 13, steer: 1.0, mass: 1.05, desc: '최고 속도가 가장 빨라요' },
+  di:  { name: '디젤차', icon: '🛢️', acc: 6, top: 14, brk: 12, steer: .9, mass: 1.6, desc: '무거워서 부딪혀도 안 밀려요 · 핸들이 무거워요' },
+};
+const PK_KEYS = ['ev', 'hy', 'gas', 'di'];
+const PK = { SW: 2.8, SD: 5.2, GAP: 3.6, AISLE: 7.6, SIDE: 6, BACK: 18, FRONT: 4, PICK: 60000, COUNT: 4500, RACE: 150000, DONE: 60000, CL: 1.15, CR: .98, HOLD: 900 };
+const PK_BOTS = [['씽씽이', '#ff8a5b'], ['부릉이', '#5b8cff'], ['빵빵이', '#8b6cf0'], ['쌩쌩이', '#2ec4b6'], ['붕붕이', '#ffd23f'], ['드르륵', '#ff6b8a'], ['따릉이', '#7fd36b']];
+
+/* ---------- lot layout: seats like the classroom (칠판 at the north/front, gate at the south/back) ---------- */
+function pkLayout(n) {
+  const groups = n <= 8 ? 2 : 3, cols = groups*2, rows = Math.max(1, Math.ceil(n/cols));
+  const width = cols*PK.SW + (groups - 1)*PK.GAP + PK.SIDE*2, per0 = Math.max(3, Math.min(9, Math.floor((width - 4)/3.4))), z0 = -((rows*(PK.SD + PK.AISLE)) + 3.5 + Math.ceil(n/per0)*5.6 + PK.FRONT)/2;
+  const spots = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const g = Math.floor(c/2), x = -width/2 + PK.SIDE + c*PK.SW + g*PK.GAP + PK.SW/2, z = z0 + PK.FRONT + r*(PK.SD + PK.AISLE) + PK.SD/2;
+    const idx = r*cols + c, on = idx < n;
+    spots.push({ id: 'r' + r + 'c' + c, r, c, g, x, z, on, label: `${g + 1}분단 ${c % 2 ? '오른쪽' : '왼쪽'}`, row: r + 1 });
+  }
+  const per = Math.max(3, Math.min(9, Math.floor((width - 4)/3.4))), back = 3.5 + Math.ceil(n/per)*5.6, depth = rows*(PK.SD + PK.AISLE) + back + PK.FRONT;
+  return { per, back, groups, cols, rows, width, depth, x0: -width/2, x1: width/2, z0, z1: z0 + depth, spots, gateZ: z0 + depth };
+}
+
+function startPark(opt) {
+  closeMgLobby();
+  const st = opt.st || {}, online = !!opt.online, players = {}, myK = nameKey(mgLook.n);
+  if (online) { for (const k of Object.keys(st.players || {})) { const p = st.players[k]; if (!p || p.h) continue; players[k] = { nk: k, n: sanitizeText(String(p.n || k), 8) || k, c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : '#dddddd' }; } }
+  else players[myK] = { nk: myK, n: mgLook.n, c: mgLook.c };
+  J = {
+    game: 9, kind: 'park', map: { spawn: { x: 0, y: 0, z: 0 }, outside: () => false }, online, round: opt.round || '', startAt: online ? (opt.startAt || 0) : 0,
+    p: { x: 0, y: 0, z: 0 }, remotes: new Map(), chan: null, lastSend: 0, lastSent: null, lastSave: 0, lastBeat: 0, ended: false, winner: null, endAt: 0,
+    players, N: 0, me: !mgHostMode && players[myK] ? myK : null, g: st.g ? bellClean(st.g) : null,
+    car: null, bots: [], cardKey: '', parkHold: 0, spec: false, specAll: !!(online && mgHostMode), joinedAt: online ? mgNow() : Date.now(), lastBeatSeen: 0, authLatch: false,
+    meshes: new Map(), ctl: { steer: 0, gas: 0, brake: 0 }, keys: new Set(), sfxKey: '', lastSendP: 0, cam: null
+  };
+  if (J.specAll) { J.spec = true; specIdx = -1; }
+  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, wp: null, stuck: 0, rev: 0 }); });
+  J.N = Object.keys(players).length; J.L = pkLayout(J.N);
+  if (!J.g) { const t0 = bNow(); J.g = { ph: 'pick', at: t0, until: t0 + PK.PICK, pick: {}, spots: {} }; }
+  if (!online) { const g = J.g; g.pick = g.pick || {}; for (const b of J.bots) g.pick[b.nk] = { c: PK_KEYS[Math.floor(Math.random()*4)], r: 1 }; }
+  mgOn = true; document.body.classList.add('mgOn', 'mgFlat');
+  lobby.classList.add('hide'); $('mg').classList.remove('hide'); $('mg').classList.add('flat', 'park');
+  $('mgWho').classList.toggle('hide', !J.online);
+  for (const id of ['mgPad', 'mgActs', 'oxCard', 'mgHeight', 'mgCross']) $(id).classList.add('hide');
+  $('mgTitle').textContent = `${MG_GAMES[9].icon} ${MG_GAMES[9].name}`; $('mgDark').style.opacity = '0'; $('mgMsg').innerHTML = '';
+  $('mgHelp').textContent = J.me ? (isTouchDevice ? '왼쪽 아래 핸들을 돌리고, 오른쪽 엑셀·브레이크로 운전해요' : 'W·↑ 엑셀 · S·↓ 브레이크(멈추면 후진) · A D·← → 핸들 · 화면 버튼도 돼요') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
+  $('mgHelp').style.opacity = '1'; setTimeout(() => { $('mgHelp').style.opacity = '0'; }, 7000);
+  hideMgPop(); pkEls(); if (J.spec) specShow(true);
+  import(THREE_URL).then((THREE) => {
+    if (!J || J.kind !== 'park') return;
+    pkBuild(THREE); pkResize();
+    if (J.online) joinJumpNet();
+    J.last = performance.now(); requestAnimationFrame(pkFrame);
+  }).catch(() => { toast('3D 화면을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요'); exitJump(); });
+}
+function pkEls() {
+  for (const id of ['pkCanvas', 'pkCard', 'pkCtl']) {
+    let el = $(id);
+    if (!el) { el = document.createElement(id === 'pkCanvas' ? 'canvas' : 'div'); el.id = id; $('mg').appendChild(el); }
+    el.classList.remove('hide');
+  }
+  $('pkCtl').innerHTML = `<div class="pkWheel" id="pkWheel"><div class="pkWh" id="pkWh"><i></i><b></b></div></div>
+    <div class="pkPedals"><div class="pkGear" id="pkGear">D</div><button class="pkBrake" id="pkBrake">브레이크<small>멈추면 후진</small></button><button class="pkGas" id="pkGas">엑셀</button></div>
+    <div class="pkSpd" id="pkSpd"><b>0</b><small>km/h</small></div>`;
+  pkBindCtl();
+}
+function pkHide() { $('mg').classList.remove('park'); for (const id of ['pkCanvas', 'pkCard', 'pkCtl']) { const el = $(id); if (el) el.classList.add('hide'); } const p = $('pkPick'); if (p) p.classList.add('hide'); }
+
+/* ---------- 3D scene ---------- */
+function pkBuild(THREE) {
+  const L = J.L, cv = $('pkCanvas');
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: innerWidth < 1400 });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.shadowMap.enabled = false;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe3ff'); scene.fog = new THREE.Fog('#bfe3ff', 60, 160);
+  const cam = new THREE.PerspectiveCamera(60, 1, .1, 400);
+  scene.add(new THREE.HemisphereLight('#ffffff', '#8fb36a', 1.1)); const sun = new THREE.DirectionalLight('#ffffff', 1.4); sun.position.set(20, 40, 15); scene.add(sun);
+  const M = (c, r = .8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); scene.add(o); return o; };
+  // grass, asphalt, walls/curbs
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), M('#9fd27a')); grass.rotation.x = -Math.PI/2; grass.position.y = -.02; scene.add(grass);
+  const lotW = L.width, lotD = L.depth, cx = 0, cz = (L.z0 + L.z1)/2;
+  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(lotW, lotD), M('#6f747c', .95)); asphalt.rotation.x = -Math.PI/2; asphalt.position.set(cx, 0, cz); scene.add(asphalt);
+  const curbM = M('#e9e4da', .7);
+  box(lotW + 1, .35, .5, curbM, cx, .17, L.z0 - .25); box(.5, .35, lotD, curbM, L.x0 - .25, .17, cz); box(.5, .35, lotD, curbM, L.x1 + .25, .17, cz);
+  const gw = 9; box((lotW - gw)/2, .35, .5, curbM, L.x0 + (lotW - gw)/4, .17, L.z1 + .25); box((lotW - gw)/2, .35, .5, curbM, L.x1 - (lotW - gw)/4, .17, L.z1 + .25);
+  // the road behind the gate
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(gw, 30), M('#5c6067', .95)); road.rotation.x = -Math.PI/2; road.position.set(0, -.01, L.z1 + 15); scene.add(road);
+  // 칠판 sign at the front
+  const board = box(Math.min(lotW*.7, 26), 4, .4, M('#2f5d46', .6), 0, 3.4, L.z0 - 2.2); const frame = box(Math.min(lotW*.7, 26) + .6, 4.6, .3, M('#c8a46a'), 0, 3.4, L.z0 - 2.4);
+  { const bw = Math.min(lotW*.7, 26), c2 = document.createElement('canvas'); c2.width = 1024; c2.height = 160; const g2c = c2.getContext('2d'); g2c.fillStyle = '#ffffff'; g2c.font = '84px Jua, sans-serif'; g2c.textAlign = 'center'; g2c.textBaseline = 'middle'; g2c.fillText('오늘도 안전 주차!', 512, 84);
+    const tx2 = new THREE.CanvasTexture(c2); tx2.colorSpace = THREE.SRGBColorSpace; const bt = new THREE.Mesh(new THREE.PlaneGeometry(bw*.9, bw*.9*160/1024), new THREE.MeshBasicMaterial({ map: tx2, transparent: true })); bt.position.set(0, 3.4, L.z0 - 1.98); scene.add(bt); }
+  box(4, 1.1, 1.4, M('#b98a5a'), 0, .55, L.z0 + 1.2).name = 'desk';      // 교탁
+  const dt2 = pkText(THREE, '교탁', '#3b2f2a', 'rgba(255,255,255,.9)', 256, 64, 34); dt2.position.set(0, 1.6, L.z0 + 1.2); scene.add(dt2);
+  // spots: white lines, labels painted on the ground
+  const lineM = new THREE.MeshBasicMaterial({ color: '#f4f4f0' });
+  J.spotMesh = new Map();
+  for (const s of L.spots) {
+    for (const dx of [-PK.SW/2, PK.SW/2]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(.12, PK.SD), lineM); l.rotation.x = -Math.PI/2; l.position.set(s.x + dx, .015, s.z); scene.add(l); }
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(PK.SW, .12), lineM); back.rotation.x = -Math.PI/2; back.position.set(s.x, .015, s.z - PK.SD/2); scene.add(back);
+    const fill = new THREE.Mesh(new THREE.PlaneGeometry(PK.SW - .25, PK.SD - .2), new THREE.MeshBasicMaterial({ color: s.on ? '#7fe07f' : '#444', transparent: true, opacity: s.on ? .28 : .5 }));
+    fill.rotation.x = -Math.PI/2; fill.position.set(s.x, .012, s.z); scene.add(fill);
+    const tc = document.createElement('canvas'); tc.width = 256; tc.height = 128; const g = tc.getContext('2d');
+    g.fillStyle = 'rgba(255,255,255,.92)'; g.font = '40px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (s.on) { g.fillText(`${s.row}줄`, 128, 34); g.font = '30px Jua, sans-serif'; g.fillText(s.label, 128, 88); } else { g.font = '56px Jua'; g.fillText('✕', 128, 64); }
+    const tx = new THREE.CanvasTexture(tc); tx.colorSpace = THREE.SRGBColorSpace;
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), new THREE.MeshBasicMaterial({ map: tx, transparent: true }));
+    lab.rotation.x = -Math.PI/2; lab.position.set(s.x, .02, s.z + PK.SD/2 - .8); scene.add(lab);
+    J.spotMesh.set(s.id, fill);
+  }
+  // arrows in the aisles
+  // trees around
+  const trunkM = M('#8a5a3c'), leafM = M('#5fb24a', .9);
+  for (let i = 0; i < 40; i++) {
+    const side = i % 4, k = Math.floor(i/4)/9;
+    let x, z; if (side === 0) { x = L.x0 - 4; z = L.z0 + k*lotD; } else if (side === 1) { x = L.x1 + 4; z = L.z0 + k*lotD; } else if (side === 2) { x = L.x0 + k*lotW; z = L.z0 - 6; } else { x = (k < .5 ? L.x0 + k*lotW*.8 : L.x1 - (1 - k)*lotW*.8); z = L.z1 + 4; if (Math.abs(x) < 7) continue; }
+    box(.4, 1.6, .4, trunkM, x, .8, z); const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 0), leafM); leaf.position.set(x, 2.6, z); scene.add(leaf);
+  }
+  // school building far behind the board
+  box(lotW + 30, 14, 6, M('#e8edf2'), 0, 7, L.z0 - 14);
+  for (let i = -8; i <= 8; i++) for (let j = 0; j < 3; j++) box(2, 1.6, .1, M('#9cc7e8', .3), i*3.2, 3 + j*3.6, L.z0 - 10.9);
+  J.T3 = { THREE, renderer, scene, cam, M };
+}
+function pkText(THREE, text, color, bg, w = 256, h = 64, font = 34) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.font = `${font}px Jua, sans-serif`; const tw = Math.min(w - 8, g.measureText(text).width + 30);
+  if (bg) { g.fillStyle = bg; rr(g, (w - tw)/2, 4, tw, h - 8, (h - 8)/2); g.fill(); }
+  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w/2, h/2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); sp.scale.set(w/h*.6, .6, 1); return sp;
+}
+// a low-poly car of each type, in the player's colour
+function pkCarMesh(type, color, name) {
+  const { THREE, M } = J.T3, g = new THREE.Group(), body = M(color, .45), dark = M('#2b2d34', .5), glass = M('#9fd3ff', .15), light = M('#fff4c2', .3);
+  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
+  const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  if (type === 'di') {            // a chunky SUV / pickup
+    add(B(2.0, .9, 4.4), body, 0, .85, 0); add(B(1.84, .8, 2.1), body, 0, 1.7, -.3); add(B(1.86, .62, 1.9), glass, 0, 1.72, -.32);
+    add(B(1.9, .12, 1.6), dark, 0, 1.33, 1.3);
+  } else if (type === 'ev') {     // smooth, low, a light bar
+    add(B(1.9, .62, 4.3), body, 0, .66, 0); const cab = add(B(1.7, .58, 2.3), glass, 0, 1.22, -.1); cab.scale.set(1, 1, 1);
+    add(B(1.6, .06, 2.2), body, 0, 1.53, -.1); add(B(1.9, .08, .08), M('#7fe7ff', .2), 0, .82, -2.16);
+  } else if (type === 'hy') {     // a compact hatchback
+    add(B(1.8, .72, 3.7), body, 0, .72, 0); add(B(1.66, .7, 2.0), glass, 0, 1.38, .2); add(B(1.6, .07, 1.96), body, 0, 1.75, .2);
+    add(B(.5, .1, .2), M('#7fd36b', .4), .6, 1.0, 1.86);
+  } else {                        // a sporty sedan with a spoiler
+    add(B(1.9, .62, 4.4), body, 0, .64, 0); add(B(1.62, .55, 2.0), glass, 0, 1.18, .1); add(B(1.56, .06, 1.9), body, 0, 1.47, .1);
+    add(B(1.7, .08, .4), dark, 0, 1.22, 2.1); for (const s of [-.6, .6]) add(B(.08, .3, .08), dark, s, 1.05, 2.1);
+  }
+  for (const s of [-.62, .62]) { add(B(.42, .2, .06), light, s, .78, -2.2 + (type === 'hy' ? .35 : 0)); add(B(.42, .16, .06), M('#ff4d4d', .3), s, .78, 2.2 - (type === 'hy' ? .35 : 0)); }
+  const wheelGeo = new THREE.CylinderGeometry(.38, .38, .3, 14); wheelGeo.rotateZ(Math.PI/2);
+  const wheels = [];
+  const wz = type === 'hy' ? 1.25 : 1.4;
+  for (const [x, z] of [[-.95, -wz], [.95, -wz], [-.95, wz], [.95, wz]]) wheels.push(add(wheelGeo, dark, x, .38, z));
+  const tag = pkText(THREE, (PK_CARS[type] || PK_CARS.gas).icon + ' ' + name, '#2b2320', 'rgba(255,255,255,.92)', 320, 64, 34); tag.position.y = 2.7; tag.scale.set(2.5, .5, 1); g.userData.tag = tag; g.add(tag);
+  g.userData = { wheels, type };
+  return g;
+}
+
+/* ---------- shared state (authority: 택상쌤, or offline) ---------- */
+function pkOnState(st) { if (!J || J.kind !== 'park') return; if (st.beat) J.lastBeatSeen = st.beat; if (st.g && (!J.g || (st.g.v || 0) >= (J.g.v || 0))) J.g = bellClean(st.g); }
+function pkIsAuth() {
+  if (!J || J.kind !== 'park') return false;
+  if (!J.online || mgHostMode) return true;
+  if ([...J.remotes.values()].some(r => r.h)) { J.authLatch = false; return false; }
+  if (J.authLatch) return true;
+  if (mgNow() - Math.max(J.lastBeatSeen || 0, J.joinedAt) < 10000) return false;
+  const ids = [myId, ...J.remotes.keys()].sort(); if (ids[0] === myId) { J.authLatch = true; return true; }
+  return false;
+}
+function pkGo(g) { g = bellClean(g); g.v = (J.g.v || 0) + 1; J.g = g; if (J.online && mgL) mgL.set(mgL.ref(mgL.db, mgStatePath() + '/g'), g).catch(() => {}); }
+function pkAsk(a, extra) { const q = { a, ...(extra || {}) }; if (pkIsAuth()) pkReq(J.me, q); else if (J.chan) J.chan.send({ type: 'broadcast', event: 'pr', payload: { id: myId, ...q } }); }
+function pkOnReq(p) { if (!pkIsAuth() || !p) return; const r = J.remotes.get(p.id); if (!r) return; const nk = nameKey(rName(r)); if (J.players[nk]) pkReq(nk, p); }
+function pkReq(nk, q) {
+  const g0 = J.g; if (!g0 || !J.players[nk]) return;
+  const g = bellClean(g0); g.pick = g.pick || {}; g.spots = g.spots || {};
+  if (q.a === 'pick' && g0.ph === 'pick' && PK_CARS[q.c]) g.pick[nk] = { c: q.c, r: (g.pick[nk] || {}).r ? 1 : 0 };
+  else if (q.a === 'ready' && g0.ph === 'pick') g.pick[nk] = { c: (g.pick[nk] || {}).c || 'gas', r: q.on ? 1 : 0 };
+  else if (q.a === 'go' && g0.ph === 'pick' && nk === '#host') g.until = bNow();
+  else if (q.a === 'claim' && g0.ph === 'race') {
+    const s = J.L.spots.find(s => s.id === q.s); if (!s || !s.on || g.spots[s.id]) return;
+    if (Object.values(g.spots).some(v => v.nk === nk)) return;
+    g.spots[s.id] = { nk, q: ['P', 'G', 'O'].includes(q.q) ? q.q : 'O', t: Math.round((bNow() - g.at)/100)/10 };
+  } else return;
+  pkGo(g);
+}
+const pkParkedSpot = (nk) => { const sp = (J.g && J.g.spots) || {}; for (const id of Object.keys(sp)) if (sp[id].nk === nk) return id; return null; };
+function pkAuthTick() {
+  const g = J.g, now = bNow();
+  if (J.online && mgL && performance.now() - J.lastBeat > 5000 && !J.ended) { J.lastBeat = performance.now(); J.lastBeatSeen = mgNow(); mgL.set(mgL.ref(mgL.db, mgStatePath() + '/beat'), mgNow()).catch(() => {}); }
+  const ks = Object.keys(J.players);
+  if (g.ph === 'pick') {
+    const allReady = ks.length && ks.every(k => (g.pick || {})[k] && g.pick[k].r);
+    if (allReady && now < g.until - 3000) { const ng = bellClean(g); ng.until = now + 2500; pkGo(ng); return; }      // everybody ready → go in a moment
+    if (now >= g.until) {
+      const ng = bellClean(g), order = ks.slice().sort(() => Math.random() - .5);
+      ng.pick = ng.pick || {}; for (const k of ks) if (!ng.pick[k]) ng.pick[k] = { c: 'gas', r: 1 };
+      Object.assign(ng, { ph: 'count', at: now, until: now + PK.COUNT, grid: order }); pkGo(ng);
+    }
+  } else if (g.ph === 'count' && now >= g.until) { const ng = bellClean(g); Object.assign(ng, { ph: 'race', at: now, until: now + PK.RACE }); pkGo(ng); }
+  else if (g.ph === 'race') {
+    const parked = Object.keys(g.spots || {}).length;
+    if (parked >= ks.length || now >= g.until) {          // time is up: the rest get the empty seats at random
+      const ng = bellClean(g); ng.spots = ng.spots || {};
+      const free = J.L.spots.filter(s => s.on && !ng.spots[s.id]).sort(() => Math.random() - .5);
+      for (const k of ks) if (!Object.values(ng.spots).some(v => v.nk === k)) { const s = free.shift(); if (s) ng.spots[s.id] = { nk: k, q: '-', t: -1 }; }
+      Object.assign(ng, { ph: 'done', at: now, until: now + PK.DONE }); pkGo(ng);
+    }
+  }
+}
+
+/* ---------- my car ---------- */
+function pkGridPos(nk) {
+  const L = J.L, order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), per = L.per;
+  const row = Math.floor(i/per), col = i % per, x = (col - (per - 1)/2)*3.4, z = L.z1 - 3.0 - row*5.6;
+  return { x, z, a: Math.PI };                     // facing north (−z): heading a, forward = (sin a, −cos a)… see pkFwd
+}
+const pkFwd = (a) => ({ x: Math.sin(a), z: Math.cos(a) });      // heading a = 0 faces +z (south); a = π faces −z (north, toward the board)
+function pkMyCar() {
+  if (!J.me) return null;
+  if (!J.car) { const p = pkGridPos(J.me); J.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: ((J.g.pick || {})[J.me] || {}).c || 'gas', parked: false, rev: false }; }
+  return J.car;
+}
+function pkInput() {
+  const K = J.keys, kb = { gas: K.has('w') || K.has('arrowup') ? 1 : 0, brake: K.has('s') || K.has('arrowdown') ? 1 : 0, steer: (K.has('a') || K.has('arrowleft') ? 1 : 0) - (K.has('d') || K.has('arrowright') ? 1 : 0) };
+  return { gas: Math.max(kb.gas, J.ctl.gas), brake: Math.max(kb.brake, J.ctl.brake), steer: Math.abs(J.ctl.steer) > Math.abs(kb.steer) ? J.ctl.steer : kb.steer };
+}
+// two circles per car (front and back) against walls, parked cars and other cars
+function pkCircles(x, z, a) { const f = pkFwd(a); return [{ x: x + f.x*PK.CL, z: z + f.z*PK.CL }, { x: x - f.x*PK.CL, z: z - f.z*PK.CL }]; }
+function pkCollide(c, others, mass) {
+  const L = J.L; let hit = 0;
+  for (let it = 0; it < 2; it++) {
+    for (const q of pkCircles(c.x, c.z, c.a)) {
+      // walls (the gate is open, but there is nowhere to go behind it: a soft wall at the end of the road)
+      const R = PK.CR;
+      if (q.x < L.x0 + R) { c.x += L.x0 + R - q.x; hit = 1; }
+      if (q.x > L.x1 - R) { c.x -= q.x - (L.x1 - R); hit = 1; }
+      if (q.z < L.z0 + R) { c.z += L.z0 + R - q.z; hit = 1; }
+      if (q.z > L.z1 + 6 - R) { c.z -= q.z - (L.z1 + 6 - R); hit = 1; }
+      if (q.z > L.z1 - R && Math.abs(q.x) > 4.5 - R) { c.z -= Math.min(q.z - (L.z1 - R), .5); hit = 1; }
+      if (Math.abs(q.x) < 2.3 && q.z < L.z0 + 2.2 + R) { c.z += L.z0 + 2.2 + R - q.z; hit = 1; }        // 교탁
+      for (const o of others) for (const p of pkCircles(o.x, o.z, o.a)) {
+        const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), min = R*2;
+        if (d < min && d > 1e-4) { const push = (min - d)*(o.fixed ? 1 : (o.mass || 1)/((o.mass || 1) + mass)); c.x += dx/d*push; c.z += dz/d*push; hit = Math.max(hit, o.fixed ? 1 : .6); }
+      }
+    }
+  }
+  return hit;
+}
+function pkObstacles(exceptNk) {
+  const L = [], sp = (J.g && J.g.spots) || {};
+  for (const id of Object.keys(sp)) { const s = J.L.spots.find(s => s.id === id); if (s && sp[id].nk !== exceptNk) L.push({ x: s.x, z: s.z, a: Math.PI, fixed: true }); }
+  for (const s of J.L.spots) if (!s.on) L.push({ x: s.x, z: s.z, a: Math.PI, fixed: true });       // closed spots: a cone barrier
+  return L;
+}
+function pkStep(c, inp, dt, others, nk) {
+  const C = PK_CARS[c.type] || PK_CARS.gas;
+  // steering eases in; at speed it turns less
+  const want = inp.steer; c.steer += (want - c.steer)*Math.min(1, dt*8);
+  if (inp.gas) { if (c.v < -.2) c.v += C.brk*dt; else { c.v += C.acc*(1 - Math.max(0, c.v)/C.top)*dt*1.6; c.rev = false; } }
+  if (inp.brake) { if (c.v > .2) c.v -= C.brk*dt; else { c.v = Math.max(-4.5, c.v - 4*dt); c.rev = true; } }       // stopped + brake = reverse
+  if (!inp.gas && !inp.brake) c.v *= Math.pow(.55, dt);
+  if (Math.abs(c.v) < .03 && !inp.gas && !inp.brake) c.v = 0;
+  if (inp.head != null) { const df = Math.atan2(Math.sin(inp.head - c.a), Math.cos(inp.head - c.a)), rate = 2.4*Math.min(1, .35 + Math.abs(c.v)/2); c.a += Math.max(-rate*dt, Math.min(rate*dt, df)); if (inp.brake && c.v <= .2) c.v = Math.max(-2.5, c.v); }
+  else { const turn = c.steer*.62*C.steer/(1 + Math.abs(c.v)*.05); c.a += c.v*Math.tan(turn)/2.6*dt; }
+  const f = pkFwd(c.a); c.x += f.x*c.v*dt; c.z += f.z*c.v*dt;
+  const hit = pkCollide(c, others, C.mass);
+  if (hit) { c.v *= hit >= 1 ? .55 : .8; if (hit >= 1 && Math.abs(c.v) > 5) pkBump(nk); }
+}
+function pkBump(nk) { if (nk !== J.me) return; const now = performance.now(); if (now - (J.bumpAt || 0) < 500) return; J.bumpAt = now; const a = audio(); if (a) tone(a, a.currentTime, 140, 70, .18, .25, .2, 'sawtooth'); }
+// is the car sitting nicely in a free spot?
+function pkSpotUnder(c) {
+  const sp = (J.g && J.g.spots) || {};
+  for (const s of J.L.spots) {
+    if (!s.on || sp[s.id]) continue;
+    const dx = c.x - s.x, dz = c.z - s.z; if (Math.abs(dx) > .9 || Math.abs(dz) > 1.4) continue;
+    let ang = Math.abs(((c.a % Math.PI) + Math.PI) % Math.PI); ang = Math.min(ang, Math.PI - ang);     // nose in or tail in, both fine
+    if (ang > .38) continue;
+    const off = Math.hypot(dx, dz*.5), q = off < .3 && ang < .1 ? 'P' : off < .6 && ang < .22 ? 'G' : 'O';
+    return { s, q };
+  }
+  return null;
+}
+
+/* ---------- offline friends: drive up the aisle, then into a free spot ---------- */
+// offline friends drive "kindly": they aim the nose straight at the next point (no turning circle), then stop in a free spot
+function pkBotDrive(b, c, dt) {
+  const sp = J.g.spots || {}, L = J.L;
+  if (!b.target || sp[b.target.id]) {
+    const free = L.spots.filter(s => s.on && !sp[s.id]); if (!free.length) return { gas: 0, brake: 1, steer: 0 };
+    free.sort((p, q) => Math.hypot(p.x - c.x, p.z - c.z) - Math.hypot(q.x - c.x, q.z - c.z));
+    b.target = free[Math.floor(Math.random()*Math.min(3, free.length))]; b.stage = 0;
+  }
+  const s = b.target, entZ = s.z + PK.SD/2 + 2.2;
+  const wp = b.stage === 0 ? { x: s.x, z: entZ } : { x: s.x, z: s.z - .05 };
+  const dx = wp.x - c.x, dz = wp.z - c.z, d = Math.hypot(dx, dz);
+  if (b.stage === 0 && d < 1.3) b.stage = 1;
+  if (b.stage === 1 && Math.abs(c.x - s.x) > 1.4) b.stage = 0;
+  b.pt = (b.pt || 0) + dt;
+  if (b.pt > .8) { const mv = b.px == null ? 9 : Math.hypot(c.x - b.px, c.z - b.pz); b.px = c.x; b.pz = c.z; b.pt = 0; if (mv < .3 && d > .4 && !(b.rev > 0)) b.rev = .7 + Math.random()*.6; }
+  let want = Math.atan2(dx, dz);
+  if (b.rev > 0) { b.rev -= dt; return { gas: 0, brake: 1, steer: 0, head: c.a + (Math.random() < .5 ? .6 : -.6)*dt, top: 3 }; }
+  const diff = Math.atan2(Math.sin(want - c.a), Math.cos(want - c.a));
+  const top = (b.stage === 0 ? (d > 6 ? 9 : 4) : Math.max(.6, Math.min(2, d*1.6)))*(b.skill || 1)*(Math.abs(diff) > 1 ? .4 : 1);
+  if (b.stage === 1 && d < .3) return { gas: 0, brake: 1, steer: 0, head: c.a };
+  return { gas: c.v < top ? 1 : 0, brake: c.v > top + 1 ? 1 : 0, steer: 0, head: want, top };
+}
+
+/* ---------- frame ---------- */
+function pkFrame(t) {
+  if (!J || J.kind !== 'park') return;
+  const dt = Math.min(.1, (t - J.last)/1000); J.last = t; const nSub = Math.max(1, Math.ceil(dt/.02)), sdt = dt/nSub;
+  const g = J.g, now = bNow();
+  if (pkIsAuth()) pkAuthTick();
+  // my car
+  const c = pkMyCar(), mineSpot = J.me && pkParkedSpot(J.me);
+  if (c) {
+    c.type = ((g.pick || {})[J.me] || {}).c || c.type;
+    if (g.ph !== 'race' && g.ph !== 'done') { const p = pkGridPos(J.me); Object.assign(c, { x: p.x, z: p.z, a: p.a, v: 0 }); }
+    else if (mineSpot) { const s = J.L.spots.find(s => s.id === mineSpot); if (s) { c.x += (s.x - c.x)*Math.min(1, dt*4); c.z += (s.z - c.z)*Math.min(1, dt*4); const ta = Math.round(c.a/Math.PI)*Math.PI; c.a += (ta - c.a)*Math.min(1, dt*4); } c.v = 0; }
+    else if (g.ph === 'race') {
+      const others = pkObstacles(J.me);
+      for (const r of J.remotes.values()) if (r.pk && !r.h) others.push({ x: r.pk.x, z: r.pk.z, a: r.pk.a, mass: (PK_CARS[r.pk.t] || PK_CARS.gas).mass });
+      for (const b of J.bots) if (b.car) others.push({ x: b.car.x, z: b.car.z, a: b.car.a, mass: (PK_CARS[b.car.type] || PK_CARS.gas).mass });
+      for (let i = 0; i < nSub; i++) pkStep(c, pkInput(), sdt, others, J.me);
+      const under = pkSpotUnder(c);
+      if (under && Math.abs(c.v) < .5) { if (!J.holdAt) J.holdAt = performance.now(); J.parkHold = performance.now() - J.holdAt + 1; if (J.parkHold >= PK.HOLD && !J.claimed) { J.claimed = under.s.id; J.claimQ = under.q; pkAsk('claim', { s: under.s.id, q: under.q }); setTimeout(() => { if (J && J.claimed === under.s.id && !pkParkedSpot(J.me)) J.claimed = null; }, 1500); } }
+      else { J.parkHold = 0; J.holdAt = 0; }
+    }
+    if (J.chan && performance.now() - J.lastSendP > 140) { J.lastSendP = performance.now(); J.chan.send({ type: 'broadcast', event: 'pk', payload: { id: myId, x: Math.round(c.x*100)/100, z: Math.round(c.z*100)/100, a: Math.round(c.a*100)/100, v: Math.round(c.v*10)/10, t: c.type, ts: Math.round(mgNow()) } }); }
+  }
+  // offline friends
+  for (const b of J.bots) {
+    if (!b.car) { const p = pkGridPos(b.nk); b.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: ((g.pick || {})[b.nk] || {}).c || 'gas' }; }
+    const bc = b.car; bc.type = ((g.pick || {})[b.nk] || {}).c || bc.type;
+    if (g.ph !== 'race') { const sp2 = pkParkedSpot(b.nk), s2 = sp2 && J.L.spots.find(s => s.id === sp2); if (g.ph === 'done' && s2) { bc.x += (s2.x - bc.x)*Math.min(1, dt*4); bc.z += (s2.z - bc.z)*Math.min(1, dt*4); bc.v = 0; } if (g.ph !== 'done') { const p = pkGridPos(b.nk); Object.assign(bc, { x: p.x, z: p.z, a: p.a, v: 0 }); } continue; }
+    const spot = pkParkedSpot(b.nk); if (spot) { const s = J.L.spots.find(s => s.id === spot); bc.v = 0; if (s) { bc.x += (s.x - bc.x)*Math.min(1, dt*4); bc.z += (s.z - bc.z)*Math.min(1, dt*4); const ta = Math.round(bc.a/Math.PI)*Math.PI; bc.a += (ta - bc.a)*Math.min(1, dt*4); } continue; }
+    if (now - g.at < 400 + (b.delay || (b.delay = Math.random()*1500))) continue; if (!b.skill) b.skill = .75 + Math.random()*.4;
+    const others = pkObstacles(b.nk); if (c) others.push({ x: c.x, z: c.z, a: c.a, mass: (PK_CARS[c.type] || PK_CARS.gas).mass });
+    for (const o of J.bots) if (o !== b && o.car) others.push({ x: o.car.x, z: o.car.z, a: o.car.a, mass: 1 });
+    for (let i = 0; i < nSub; i++) pkStep(bc, pkBotDrive(b, bc, sdt), sdt, others, b.nk);
+    const under = pkSpotUnder(bc); if (under && Math.abs(bc.v) < .5) { b.hold = (b.hold || 0) + dt*1000; if (b.hold > PK.HOLD) { b.hold = 0; pkReq(b.nk, { a: 'claim', s: under.s.id, q: under.q }); } } else b.hold = 0;
+  }
+  pkSounds(); pkUI(); pkRender(dt);
+  if (g.ph === 'done' && !J.ended) { J.ended = true; J.endAt = performance.now() + Math.max(15000, g.until - bNow()); }
+  if (J.ended && performance.now() >= J.endAt) { if (J.online && mgL && pkIsAuth() && mgState && mgState.round === J.round) mgL.set(mgStateRef(), { phase: 'lobby', at: mgNow() }).catch(() => {}); exitJump(); return; }
+  requestAnimationFrame(pkFrame);
+}
+function pkOnPos(p) {
+  if (!p) return; const r = J.remotes.get(p.id); if (!r) return;
+  const s = { x: jnum(p.x, -200, 200, 0), z: jnum(p.z, -200, 200, 0), a: Number(p.a) || 0, v: Number(p.v) || 0, t: PK_CARS[p.t] ? p.t : 'gas', ts: Number(p.ts) || mgNow() };
+  (r.pkBuf = r.pkBuf || []).push(s); if (r.pkBuf.length > 8) r.pkBuf.shift();
+  r.x = s.x; r.z = s.z;
+  if (!r.pk) r.pk = { ...s };
+}
+function pkSmooth(r) {        // play other cars 200 ms in the past, between two packets
+  const B = r.pkBuf; if (!B || !B.length) return;
+  const tt = mgNow() - 200; let a = B[0], b = B[B.length - 1];
+  for (let i = 0; i < B.length - 1; i++) if (B[i].ts <= tt && B[i + 1].ts >= tt) { a = B[i]; b = B[i + 1]; break; }
+  let k = b.ts > a.ts ? (tt - a.ts)/(b.ts - a.ts) : 1; k = Math.max(0, Math.min(1.3, k));
+  let da = b.a - a.a; da = Math.atan2(Math.sin(da), Math.cos(da));
+  r.pk = { x: a.x + (b.x - a.x)*k, z: a.z + (b.z - a.z)*k, a: a.a + da*k, v: b.v, t: b.t };
+}
+function pkRender(dt) {
+  const T3 = J.T3; if (!T3) return;
+  const { scene, cam, renderer } = T3, g = J.g, seen = new Set();
+  const place = (key, type, color, name, x, z, a, v) => {
+    let m = J.meshes.get(key);
+    if (!m || m.userData.type !== type) { if (m) scene.remove(m); m = pkCarMesh(type, color, name); scene.add(m); J.meshes.set(key, m); }
+    m.position.set(x, 0, z); m.rotation.y = a + Math.PI;
+    for (const w of m.userData.wheels) w.rotation.x += v*dt/.38;
+    seen.add(key);
+  };
+  const c = J.car; if (c) { place('me', c.type, J.players[J.me].c, J.players[J.me].n, c.x, c.z, c.a, c.v); const mm = J.meshes.get('me'); if (mm && mm.userData.tag) mm.userData.tag.visible = g.ph !== 'race' || !!pkParkedSpot(J.me); }
+  for (const b of J.bots) if (b.car) place(b.nk, b.car.type, J.players[b.nk].c, J.players[b.nk].n, b.car.x, b.car.z, b.car.a, b.car.v);
+  for (const [id, r] of J.remotes) {
+    if (r.h) continue; pkSmooth(r);
+    const nk = nameKey(rName(r)); if (!J.players[nk] || !r.pk) continue;
+    const ps = pkParkedSpot(nk), s = ps && J.L.spots.find(s => s.id === ps);
+    if (g.ph !== 'race' && g.ph !== 'done') { const p = pkGridPos(nk); place(id, ((g.pick || {})[nk] || {}).c || 'gas', r.c, rName(r), p.x, p.z, p.a, 0); }
+    else place(id, r.pk.t, r.c, rName(r), s && g.ph === 'done' ? s.x : r.pk.x, s && g.ph === 'done' ? s.z : r.pk.z, r.pk.a, r.pk.v);
+  }
+  // players who never sent a position (or left) still own their spot at the end
+  if (g.ph === 'done') for (const id of Object.keys(g.spots || {})) { const v = g.spots[id], s = J.L.spots.find(s => s.id === id), p = J.players[v.nk]; if (!s || !p) continue; const key = 'park_' + v.nk; if (![...seen].some(k => k === 'me' && v.nk === J.me) && !seen.has(v.nk) && ![...J.remotes.values()].some(r => nameKey(rName(r)) === v.nk && r.pk)) place(key, ((g.pick || {})[v.nk] || {}).c || 'gas', p.c, p.n, s.x, s.z, Math.PI, 0); }
+  for (const [k, m] of J.meshes) if (!seen.has(k)) { scene.remove(m); J.meshes.delete(k); }
+  // spot colours: green = free, my colour once taken
+  for (const s of J.L.spots) { const f = J.spotMesh.get(s.id), v = (g.spots || {})[s.id]; if (!f || !s.on) continue; const want = v ? (J.players[v.nk] || {}).c || '#cccccc' : '#7fe07f'; if (f.userData.c !== want) { f.userData.c = want; f.material.color.set(want); f.material.opacity = v ? .55 : .28; } }
+  // camera: behind my car, or 관전 (whole lot / a friend)
+  let tx, tz, ta, far = false;
+  const tg = J.spec || !c || pkParkedSpot(J.me) && g.ph === 'race' ? specTarget() : null;
+  if (c && !(J.spec || pkParkedSpot(J.me) && g.ph === 'race')) { tx = c.x; tz = c.z; ta = c.a; }
+  else if (tg && tg.pk) { tx = tg.pk.x; tz = tg.pk.z; ta = tg.pk.a; }
+  else far = true;
+  if (g.ph === 'done') far = true;
+  if (!J.cam) J.cam = { x: 0, y: 30, z: 0, lx: 0, ly: 0, lz: 0 };
+  const C = J.cam, L = J.L;
+  let px, py, pz, lx, ly, lz;
+  if (far) { const asp = innerWidth/Math.max(1, innerHeight), span = Math.max(L.depth, L.width/Math.max(.6, asp)*1.1); px = 0; py = span*.95; pz = L.z1 + span*.12; lx = 0; ly = 0; lz = (L.z0 + L.z1)/2 - span*.05; }
+  else { const f = pkFwd(ta), back = 8.5; px = tx - f.x*back; pz = tz - f.z*back; py = 5.2; lx = tx + f.x*4; ly = .8; lz = tz + f.z*4; }
+  const k = Math.min(1, dt*(far ? 2.5 : 5));
+  C.x += (px - C.x)*k; C.y += (py - C.y)*k; C.z += (pz - C.z)*k; C.lx += (lx - C.lx)*k; C.ly += (ly - C.ly)*k; C.lz += (lz - C.lz)*k;
+  cam.position.set(C.x, C.y, C.z); cam.lookAt(C.lx, C.ly, C.lz);
+  renderer.render(scene, cam);
+}
+function pkResize() { const T3 = J && J.T3; if (!T3) return; T3.renderer.setSize(innerWidth, innerHeight, false); T3.cam.aspect = innerWidth/innerHeight; T3.cam.updateProjectionMatrix(); }
+addEventListener('resize', () => { if (J && J.kind === 'park') { pkResize(); J.cardKey = ''; } });
+function pkSounds() {
+  const g = J.g, a = audio(); if (!a) return;
+  const key = g.ph + (g.ph === 'count' ? Math.ceil((g.until - bNow())/1000) : '');
+  if (key !== J.sfxKey) {
+    J.sfxKey = key;
+    if (g.ph === 'count') { const n = Math.ceil((g.until - bNow())/1000); if (n >= 1 && n <= 4) tone(a, a.currentTime, n === 1 ? 660 : 440, n === 1 ? 660 : 440, .2, .2, .2, 'square'); }
+    if (g.ph === 'race') tone(a, a.currentTime, 880, 880, .45, .25, .3, 'square');
+    if (g.ph === 'done') [523, 659, 784, 1047].forEach((f, i) => tone(a, a.currentTime + i*.12, f, f, .3, .2, .35, 'triangle'));
+  }
+  const mine = J.me && pkParkedSpot(J.me);
+  if (mine && J.toldPark !== mine) { J.toldPark = mine; const v = g.spots[mine], s = J.L.spots.find(s => s.id === mine); const qn = { P: 'PERFECT!', G: 'GREAT!', O: 'GOOD' }[v.q] || ''; if (qn) toast(`🅿️ ${s.row}줄 ${s.label} · ${qn} 오늘 내 자리예요!`); [784, 988, 1175].forEach((f, i) => tone(a, a.currentTime + i*.09, f, f, .2, .2, .2, 'triangle')); }
+}
+
+/* ---------- UI: pick card, race card, results ---------- */
+const pkMMSS = (ms) => { const s = Math.max(0, Math.ceil(ms/1000)); return Math.floor(s/60) + ':' + String(s % 60).padStart(2, '0'); };
+function pkUI() {
+  const g = J.g, now = bNow(), el = $('pkCard'), me = J.me, pick = (g.pick || {})[me] || {}, ks = Object.keys(J.players);
+  const ready = ks.filter(k => (g.pick || {})[k] && g.pick[k].r).length, parked = Object.keys(g.spots || {}).length;
+  const mineSpot = me && pkParkedSpot(me);
+  $('pkCtl').classList.toggle('hide', !me || g.ph !== 'race' || !!mineSpot);
+  const spd = $('pkSpd'); if (spd && J.car) { spd.querySelector('b').textContent = Math.round(Math.abs(J.car.v)*3.6); $('pkGear').textContent = J.car.rev ? 'R' : 'D'; $('pkGear').classList.toggle('rev', !!J.car.rev); }
+  const key = [g.ph, g.ph === 'count' ? Math.ceil((g.until - now)/1000) : '', ready, parked, pick.c || '', pick.r || 0, mineSpot || '', J.parkHold > 0 ? 1 : 0].join('|');
+  if (key !== J.cardKey) {
+    J.cardKey = key; let h = '';
+    if (g.ph === 'pick') {
+      if (me) h = `<div class="pkT">🅿️ 차를 골라요!</div><div class="pkCars">${PK_KEYS.map(k => { const C = PK_CARS[k]; return `<button class="pkCar${pick.c === k ? ' on' : ''}" data-c="${k}"><span class="pkIc">${C.icon}</span><b>${C.name}</b><small>${C.desc}</small><i class="pkSt"><em style="width:${C.acc/10*100}%"></em><u>가속</u></i><i class="pkSt"><em style="width:${C.top/16*100}%"></em><u>최고속도</u></i><i class="pkSt"><em style="width:${C.steer/1.2*100}%"></em><u>핸들</u></i><i class="pkSt"><em style="width:${C.mass/1.6*100}%"></em><u>무게</u></i></button>`; }).join('')}</div>
+        <button class="pkReady${pick.r ? ' on' : ''}" id="pkReady">${pick.r ? '✅ 레디 완료! (누르면 취소)' : '🚦 레디!'}</button><div class="pkS">${ready}/${ks.length}명 레디 · 모두 레디하면 출발해요 · ${pkMMSS(g.until - now)} 뒤 자동 출발</div>`;
+      else h = `<div class="pkT">🅿️ 주차 자리 뽑기 · 차 고르는 중</div><div class="pkS">${ready}/${ks.length}명 레디</div><div class="pkWho">${ks.map(k => `<span class="${(g.pick || {})[k] && g.pick[k].r ? 'r' : ''}">${(PK_CARS[((g.pick || {})[k] || {}).c] || { icon: '❔' }).icon} ${escapeHTML(J.players[k].n)}</span>`).join('')}</div>${J.online && mgHostMode ? '<button class="pkReady" id="pkGo">🚦 바로 출발</button>' : ''}`;
+    } else if (g.ph === 'count') {
+      const n = Math.ceil((g.until - now)/1000), on = Math.max(0, 5 - n);
+      h = `<div class="pkLights">${[0, 1, 2, 3, 4].map(i => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div><div class="pkT">${n <= 1 ? '곧 출발!' : '준비…'}</div><div class="pkS">빈 주차칸에 반듯하게 멈춰 1초 버티면 그 칸이 오늘 내 자리!</div>`;
+    } else if (g.ph === 'race') {
+      h = `<div class="pkRow"><span>⏱ ${pkMMSS(g.until - now)}</span><span>🅿️ ${parked}/${ks.length}</span></div>` + (mineSpot ? `<div class="pkT">🎉 주차 성공! 친구들을 구경해요</div>` : J.parkHold > 0 ? `<div class="pkT">🅿️ 주차 중… 그대로!</div>` : me ? `<div class="pkS">초록 칸 = 빈자리 · 앞으로 넣어도, 후진으로 넣어도 돼요</div>` : '');
+    } else if (g.ph === 'done') h = pkResultHTML();
+    el.innerHTML = h;
+    el.querySelectorAll('.pkCar').forEach(b => b.addEventListener('click', () => pkAsk('pick', { c: b.dataset.c })));
+    const rb = $('pkReady'); if (rb) rb.addEventListener('click', () => { if (!pick.c) pkAsk('pick', { c: 'gas' }); pkAsk('ready', { on: !pick.r }); });
+    const gb = $('pkGo'); if (gb) gb.addEventListener('click', () => { if (pkIsAuth()) pkReq('#host', { a: 'go' }); });
+    const cp = $('pkCopy'); if (cp) cp.addEventListener('click', pkCopy);
+    const sw = $('pkFlip'); if (sw) sw.addEventListener('click', () => { J.flip = !J.flip; J.cardKey = ''; });
+  }
+  if (g.ph === 'race' || g.ph === 'count') { const tm = el.querySelector('.pkRow span'); if (tm && g.ph === 'race') tm.textContent = `⏱ ${pkMMSS(g.until - now)}`; }
+  if (J.online) $('mgWho').textContent = `🚗 ${ks.length}명`;
+}
+function pkResultHTML() {
+  const g = J.g, L = J.L, sp = g.spots || {}, flip = !!J.flip;
+  const rows = []; for (let r = 0; r < L.rows; r++) rows.push(r);
+  const order = flip ? rows.slice().reverse() : rows;
+  const cell = (s) => { if (!s.on) return '<td class="x"></td>'; const v = sp[s.id], p = v && J.players[v.nk]; return `<td${p && v.nk === J.me ? ' class="me"' : ''}>${p ? `${escapeHTML(p.n)}<small>${v.q === '-' ? '자동 배정' : ({ P: 'PERFECT', G: 'GREAT', O: 'GOOD' }[v.q] || '') + (v.t >= 0 ? ` · ${v.t}초` : '')}</small>` : ''}</td>`; };
+  const table = order.map(r => { let cols = L.spots.filter(s => s.r === r).sort((a, b) => a.c - b.c); if (flip) cols = cols.reverse(); return '<tr>' + cols.map((s, i) => (i && i % 2 === 0 ? '<td class="gap"></td>' : '') + cell(s)).join('') + '</tr>'; }).join('');
+  const board = `<div class="pkBoard">칠 판</div><div class="pkDesk">교 탁</div>`;
+  return `<div class="pkT">🎉 오늘의 주차 결과</div><div class="pkSeat">${flip ? '' : board}<table>${table}</table>${flip ? `<div class="pkDesk">교 탁</div><div class="pkBoard">칠 판</div>` : ''}</div>
+    <div class="pkBtns"><button id="pkFlip">${flip ? '🧑‍🎓 학생 시점 (칠판이 위)' : '🧑‍🏫 교사 시점 (칠판이 아래)'}</button>${mgHostMode || !J.online ? '<button id="pkCopy">📋 엑셀에 붙여넣기용 복사</button>' : ''}</div><div class="pkS">${Math.max(0, Math.ceil((J.endAt - performance.now())/1000)) || ''}${J.endAt ? '초 뒤에 돌아가요' : ''}</div>`;
+}
+function pkCopy() {
+  const g = J.g, L = J.L, sp = g.spots || {}, lines = ['칠판'];
+  for (let r = 0; r < L.rows; r++) { const cols = L.spots.filter(s => s.r === r).sort((a, b) => a.c - b.c); lines.push(cols.map((s, i) => (i && i % 2 === 0 ? '\t' : '') + (s.on && sp[s.id] && J.players[sp[s.id].nk] ? J.players[sp[s.id].nk].n : '')).join('\t')); }
+  const txt2 = lines.join('\n');
+  (navigator.clipboard ? navigator.clipboard.writeText(txt2) : Promise.reject()).then(() => toast('📋 자리표를 복사했어요 · 엑셀에 붙여넣기 하세요')).catch(() => { const ta = document.createElement('textarea'); ta.value = txt2; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('📋 자리표를 복사했어요'); } catch (e) {} ta.remove(); });
+}
+/* ---------- controls: steering wheel (drag to turn), pedals (hold) ---------- */
+function pkBindCtl() {
+  const wheel = $('pkWheel'), wh = $('pkWh');
+  let wid = null, start = 0, base = 0;
+  const angOf = (e) => { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientX - (r.left + r.width/2), -(e.clientY - (r.top + r.height/2))); };
+  wheel.addEventListener('pointerdown', (e) => { e.preventDefault(); wid = e.pointerId; wheel.setPointerCapture(wid); start = angOf(e); base = J ? -J.ctl.steer*2.2 : 0; });
+  wheel.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== wid || !J) return;
+    let d = angOf(e) - start; d = Math.atan2(Math.sin(d), Math.cos(d));
+    const a = Math.max(-2.2, Math.min(2.2, base + d)); J.ctl.steer = -a/2.2; wh.style.transform = `rotate(${a}rad)`;
+  });
+  const up = (e) => { if (e.pointerId !== wid) return; wid = null; if (J) J.ctl.steer = 0; wh.style.transition = 'transform .25s'; wh.style.transform = 'rotate(0rad)'; setTimeout(() => { wh.style.transition = ''; }, 260); };
+  wheel.addEventListener('pointerup', up); wheel.addEventListener('pointercancel', up);
+  for (const [id, k] of [['pkGas', 'gas'], ['pkBrake', 'brake']]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (J) J.ctl[k] = 1; b.classList.add('on'); });
+    const off = () => { if (J) J.ctl[k] = 0; b.classList.remove('on'); };
+    b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+  }
+}
+addEventListener('keydown', (e) => {
+  if (!mgOn || !J || J.kind !== 'park' || J.spec || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+  const k = e.key.toLowerCase(); if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { e.preventDefault(); e.stopImmediatePropagation(); J.keys.add(k); }
+}, { capture: true });
+addEventListener('keyup', (e) => { if (J && J.kind === 'park') J.keys.delete(e.key.toLowerCase()); });
+addEventListener('blur', () => { if (J && J.kind === 'park') { J.keys.clear(); J.ctl.gas = J.ctl.brake = 0; } });
 
 function frame(t) {
   const dt = Math.min(.05, (t - last)/1000); last = t; now += dt;
