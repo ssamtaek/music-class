@@ -457,7 +457,7 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   #pkFx b{display:block;font-size:clamp(28px,6vw,52px);text-shadow:0 3px 0 #fff,0 0 12px #fff} #pkFx small{display:block;font-size:15px;background:rgba(255,255,255,.92);border-radius:10px;padding:4px 10px;margin-top:6px;color:#2b2320}
   #pkFx.hide,#pkMap.hide{display:none}
   #pkMap{position:absolute;right:10px;top:54px;z-index:4;background:rgba(255,255,255,.55);border-radius:12px;pointer-events:none}
-  @media (max-width:900px){#pkMap{top:auto;bottom:max(200px,calc(min(30vw,140px) + 70px));right:10px}}
+  @media (max-width:900px){#pkMap{top:auto;bottom:calc(min(24vw,112px) + 30px);right:10px}}
   .pkRes{display:flex;flex-direction:column;gap:4px;max-width:520px;margin:0 auto}
   .pkRr{display:grid;grid-template-columns:52px 1fr auto auto;gap:8px;align-items:center;background:#fff;border:2px solid #e5ddd2;border-radius:10px;padding:4px 10px;font-size:15px;text-align:left}
   .pkRr.top{background:#fffbe6;border-color:#f0c94a} .pkRr.me{outline:3px solid #3aa0ff} .pkRr .rk{font-weight:700;font-size:17px} .pkRr .tm{font-weight:700} .pkRr .ok{font-size:12px;color:#6a3df0}
@@ -489,6 +489,9 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   .pkBoard{background:#2f5d46;color:#fff;border:4px solid #c8a46a;border-radius:6px;width:min(320px,70%);margin:2px auto 4px;font-size:16px;padding:3px}
   .pkDesk{background:#b98a5a;color:#fff;border-radius:6px;width:80px;margin:0 auto 4px;font-size:12px;padding:2px}
   #pkCtl{position:absolute;inset:auto 0 0 0;height:0;z-index:4;pointer-events:none}
+  .pkSide{position:absolute;bottom:16px;width:min(26vw,124px);height:min(24vw,112px);border:0;border-radius:20px;background:#3b3e47;color:#fff;font-size:min(10vw,46px);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 rgba(0,0,0,.35);cursor:pointer;pointer-events:auto}
+  .pkSide.pkL{left:max(14px,env(safe-area-inset-left))} .pkSide.pkR{right:max(14px,env(safe-area-inset-right))}
+  .pkSide.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);background:#5b8cff}
   .pkSteer{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;display:flex;gap:10px;pointer-events:auto}
   .pkSteer button{width:min(22vw,96px);height:min(22vw,96px);border:0;border-radius:18px;background:#3b3e47;color:#fff;font-size:min(9vw,40px);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 rgba(0,0,0,.35);cursor:pointer}
   .pkSteer button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);background:#5b8cff}
@@ -504,7 +507,7 @@ position:fixed;inset:0;background:#1b1f27;opacity:0;pointer-events:none;z-index:
   .pkPedals button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
   .pkGear{position:absolute;right:0;bottom:calc(min(30vw,140px) + 12px);width:40px;height:40px;border-radius:50%;background:#2b2d34;color:#7fe07f;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center} .pkGear.rev{color:#ff6b6b}
   .pkSpd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(43,45,52,.85);color:#fff;border-radius:14px;padding:3px 14px;text-align:center;pointer-events:none} .pkSpd b{font-size:26px;display:block;line-height:1.05} .pkSpd small{font-size:10px}
-  @media (max-width:640px){.pkSpd{left:max(14px,env(safe-area-inset-left));transform:none;bottom:calc(min(22vw,96px) + 26px)}}
+
   #ntCard .ntRd{display:inline-block;background:#2b1f3c;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px}
   #ntCard .ntT{font-size:24px;margin-top:2px} #ntCard .ntS{font-size:15px;margin-top:2px;word-break:keep-all;line-height:1.45} #ntCard .ntS2{font-size:13px;color:#7a6a8a;margin-top:4px}
   #ntCard .ntName{font-size:54px;line-height:1.1;color:#e0245e;animation:bellPop .35s cubic-bezier(.2,1.6,.4,1)} #ntCard .ntName small{font-size:18px;color:#a05070;margin-left:6px}
@@ -4285,7 +4288,7 @@ const MG_GAMES = {
   7: { key: 'chase', name: '술래잡기', icon: '🔑', title: '🔑 술래잡기 · 열쇠로 학교를 탈출하라!', info: '열쇠 2개 이상으로 문을 열고 탈출!<br>도망자는 하트 2개 (두 번 맞으면 탈락)' },
   6: { key: 'mingle', name: '둥글게 둥글게', icon: '🎠', title: '🎠 둥글게 둥글게 · 숫자만큼 모여서 방으로!', info: '음악이 멈추면 숫자만큼<br>모여서 방에 들어가요' },
   5: { key: 'bell', name: '도전 음악벨', icon: '🔔', title: '🔔 도전! 음악벨 · 12문제 골든벨!', info: '5지선다 음악 문제 12개!<br>10번부터는 한 명 남을 때까지' },
-  9: { key: 'park', name: '음악 레이싱', icon: '🏁', title: '🏁 음악 레이싱 · 타원 경기장 2바퀴!', info: '차를 고르고 레디! 2바퀴 레이스<br>OX 발판 정답 = 부스터 · 오답 = 감속' },
+  9: { key: 'park', name: '음악 레이싱', icon: '🏁', title: '🏁 음악 레이싱 · 자동 주행 2바퀴!', info: '차를 고르고 레디! 자동으로 달려요<br>◀ ▶ 로 OX 발판 · 정답 = 부스터 · 오답 = 감속' },
   8: { key: 'note', name: '음표 피하기', icon: '🎹', title: '🎹 음표 피하기 · 건반으로 순간이동!', info: '계이름 자리로 건반을 눌러 이동!<br>3초 → 0.5초까지 살아남아요' },
   3: { key: 'hole', name: '뽈뽈 먹방', icon: '😮', title: '😮 뽈뽈 먹방 · 음악실을 통째로 삼켜요!', info: '먹을수록 입이 커져요!<br>1분 안에 음악실을 통째로!' }
 };
@@ -9979,9 +9982,9 @@ function ntDraw(T) {
 }
 
 /* =====================================================================
-   MINIGAME #9 — 음악 레이싱 🏁 : 타원형 스피드웨이를 2바퀴!
+   MINIGAME #9 — 음악 레이싱 🏁 : 살짝 굽은 스피드웨이를 2바퀴!
    차종(전기차·하이브리드·휘발유·디젤)을 고르고 레디 → 신호등이 켜지면 출발.
-   왼쪽 아래 ◀ ▶ 방향 버튼, 오른쪽 엑셀·브레이크. 코스 중간 음악 OX 퀴즈 발판:
+   자동 주행(늘 최고 속도), ◀ ▶ 로 방향만. 코스 중간 음악 OX 퀴즈 발판:
    ⭕ 왼쪽(안쪽) · ❌ 오른쪽(바깥쪽) · 가운데로 지나가면 패스. 정답 = 부스터, 오답 = 감속.
    택상쌤은 관리자 화면(전체 보기·학생 시점, 바로 출발).
    ===================================================================== */
@@ -9992,10 +9995,53 @@ const PK_CARS = {
   di:  { name: '디젤차', icon: '🛢️', acc: 7.5, top: 27, brk: 15, steer: .9, mass: 1.6, desc: '무거워서 부딪혀도 안 밀려요 · 핸들이 무거워요' },
 };
 const PK_KEYS = ['ev', 'hy', 'gas', 'di'];
-const PK = { LS: 370, RC: 80, W: 21, LINE: 280, LAPS: 2, PAD: 9, LANE: 2, PICK: 60000, COUNT: 4500, RACE: 300000, AFTER: 40000, DONE: 25000, CL: 1.15, CR: .98 };
-PK.L = 2*PK.LS + 2*Math.PI*PK.RC;
-PK.ZONES = [PK.LS + Math.PI*PK.RC/2, PK.LS + Math.PI*PK.RC + PK.LS/2, 2*PK.LS + Math.PI*PK.RC*1.5, 60];   // right curve · back straight · left curve · front straight
-PK.ZP = PK.ZONES.map(s => ((s - PK.LINE) % PK.L + PK.L) % PK.L).sort((a, b) => a - b);  // where they sit, measured from the start line
+// gently bent speedway: a closed centripetal Catmull-Rom through these points, sampled every ~2 m
+const PK_TRACK_PTS = [[-300, 170], [-110, 205], [110, 200], [300, 165], [420, 70], [440, -70], [360, -175], [200, -205], [60, -150], [-90, -195], [-270, -215], [-405, -130], [-430, 40]];
+function pkMakeTrack(pts, scale) {
+  const P = pts.map(([x, z]) => [x*scale, z*scale]), n = P.length, raw = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    const tj = (a, b) => Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]), .5);
+    const t0 = 0, t1 = t0 + tj(p0, p1), t2 = t1 + tj(p1, p2), t3 = t2 + tj(p2, p3);
+    for (let k = 0; k < 60; k++) {
+      const t = t1 + (t2 - t1)*k/60, L = (a, b, ta, tb) => [a[0]*(tb - t)/(tb - ta) + b[0]*(t - ta)/(tb - ta), a[1]*(tb - t)/(tb - ta) + b[1]*(t - ta)/(tb - ta)];
+      const A1 = L(p0, p1, t0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3), B1 = L(A1, A2, t0, t2), B2 = L(A2, A3, t1, t3);
+      raw.push(L(B1, B2, t1, t2));
+    }
+  }
+  // resample evenly every 2 m
+  const cum = [0]; for (let i = 1; i <= raw.length; i++) cum.push(cum[i - 1] + Math.hypot(raw[i % raw.length][0] - raw[i - 1][0], raw[i % raw.length][1] - raw[i - 1][1]));
+  const total = cum[raw.length], N = Math.round(total/2), X = new Float64Array(N), Z = new Float64Array(N);
+  for (let i = 0, j = 0; i < N; i++) { const s = i*total/N; while (cum[j + 1] < s) j++; const f = (s - cum[j])/(cum[j + 1] - cum[j]), a = raw[j], b = raw[(j + 1) % raw.length]; X[i] = a[0] + (b[0] - a[0])*f; Z[i] = a[1] + (b[1] - a[1])*f; }
+  const A = new Float64Array(N); for (let i = 0; i < N; i++) { const j = (i + 1) % N; A[i] = Math.atan2(X[j] - X[i], Z[j] - Z[i]); }
+  const S = new Float64Array(N + 1); for (let i = 1; i <= N; i++) S[i] = S[i - 1] + Math.hypot(X[i % N] - X[i - 1], Z[i % N] - Z[i - 1]);
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < N; i++) { x0 = Math.min(x0, X[i]); x1 = Math.max(x1, X[i]); z0 = Math.min(z0, Z[i]); z1 = Math.max(z1, Z[i]); }
+  // a grid of buckets so "where am I on the track?" only looks at nearby pieces
+  const CELL = 30, grid = new Map(), key = (cx, cz) => cx*100003 + cz;
+  for (let i = 0; i < N; i++) { const j = (i + 1) % N, pad = 40; for (let cx = Math.floor((Math.min(X[i], X[j]) - pad)/CELL); cx <= Math.floor((Math.max(X[i], X[j]) + pad)/CELL); cx++) for (let cz = Math.floor((Math.min(Z[i], Z[j]) - pad)/CELL); cz <= Math.floor((Math.max(Z[i], Z[j]) + pad)/CELL); cz++) { const k = key(cx, cz); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); } }
+  return { N, X, Z, A, S, L: S[N], bb: { x0, x1, z0, z1 }, grid, CELL, key };
+}
+const PKT = pkMakeTrack(PK_TRACK_PTS, .75);
+function pkTrackPos(s, d) {
+  const T = PKT; s = ((s % T.L) + T.L) % T.L;
+  let lo = 0, hi = T.N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T.S[m] <= s) lo = m; else hi = m; }
+  const i = lo, j = (i + 1) % T.N, f = (s - T.S[i])/(T.S[i + 1] - T.S[i]);
+  let da = T.A[j] - T.A[i]; da = Math.atan2(Math.sin(da), Math.cos(da)); const a = T.A[i] + da*f;
+  const x = T.X[i] + (T.X[j] - T.X[i])*f, z = T.Z[i] + (T.Z[j] - T.Z[i])*f;
+  return { x: x - Math.cos(a)*d, z: z + Math.sin(a)*d, a };            // right of the heading: (−cos a, sin a)
+}
+function pkTrackInfo(x, z) {
+  const T = PKT, list = T.grid.get(T.key(Math.floor(x/T.CELL), Math.floor(z/T.CELL)));
+  let best = null, bd = 1e18;
+  const test = (i) => { const j = (i + 1) % T.N, ux = T.X[j] - T.X[i], uz = T.Z[j] - T.Z[i], l2 = ux*ux + uz*uz || 1e-9; let t = ((x - T.X[i])*ux + (z - T.Z[i])*uz)/l2; t = Math.max(0, Math.min(1, t)); const px = T.X[i] + ux*t, pz = T.Z[i] + uz*t, dd = (x - px)**2 + (z - pz)**2; if (dd < bd) { bd = dd; best = [i, t, px, pz]; } };
+  if (list) for (const i of list) test(i); else for (let i = 0; i < T.N; i++) test(i);
+  const [i, t, px, pz] = best, a = T.A[i], nx = -Math.cos(a), nz = Math.sin(a);
+  return { s: T.S[i] + (T.S[i + 1] - T.S[i])*t, d: (x - px)*nx + (z - pz)*nz, nx, nz };
+}
+const PK = { W: 28, LAPS: 2, PAD: 9, LANE: 2, PICK: 60000, COUNT: 4500, RACE: 300000, AFTER: 40000, DONE: 25000, CL: 1.15, CR: .98 };
+PK.L = PKT.L; PK.LINE = Math.round(PK.L*.12);                                       // start/finish on the long front stretch
+PK.ZP = [.2, .45, .7, .9].map(f => Math.round(PK.L*f));                               // quiz pads, measured from the start line
+PK.ZONES = PK.ZP.map(p => (PK.LINE + p) % PK.L);
 PK.NQ = PK.ZP.length*PK.LAPS;
 // 초등학생 수준의 짧은 음악 OX (운전하면서도 바로 읽히도록)
 const PK_Q = [
@@ -10038,26 +10084,12 @@ const PK_Q = [
 ];
 const PK_BOTS = [['씽씽이', '#ff8a5b'], ['부릉이', '#5b8cff'], ['빵빵이', '#8b6cf0'], ['쌩쌩이', '#2ec4b6'], ['붕붕이', '#ffd23f'], ['드르륵', '#ff6b8a'], ['따릉이', '#7fd36b']];
 
-/* ---------- the oval: s = distance along the centre line, d = sideways (+ = outside wall, − = infield) ---------- */
-function pkTrackPos(s, d) {
-  const { LS, RC, L } = PK; s = ((s % L) + L) % L; const r = RC + d;
-  if (s < LS) return { x: -LS/2 + s, z: r, a: Math.PI/2 };
-  if (s < LS + Math.PI*RC) { const f = (s - LS)/RC; return { x: LS/2 + r*Math.sin(f), z: r*Math.cos(f), a: Math.PI/2 + f }; }
-  if (s < 2*LS + Math.PI*RC) { const u = s - LS - Math.PI*RC; return { x: LS/2 - u, z: -r, a: Math.PI*1.5 }; }
-  const f = Math.PI + (s - 2*LS - Math.PI*RC)/RC; return { x: -LS/2 + r*Math.sin(f), z: r*Math.cos(f), a: Math.PI/2 + f };
-}
-function pkTrackInfo(x, z) {
-  const { LS, RC } = PK;
-  if (Math.abs(x) <= LS/2) return z >= 0 ? { s: x + LS/2, d: z - RC, nx: 0, nz: 1 } : { s: LS + Math.PI*RC + (LS/2 - x), d: -z - RC, nx: 0, nz: -1 };
-  const dx = x > 0 ? x - LS/2 : x + LS/2, r = Math.hypot(dx, z) || 1e-6; let f = Math.atan2(dx, z);
-  if (x > 0) return { s: LS + f*RC, d: r - RC, nx: dx/r, nz: z/r };
-  if (f < 0) f += 2*Math.PI; return { s: 2*LS + Math.PI*RC + (f - Math.PI)*RC, d: r - RC, nx: dx/r, nz: z/r };
-}
+/* ---------- the track: s = distance along the centre line, d = sideways (+ = outside/right, − = infield/left) ---------- */
 const pkWrap = (v) => { const L = PK.L; return ((v + L/2) % L + L) % L - L/2; };
 const pkFwd = (a) => ({ x: Math.sin(a), z: Math.cos(a) });      // heading a: forward = (sin a, cos a)
 function pkGridPos(nk) {
-  const order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), row = Math.floor(i/6), col = i % 6;
-  const s = PK.LINE - 5 - row*6.5 - (col % 2)*2, p = pkTrackPos(s, (col - 2.5)*3.4);
+  const order = (J.g && J.g.grid) || Object.keys(J.players).sort(), i = Math.max(0, order.indexOf(nk)), row = Math.floor(i/7), col = i % 7;
+  const s = PK.LINE - 5 - row*6.5 - (col % 2)*2, p = pkTrackPos(s, (col - 3)*3.6);
   return { x: p.x, z: p.z, a: p.a, s };
 }
 
@@ -10074,7 +10106,7 @@ function startPark(opt) {
     meshes: new Map(), ctl: { steer: 0, gas: 0, brake: 0 }, keys: new Set(), sfxKey: '', lastSendP: 0, cam: null, ans: {}, fxText: null
   };
   if (J.specAll) { J.spec = true; specIdx = -1; }
-  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, ans: {}, dec: {}, lane: (Math.random() - .5)*10, skill: .86 + Math.random()*.14 }); });
+  if (!online) PK_BOTS.forEach(([n, c], i) => { const nk = 'pbot' + i; players[nk] = { nk, n, c, bot: true }; J.bots.push({ nk, ans: {}, dec: {}, lane: (Math.random() - .5)*16, skill: .86 + Math.random()*.14 }); });
   J.N = Object.keys(players).length;
   if (!J.g) { const t0 = bNow(); J.g = { ph: 'pick', at: t0, until: t0 + PK.PICK, pick: {}, fin: {} }; }
   if (!online) { const g = J.g; g.pick = g.pick || {}; for (const b of J.bots) g.pick[b.nk] = { c: PK_KEYS[Math.floor(Math.random()*4)], r: 1 }; }
@@ -10083,7 +10115,7 @@ function startPark(opt) {
   $('mgWho').classList.toggle('hide', !J.online);
   for (const id of ['mgPad', 'mgActs', 'oxCard', 'mgHeight', 'mgCross']) $(id).classList.add('hide');
   $('mgTitle').textContent = `${MG_GAMES[9].icon} ${MG_GAMES[9].name}`; $('mgDark').style.opacity = '0'; $('mgMsg').innerHTML = '';
-  $('mgHelp').textContent = J.me ? (isTouchDevice ? '왼쪽 아래 ◀ ▶ 로 방향 · 오른쪽 엑셀·브레이크 · 정답 발판을 밟으면 부스터!' : 'W·↑ 엑셀 · S·↓ 브레이크 · A D·← → 핸들 · 정답 발판을 밟으면 부스터!') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
+  $('mgHelp').textContent = J.me ? (isTouchDevice ? '자동으로 달려요! ◀ ▶ 로 방향만 · 정답 발판을 밟으면 부스터!' : '자동으로 달려요! A D·← → 로 방향만 · 정답 발판을 밟으면 부스터!') : '👑 관리자 화면 · ← → 학생 시점 · ↑ 전체 보기';
   $('mgHelp').style.opacity = '1'; setTimeout(() => { $('mgHelp').style.opacity = '0'; }, 7000);
   hideMgPop(); pkEls(); if (J.spec) specShow(true);
   import(THREE_URL).then((THREE) => {
@@ -10099,8 +10131,7 @@ function pkEls() {
     if (!el) { el = document.createElement(id === 'pkCanvas' ? 'canvas' : 'div'); el.id = id; $('mg').appendChild(el); }
     el.classList.remove('hide');
   }
-  $('pkCtl').innerHTML = `<div class="pkSteer"><button class="pkL" id="pkLeft">◀</button><button class="pkR" id="pkRight">▶</button></div>
-    <div class="pkPedals"><div class="pkGear" id="pkGear">D</div><button class="pkBrake" id="pkBrake">브레이크<small>멈추면 후진</small></button><button class="pkGas" id="pkGas">엑셀</button></div>
+  $('pkCtl').innerHTML = `<button class="pkSide pkL" id="pkLeft">◀</button><button class="pkSide pkR" id="pkRight">▶</button>
     <div class="pkSpd" id="pkSpd"><b>0</b><small>km/h</small></div>`;
   pkBindCtl();
 }
@@ -10108,7 +10139,7 @@ function pkHide() { $('mg').classList.remove('park'); pkStopEngine(); for (const
 
 /* ---------- 3D scene: an oval speedway ---------- */
 function pkBuild(THREE) {
-  const cv = $('pkCanvas'), { W, LS, RC, L } = PK;
+  const cv = $('pkCanvas'), { W, L } = PK, BB = PKT.bb;
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: innerWidth < 1400 });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe3ff'); scene.fog = new THREE.Fog('#bfe3ff', 160, 420);
@@ -10125,15 +10156,14 @@ function pkBuild(THREE) {
   };
   const DS = (c) => { const m = M(c); m.side = THREE.DoubleSide; return m; };
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), M('#9fd27a')); grass.rotation.x = -Math.PI/2; grass.position.y = -.03; scene.add(grass);
-  const infield = new THREE.Mesh(new THREE.PlaneGeometry(LS, 2*(RC - W/2 - .6)), M('#8cc866')); infield.rotation.x = -Math.PI/2; infield.position.y = -.02; scene.add(infield);
-  strip(0, L, -W/2 - .6, W/2 + .6, 0, 0, DS('#62666e'), 700);                                    // asphalt
-  strip(0, L, -W/2 - .6, -W/2 - .2, .01, .01, DS('#f4f4f0'), 700); strip(0, L, W/2 + .2, W/2 + .6, .01, .01, DS('#f4f4f0'), 700);
+  strip(0, L, -W/2 - .6, W/2 + .6, 0, 0, DS('#62666e'), PKT.N);                                    // asphalt
+  strip(0, L, -W/2 - .6, -W/2 - .2, .01, .01, DS('#f4f4f0'), PKT.N); strip(0, L, W/2 + .2, W/2 + .6, .01, .01, DS('#f4f4f0'), PKT.N);
   const dashes = (period, on, d0, d1, y, mat) => { const pos = [], idx = []; for (let s = 0, k = 0; s < L; s += period, k += 4) { for (const [ss, dd] of [[s, d0], [s, d1], [s + on, d0], [s + on, d1]]) { const p = pkTrackPos(ss, dd); pos.push(p.x, y, p.z); } idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat); scene.add(m); return m; };
   dashes(9, 4.5, -.12, .12, .012, DS('#f6e27a'));                                                     // dashed centre line
   for (const d of [-W/4 - 1, W/4 + 1]) dashes(12, 5, d - .1, d + .1, .012, DS('#f4f4f0'));              // lane lines
-  strip(0, L, W/2 + .7, W/2 + .7, 0, 1.3, DS('#e9e4da'), 700); strip(0, L, W/2 + .7, W/2 + .7, 1.3, 1.7, DS('#e8463c'), 700);   // outer wall
-  strip(0, L, -W/2 - .7, -W/2 - .7, 0, .6, DS('#e9e4da'), 700);                                  // infield kerb
+  strip(0, L, W/2 + .7, W/2 + .7, 0, 1.3, DS('#e9e4da'), PKT.N); strip(0, L, W/2 + .7, W/2 + .7, 1.3, 1.7, DS('#e8463c'), PKT.N);   // outer wall
+  strip(0, L, -W/2 - .7, -W/2 - .7, 0, .6, DS('#e9e4da'), PKT.N);                                  // infield kerb
   { const pos = [], idx = []; for (let s = 0, k = 0; s < L; s += 4, k += 4) { for (const ss of [s, s + 2]) { const p = pkTrackPos(ss, -W/2 - .7); pos.push(p.x, .6, p.z, p.x, .66, p.z); } idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); scene.add(new THREE.Mesh(geo, DS('#e8463c'))); }
   // start / finish line: a chequered band and a gantry
   { const c = document.createElement('canvas'); c.width = 256; c.height = 32; const g = c.getContext('2d'); for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#111' : '#fff'; g.fillRect(i*16, j*16, 16, 16); }
@@ -10154,18 +10184,18 @@ function pkBuild(THREE) {
     pkGantry(THREE, scene, s - .5, '❓ 음악 퀴즈', '#6a3df0', M);
   }
   // grandstands along the front straight, full of tiny fans
-  const standM = M('#c9ced6'), sz = RC + W/2 + 4;
-  for (let i = 0; i < 6; i++) box(200, .9, 2.2, standM, 0, .45 + i*.9, sz + 1.1 + i*2.2);
+  const standM = DS('#c9ced6'), S0 = PK.LINE - 110, S1 = PK.LINE + 90;
+  for (let i = 0; i < 6; i++) { const d0 = W/2 + 3 + i*2.2; strip(S0, S1, d0, d0 + 2.2, .9*(i + 1), .9*(i + 1), standM, 60); strip(S0, S1, d0, d0, .9*i, .9*(i + 1), standM, 60); }
   { const n = 1500, geo = new THREE.BoxGeometry(.6, .8, .6), mat = new THREE.MeshStandardMaterial({ roughness: .8 }), im = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(), col = new THREE.Color();
     const cols = ['#ff8a5b', '#5b8cff', '#8b6cf0', '#2ec4b6', '#ffd23f', '#ff6b8a', '#7fd36b', '#ffffff'];
-    for (let i = 0; i < n; i++) { const row = i % 6; o.position.set((Math.random() - .5)*194, 1.3 + row*.9, sz + 1.1 + row*2.2 + (Math.random() - .5)*.8); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(cols[i % cols.length])); }
+    for (let i = 0; i < n; i++) { const row = i % 6, p = pkTrackPos(S0 + 3 + Math.random()*(S1 - S0 - 6), W/2 + 4.1 + row*2.2 + (Math.random() - .5)*.8); o.position.set(p.x, 1.3 + row*.9, p.z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(cols[i % cols.length])); }
     scene.add(im); J.fans = im; }
   { const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#2b2d34'; g.fillRect(0, 0, 1024, 128); g.fillStyle = '#ffd23f'; g.font = '76px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏁 뽈뽈 음악 레이싱 🏁', 512, 68);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const pl = new THREE.Mesh(new THREE.PlaneGeometry(56, 7), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); pl.position.set(0, 9.6, sz + 14.5); pl.rotation.y = Math.PI; scene.add(pl); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const pl = new THREE.Mesh(new THREE.PlaneGeometry(56, 7), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); const p = pkTrackPos(PK.LINE - 10, W/2 + 18); pl.position.set(p.x, 10, p.z); pl.rotation.y = p.a + Math.PI/2; scene.add(pl); }
   // trees around the outside
   const trunkM = M('#8a5a3c'), leafM = M('#5fb24a', .9);
-  for (let i = 0; i < 220; i++) { const s = i/220*L; if (s > LS/2 - 105 && s < LS/2 + 105) continue; const p = pkTrackPos(s, W/2 + 9 + (i % 3)*4); box(.5, 2, .5, trunkM, p.x, 1, p.z); const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2, 0), leafM); lf.position.set(p.x, 3.2, p.z); scene.add(lf); }
-  for (let i = 0; i < 40; i++) { const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 0), leafM); lf.position.set(-LS/2 + 10 + (i % 20)*(LS - 20)/19, 2.4, (i < 20 ? 1 : -1)*(12 + (i % 3)*14)); scene.add(lf); box(.5, 1.4, .5, trunkM, lf.position.x, .7, lf.position.z); }
+  for (let i = 0; i < 300; i++) { const s = i/300*L, out = i % 2 === 0; if (out && ((s - PK.LINE + 130 + L) % L) < 240) continue;
+    const p = pkTrackPos(s + (i % 7), (out ? 1 : -1)*(W/2 + 10 + (i % 3)*5)), sc = .8 + (i % 5)*.15; box(.5, 2*sc, .5, trunkM, p.x, sc, p.z); const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2*sc, 0), leafM); lf.position.set(p.x, 3.3*sc, p.z); scene.add(lf); }
   J.T3 = { THREE, renderer, scene, cam, M };
 }
 function pkGantry(THREE, scene, s, text, bg, M) {
@@ -10281,9 +10311,9 @@ function pkMyCar() {
   if (!J.car) { const p = pkGridPos(J.me); J.car = { x: p.x, z: p.z, a: p.a, v: 0, steer: 0, type: ((J.g.pick || {})[J.me] || {}).c || 'gas', rev: false, s: p.s, prog: p.s - PK.LINE, ok: 0 }; }
   return J.car;
 }
-function pkInput() {
-  const K = J.keys, kb = { gas: K.has('w') || K.has('arrowup') ? 1 : 0, brake: K.has('s') || K.has('arrowdown') ? 1 : 0, steer: (K.has('a') || K.has('arrowleft') ? 1 : 0) - (K.has('d') || K.has('arrowright') ? 1 : 0) };
-  return { gas: Math.max(kb.gas, J.ctl.gas), brake: Math.max(kb.brake, J.ctl.brake), steer: Math.abs(J.ctl.steer) > Math.abs(kb.steer) ? J.ctl.steer : kb.steer };
+function pkInput() {          // 자동 주행: 늘 최고 속도로 달리고, 방향만 ◀ ▶
+  const K = J.keys, kb = (K.has('a') || K.has('arrowleft') ? 1 : 0) - (K.has('d') || K.has('arrowright') ? 1 : 0);
+  return { gas: 1, brake: 0, steer: Math.abs(J.ctl.steer) > Math.abs(kb) ? J.ctl.steer : kb };
 }
 // two circles per car (front and back) against walls, parked cars and other cars
 function pkCircles(x, z, a) { const f = pkFwd(a); return [{ x: x + f.x*PK.CL, z: z + f.z*PK.CL }, { x: x - f.x*PK.CL, z: z - f.z*PK.CL }]; }
@@ -10360,12 +10390,12 @@ function pkBotDrive(b, c, dt) {
   let lane = b.lane;
   if (nq && nq.dist < 70 && nq.q) {
     if (b.dec[nq.k] == null) { const r = Math.random(); b.dec[nq.k] = r < .6 ? nq.q[1] : r < .8 ? (nq.q[1] === 'O' ? 'X' : 'O') : '-'; }
-    lane = b.dec[nq.k] === 'O' ? -6 : b.dec[nq.k] === 'X' ? 6 : 0;
-  } else if (Math.random() < dt*.3) b.lane = Math.max(-8, Math.min(8, b.lane + (Math.random() - .5)*5));
+    lane = b.dec[nq.k] === 'O' ? -8 : b.dec[nq.k] === 'X' ? 8 : 0;
+  } else if (Math.random() < dt*.3) b.lane = Math.max(-11, Math.min(11, b.lane + (Math.random() - .5)*6));
   const look = 8 + Math.abs(c.v)*.45, tp = pkTrackPos(ti.s + look, lane), C = PK_CARS[c.type] || PK_CARS.gas;
   b.pt = (b.pt || 0) + dt;
-  if (b.pt > 1) { const mv = b.px == null ? 9 : Math.hypot(c.x - b.px, c.z - b.pz); b.px = c.x; b.pz = c.z; b.pt = 0; if (mv < .5 && !(b.rev > 0)) b.rev = .8; }
-  if (b.rev > 0) { b.rev -= dt; return { gas: 0, brake: 1, steer: 0, head: c.a }; }
+  if (b.pt > 1.5) { const mv = b.px == null ? 99 : Math.hypot(c.x - b.px, c.z - b.pz); b.px = c.x; b.pz = c.z; b.pt = 0;
+    if (mv < 4) { const p = pkTrackPos(ti.s, Math.max(-PK.W/2 + 3, Math.min(PK.W/2 - 3, ti.d))); Object.assign(c, { x: p.x, z: p.z, a: p.a, v: 6 }); } }      // stuck → back on the track
   const top = C.top*b.skill;
   return { gas: c.v < top ? 1 : 0, brake: 0, steer: 0, head: Math.atan2(tp.x - c.x, tp.z - c.z) };
 }
@@ -10390,6 +10420,12 @@ function pkFrame(t) {
     else if (racing || g.ph === 'done') {
       const done = !!fin[J.me] || g.ph === 'done', others = done ? [] : carsOf(J.me), inp = done ? { gas: 0, brake: c.v > 0 ? 0 : 0, steer: 0 } : pkInput();
       for (let i = 0; i < nSub; i++) { pkStep(c, inp, sdt, others, J.me); if (!done) pkQuiz(c, J.ans, true, J.me); }
+      if (!done) {
+        const ti = pkTrackInfo(c.x, c.z), tg = pkTrackPos(ti.s, 0).a, back = Math.abs(Math.atan2(Math.sin(tg - c.a), Math.cos(tg - c.a))) > 2.1;
+        J.slowT = Math.abs(c.v) < 3 || back ? (J.slowT || 0) + dt : 0;
+        if (back && J.slowT > .6 && (!J.fxText || performance.now() - J.fxText.at > 2300)) J.fxText = { t: '↩ 반대 방향이에요!', c: '#e8463c', at: performance.now() };
+        if (J.slowT > 2.5) { const p = pkTrackPos(ti.s, Math.max(-PK.W/2 + 3, Math.min(PK.W/2 - 3, ti.d))); Object.assign(c, { x: p.x, z: p.z, a: p.a, v: 6, steer: 0 }); J.slowT = 0; J.fxText = { t: '🔄 다시 출발!', c: '#3a7bff', at: performance.now() }; }
+      }
       if (!done && c.prog >= PK.L*PK.LAPS && !J.finSent) { J.finSent = true; pkAsk('fin', { k: c.ok || 0 }); setTimeout(() => { if (J && !((J.g.fin || {})[J.me])) J.finSent = false; }, 2000); }
     }
     if (J.chan && performance.now() - J.lastSendP > 120) { J.lastSendP = performance.now(); J.chan.send({ type: 'broadcast', event: 'pk', payload: { id: myId, x: Math.round(c.x*100)/100, z: Math.round(c.z*100)/100, a: Math.round(c.a*100)/100, v: Math.round(c.v*10)/10, t: c.type, p: Math.round(c.prog*10)/10, k: c.ok || 0, ts: Math.round(mgNow()) } }); }
@@ -10454,7 +10490,7 @@ function pkRender(dt) {
   if (g.ph === 'done') far = true;
   if (!J.cam) J.cam = { x: 0, y: 80, z: 60, lx: 0, ly: 0, lz: 0, fov: 62 };
   const C = J.cam; let px, py, pz, lx, ly, lz;
-  if (far) { const asp = innerWidth/Math.max(1, innerHeight), span = Math.max(2*(PK.RC + PK.W), (PK.LS + 2*(PK.RC + PK.W))/Math.max(.6, asp)); px = 0; py = span*1.05; pz = span*.55; lx = 0; ly = 0; lz = span*.06; }
+  if (far) { const B = PKT.bb, cx = (B.x0 + B.x1)/2, cz = (B.z0 + B.z1)/2, asp = innerWidth/Math.max(1, innerHeight), span = Math.max(B.z1 - B.z0 + 40, (B.x1 - B.x0 + 40)/Math.max(.6, asp)); px = cx; py = span*1.0; pz = cz + span*.5; lx = cx; ly = 0; lz = cz + span*.05; }
   else { const f = pkFwd(ta), back = 8 + Math.min(4, Math.abs(tv)*.12); px = tx - f.x*back; pz = tz - f.z*back; py = 3.8 + Math.min(1.5, Math.abs(tv)*.04); lx = tx + f.x*6; ly = 1; lz = tz + f.z*6; }
   const k = Math.min(1, dt*(far ? 2.5 : 6));
   C.x += (px - C.x)*k; C.y += (py - C.y)*k; C.z += (pz - C.z)*k; C.lx += (lx - C.lx)*k; C.ly += (ly - C.ly)*k; C.lz += (lz - C.lz)*k;
@@ -10498,7 +10534,7 @@ function pkUI() {
   const g = J.g, now = bNow(), el = $('pkCard'), me = J.me, pick = (g.pick || {})[me] || {}, ks = Object.keys(J.players), fin = g.fin || {};
   const ready = ks.filter(k => (g.pick || {})[k] && g.pick[k].r).length, nFin = Object.keys(fin).length;
   $('pkCtl').classList.toggle('hide', !me || g.ph !== 'race' || !!fin[me]);
-  const spd = $('pkSpd'); if (spd && J.car) { spd.querySelector('b').textContent = Math.round(Math.abs(J.car.v)*3.6); $('pkGear').textContent = J.car.rev ? 'R' : 'D'; $('pkGear').classList.toggle('rev', !!J.car.rev); }
+  const spd = $('pkSpd'); if (spd && J.car) { spd.querySelector('b').textContent = Math.round(Math.abs(J.car.v)*3.6);  }
   const c = J.car, nq = c && g.ph === 'race' && !fin[me] ? pkNextQ(c, J.ans) : null;
   const lap = c ? Math.max(1, Math.min(PK.LAPS, Math.floor(c.prog/PK.L) + 1)) : 0;
   const rank = me ? pkLiveRank().findIndex(r => r.nk === me) + 1 : 0;
@@ -10544,9 +10580,9 @@ function pkMap() {
   const show = J.g.ph === 'race'; cv.classList.toggle('hide', !show); if (!show) return;
   const W = 150, H = 92, dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== W*dpr) { cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const ext = PK.LS/2 + PK.RC + PK.W/2, sc = Math.min((W - 12)/(2*ext), (H - 12)/(2*(PK.RC + PK.W/2))), X = (x) => W/2 + x*sc, Z = (z) => H/2 + z*sc;
+  const B = PKT.bb, sc = Math.min((W - 12)/(B.x1 - B.x0 + PK.W), (H - 12)/(B.z1 - B.z0 + PK.W)), X = (x) => W/2 + (x - (B.x0 + B.x1)/2)*sc, Z = (z) => H/2 + (z - (B.z0 + B.z1)/2)*sc;
   g.lineWidth = PK.W*sc; g.strokeStyle = 'rgba(70,74,82,.9)'; g.beginPath();
-  for (let i = 0; i <= 80; i++) { const p = pkTrackPos(i/80*PK.L, 0); i ? g.lineTo(X(p.x), Z(p.z)) : g.moveTo(X(p.x), Z(p.z)); } g.closePath(); g.stroke();
+  for (let i = 0; i <= 160; i++) { const p = pkTrackPos(i/160*PK.L, 0); i ? g.lineTo(X(p.x), Z(p.z)) : g.moveTo(X(p.x), Z(p.z)); } g.closePath(); g.stroke();
   for (const s of PK.ZONES) { const p = pkTrackPos(s + PK.PAD/2, 0); g.fillStyle = '#a98bff'; g.fillRect(X(p.x) - 2, Z(p.z) - 2, 4, 4); }
   { const a = pkTrackPos(PK.LINE, -PK.W/2), b = pkTrackPos(PK.LINE, PK.W/2); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(a.x), Z(a.z)); g.lineTo(X(b.x), Z(b.z)); g.stroke(); }
   const dot = (x, z, col, big) => { g.fillStyle = col; g.strokeStyle = '#fff'; g.lineWidth = big ? 2 : 1; g.beginPath(); g.arc(X(x), Z(z), big ? 4.5 : 3, 0, Math.PI*2); g.fill(); g.stroke(); };
@@ -10563,12 +10599,6 @@ function pkBindCtl() {
     const off = () => { held[k] = 0; apply(); b.classList.remove('on'); };
     b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
     b.addEventListener('contextmenu', (e) => e.preventDefault());
-  }
-  for (const [id, k] of [['pkGas', 'gas'], ['pkBrake', 'brake']]) {
-    const b = $(id);
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (er) {} if (J) J.ctl[k] = 1; b.classList.add('on'); });
-    const off = () => { if (J) J.ctl[k] = 0; b.classList.remove('on'); };
-    b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
   }
 }
 addEventListener('keydown', (e) => {
